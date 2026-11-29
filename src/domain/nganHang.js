@@ -9,12 +9,25 @@ export const CACH_CHAM = { test: 'Test tự động', tieu_chi: 'Theo tiêu chí
 /** độ khó → nhãn hiển thị */
 export const DO_KHO = { de: 'Dễ', trung_binh: 'Trung bình', kho: 'Khó' }
 
-/** dạng bài Python — khớp chuyên đề khoá Cơ bản + 8 chuyên đề khoá Nâng cao (chuẩn hoá 25/11/2026 theo dạng bài codemath) */
+/** dạng bài Python — khớp chuyên đề khoá Python A (Cơ bản + 8 chuyên đề Nâng cao, theo dạng bài codemath) + các chuyên đề thuật toán khoá Python B (THCS) */
 export const DANG_PYTHON = [
   'Nhập xuất – tính toán', 'Rẽ nhánh', 'Chia dư – làm tròn', 'Vòng lặp', 'Xâu', 'Danh sách', 'Hàm',
   'Dãy số quy luật', 'Chia hết – ước bội', 'Chữ số – tạo số', 'Thời gian – mô phỏng', 'Xâu nâng cao',
-  'Bảng – lưới – đếm hình', 'Danh sách nâng cao', 'Kĩ thuật làm nhanh', 'Tổng hợp',
+  'Bảng – lưới – đếm hình', 'Danh sách nâng cao', 'Kĩ thuật làm nhanh',
+  'Số học – sàng – đồng dư', 'Đếm bằng công thức', 'Mảng cộng dồn', 'Sắp xếp – tham lam', 'Hai con trỏ – tìm kiếm nhị phân',
+  'Đệ quy – quay lui', 'Quy hoạch động', 'Ngăn xếp – hàng đợi – loang', 'Tổng hợp',
 ]
+
+// tên khoá thuộc ứng dụng nào (khoá là chữ tự do: nhận theo từ khoá trong tên)
+const KHOA_THEO_UNG_DUNG = { python: /PYTHON/i, scratch: /SCRATCH/i, word: /^KN/i, ppt: /^KN/i, go_phim: /^KN/i, thu_muc: /^KN/i }
+
+/** các khoá nên hiện khi mở bài của ứng dụng cho học sinh (bài Python chỉ hiện khoá Python, không mở nhầm sang khoá Scratch).
+ *  Luôn giữ các khoá bài đang được mở (để bỏ tick được). Không khoá nào khớp → trả mọi khoá. */
+export function khoaHopUngDung(grades, ungDung, dangMo = []) {
+  const mau = KHOA_THEO_UNG_DUNG[ungDung]
+  const hop = mau ? grades.filter(g => mau.test(g) || dangMo.includes(g)) : grades
+  return hop.length ? hop : grades
+}
 
 /** kiểm tra bài trước khi lưu → câu báo lỗi, hoặc null nếu được. tests: [{ expected }] */
 export function loiBaiLuyen(bai, tests = []) {

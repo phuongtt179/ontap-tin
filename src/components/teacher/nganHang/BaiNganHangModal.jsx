@@ -6,7 +6,7 @@ import { X, Loader2, Eye, Pencil } from 'lucide-react'
 import { useAuth } from '../../../context/AuthContext'
 import { useGrades } from '../../../hooks/useGrades'
 import { layBaiDayDu, luuBaiDayDu } from '../../../data/nganHang'
-import { loiBaiLuyen, DANG_PYTHON, DO_KHO } from '../../../domain/nganHang'
+import { loiBaiLuyen, khoaHopUngDung, DANG_PYTHON, DO_KHO } from '../../../domain/nganHang'
 import { testHopLe } from '../../../domain/deThi'
 import MarkdownContent from '../../ui/MarkdownContent'
 import KhungTest from '../deThi/KhungTest'
@@ -90,9 +90,9 @@ export default function BaiNganHangModal({ id, onClose, onDone }) {
               <textarea value={form.loi_giai} onChange={e => doi('loi_giai', e.target.value)} rows={6} className={`mt-1 ${o} font-mono text-xs`} />
             </label>
             <div className="text-sm">
-              <span className="font-medium text-gray-700">Mở cho học sinh khoá</span>
+              <span className="font-medium text-gray-700">Mở cho học sinh khoá</span> <span className="text-xs text-gray-400">(chỉ hiện khoá Python)</span>
               <div className="flex flex-wrap gap-2 mt-1">
-                {grades.map(g => {
+                {khoaHopUngDung(grades, 'python', form.khoa).map(g => {
                   const co = form.khoa.includes(g)
                   return <button key={g} type="button" onClick={() => doi('khoa', co ? form.khoa.filter(x => x !== g) : [...form.khoa, g])}
                     className={`px-2.5 py-1 rounded-full text-xs border ${co ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-300'}`}>{g}</button>

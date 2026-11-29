@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **419** hàm / hằng · thiếu mô tả: **65**
+Tổng: **420** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -105,7 +105,8 @@ Tổng: **419** hàm / hằng · thiếu mô tả: **65**
 - `UNG_DUNG` *(hằng)* — ứng dụng của bài → nhãn hiển thị
 - `CACH_CHAM` *(hằng)* — cách chấm → nhãn hiển thị
 - `DO_KHO` *(hằng)* — độ khó → nhãn hiển thị
-- `DANG_PYTHON` *(hằng)* — dạng bài Python — khớp chuyên đề khoá Cơ bản + 8 chuyên đề khoá Nâng cao (chuẩn hoá 25/11/2026 theo dạng bài codemath)
+- `DANG_PYTHON` *(hằng)* — dạng bài Python — khớp chuyên đề khoá Python A (Cơ bản + 8 chuyên đề Nâng cao, theo dạng bài codemath) + các chuyên đề thuật toán khoá Python B (THCS)
+- `khoaHopUngDung(grades, ungDung, dangMo = [])` — các khoá nên hiện khi mở bài của ứng dụng cho học sinh (bài Python chỉ hiện khoá Python, không mở nhầm sang khoá Scratch). Luôn giữ các khoá bài đang được mở (để bỏ tick được). Không khoá nào khớp → trả mọi khoá.
 - `loiBaiLuyen(bai, tests = [])` — kiểm tra bài trước khi lưu → câu báo lỗi, hoặc null nếu được. tests: [{ expected }]
 - `chonNgauNhien(cacBai, yeuCau, { boQua = new Set()` — Chọn đề ngẫu nhiên từ ngân hàng. cacBai: [{ id, dang, do_kho, tu_khoa_hoc }]; yeuCau: [{ so, do_kho?, dang? }] (mỗi dòng: lấy `so` bài thoả điều kiện); boQua: Set id không lấy (đã dùng / đã có trong đề); tranhKhoaHoc: bỏ bài chép từ khoá học. → { ids } hoặc { loi: 'câu báo' } nếu không đủ bài. Một bài không bị chọn 2 lần.
 - `locBai(ds, { tim = '', dang = '', do_kho = '', khoa = '', boKhoaHoc = false } = {})` — lọc danh sách bài: tìm (không dấu) theo tên / nguồn, dạng, độ khó, khoá được mở, bỏ bài từ khoá học

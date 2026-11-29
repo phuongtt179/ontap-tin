@@ -1,5 +1,6 @@
-// Xuất giáo trình 5 khoá (chưa có học sinh) ra PDF: lý thuyết + đề bài tập thực hành (không kèm đáp án / test). Không đưa PDF lên Git.
-// Chạy: node scripts/xuat-giao-trinh-pdf.mjs [thư mục ra, mặc định GiaoTrinh_PDF] — cần Chrome; sửa danh sách KHOA nếu muốn khoá khác.
+// Xuất giáo trình ra PDF: lý thuyết + đề bài tập thực hành (không kèm đáp án / test). Không đưa PDF lên Git.
+// Chạy: node scripts/xuat-giao-trinh-pdf.mjs [thư mục ra, mặc định GiaoTrinh_PDF] ["TÊN KHOÁ" …] — cần Chrome.
+// Không ghi tên khoá → 5 khoá mặc định. Ghi tên khoá → xuất cả bài CHƯA xuất bản của khoá đó (để duyệt trước khi mở).
 import pg from 'pg'
 import { readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { execFileSync } from 'child_process'
@@ -14,7 +15,8 @@ import { parseTasks } from '../src/domain/baiThucHanh.js'
 const RA = resolve(process.argv[2] || 'GiaoTrinh_PDF')
 mkdirSync(RA, { recursive: true })
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
-const KHOA = ['PYTHON A CƠ BẢN', 'PYTHON A NÂNG CAO', 'PYTHON A LUYỆN THI', 'SCRATCH NÂNG CAO', 'SCRATCH LUYỆN THI D1']
+const CHON = process.argv.slice(3)
+const KHOA = CHON.length ? CHON : ['PYTHON A CƠ BẢN', 'PYTHON A NÂNG CAO', 'PYTHON A LUYỆN THI', 'SCRATCH NÂNG CAO', 'SCRATCH LUYỆN THI D1']
 
 const env = readFileSync('.env', 'utf8')
 const url = env.match(/^\s*NEON_DATABASE_URL\s*=\s*['"]?([^'"\s]+)/m)[1]
@@ -57,7 +59,7 @@ img { max-width: 100%; }
 for (const khoa of KHOA) {
   const g = (await c.query(`select ai_scope from grades where value = $1`, [khoa])).rows[0]
   const ls = (await c.query(`select title, topic, description, ai_context, practice_instructions, "order" from lessons
-    where grade = $1 and is_published order by "order"`, [khoa])).rows
+    where grade = $1 and (is_published or $2) order by "order"`, [khoa, CHON.length > 0])).rows
   const theoChuDe = new Map()
   for (const l of ls) { const k = l.topic || 'Khác'; if (!theoChuDe.has(k)) theoChuDe.set(k, []); theoChuDe.get(k).push(l) }
   const chuDe = [...theoChuDe.keys()].sort((a, b) => soDau(a) - soDau(b) || a.localeCompare(b, 'vi'))

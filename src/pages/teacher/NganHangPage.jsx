@@ -7,7 +7,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useGrades } from '../../hooks/useGrades'
 import { useNganHang } from '../../hooks/useNganHang'
 import { xoaBaiLuyen, moNhieuBaiChoKhoa, dongNhieuBaiVoiKhoa } from '../../data/nganHang'
-import { locBai, DO_KHO, LOC_TRONG } from '../../domain/nganHang'
+import { locBai, khoaHopUngDung, DO_KHO, LOC_TRONG } from '../../domain/nganHang'
 import LocBaiNganHang from '../../components/teacher/nganHang/LocBaiNganHang'
 import BaiNganHangModal from '../../components/teacher/nganHang/BaiNganHangModal'
 
@@ -16,7 +16,8 @@ const TRANG = 100
 
 export default function NganHangPage() {
   const { canDelete } = useAuth()
-  const { grades } = useGrades()
+  const { grades: tatCaKhoa } = useGrades()
+  const grades = useMemo(() => khoaHopUngDung(tatCaKhoa, 'python'), [tatCaKhoa])   // bài Python chỉ mở cho khoá Python
   const { ds, taiLai } = useNganHang('python')
   const [loc, setLoc] = useState(LOC_TRONG)
   const [chon, setChon] = useState(new Set())

@@ -39,6 +39,8 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (!chu) return
+  await chu.query(`delete from exam_bai where exam_id in (select id from exams where title like 'KIEM_THU_KY_THI_%')`)
+  await chu.query(`delete from exams where title like 'KIEM_THU_KY_THI_%'`)
   await chu.query(`delete from bai_luyen where ten like 'KIEM_THU_BAI_%'`)
   await chu.query(`delete from student_enrollments where grade like 'KIEM_THU_KHOA_NH_%'`)
   await chu.query(`delete from grades where value like 'KIEM_THU_KHOA_NH_%'`)
@@ -92,6 +94,21 @@ describe.skipIf(!coDu)('ngân hàng bài (qua src/data/nganHang.js)', () => {
     const mo = (await chu.query('select grade from bai_luyen_mo where bai_id = $1', [baiId])).rows.map(x => x.grade)
     expect(mo).toEqual([KHOA])
     expect((await layKetQuaCuaEm(hs.id)).data.some(k => k.bai_id === baiId)).toBe(false)
+  }, 30000)
+
+  it('học sinh KHÔNG đọc được đề bài nằm trong kỳ thi của KHOÁ KHÁC; kỳ thi khoá mình đang mở thì đọc được', async () => {
+    await chu.query('delete from bai_luyen_mo where bai_id = $1', [baiId])          // bỏ mở cho khoá thử
+    const [ex] = (await chu.query(`insert into exams (title, grade, is_active) values ($1, 'SCRATCH NÂNG CAO', false) returning id`, [`KIEM_THU_KY_THI_${GIO}`])).rows
+    await chu.query(`insert into exam_bai (exam_id, thu_tu, ten, bai_luyen_id) values ($1, 0, $2, $3)`, [ex.id, TEN, baiId])
+    try {
+      ctx.ai = hs.client
+      expect((await layDeBai(baiId)).data).toBeNull()                               // demo1 không học khoá SCRATCH NÂNG CAO
+      await chu.query(`update exams set grade = $2, is_active = true where id = $1`, [ex.id, KHOA])   // kỳ thi khoá em, đang mở → đọc được đề
+      expect((await layDeBai(baiId)).data?.ten).toBe(TEN)
+    } finally {
+      await chu.query('delete from exam_bai where exam_id = $1', [ex.id])
+      await chu.query('delete from exams where id = $1', [ex.id])
+    }
   }, 30000)
 
   it('giáo viên xoá bài', async () => {

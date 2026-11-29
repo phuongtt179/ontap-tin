@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { loiBaiLuyen, chonNgauNhien, locBai, DANG_PYTHON } from './nganHang'
+import { loiBaiLuyen, chonNgauNhien, locBai, khoaHopUngDung, DANG_PYTHON } from './nganHang'
 
 describe('loiBaiLuyen — kiểm tra bài ngân hàng trước khi lưu', () => {
   const bai = { ten: 'Tổng', ung_dung: 'python', cach_cham: 'test', do_kho: 'de' }
@@ -56,5 +56,22 @@ describe('locBai — lọc ngân hàng', () => {
     expect(locBai(ds, { do_kho: 'kho' }).map(b => b.id)).toEqual([2])
     expect(locBai(ds, { khoa: 'K1' }).map(b => b.id)).toEqual([1])
     expect(locBai(ds, { boKhoaHoc: true }).map(b => b.id)).toEqual([1])
+  })
+})
+
+describe('khoaHopUngDung — bài Python không mở nhầm cho khoá Scratch', () => {
+  const khoa = ['PYTHON A CƠ BẢN', 'PYTHON B NÂNG CAO', 'SCRATCH D1', 'SCRATCH NÂNG CAO', 'KN-TIỂU HỌC', 'Năng lực AI']
+  it('bài Python chỉ hiện khoá Python', () => {
+    expect(khoaHopUngDung(khoa, 'python')).toEqual(['PYTHON A CƠ BẢN', 'PYTHON B NÂNG CAO'])
+  })
+  it('bài Scratch chỉ hiện khoá Scratch; bài kĩ năng hiện khoá KN', () => {
+    expect(khoaHopUngDung(khoa, 'scratch')).toEqual(['SCRATCH D1', 'SCRATCH NÂNG CAO'])
+    expect(khoaHopUngDung(khoa, 'word')).toEqual(['KN-TIỂU HỌC'])
+  })
+  it('giữ khoá bài đang được mở (để bỏ tick được), kể cả khi mở nhầm', () => {
+    expect(khoaHopUngDung(khoa, 'python', ['SCRATCH D1'])).toEqual(['PYTHON A CƠ BẢN', 'PYTHON B NÂNG CAO', 'SCRATCH D1'])
+  })
+  it('không khoá nào khớp → hiện mọi khoá', () => {
+    expect(khoaHopUngDung(['Lớp tin 1', 'Lớp tin 2'], 'python')).toEqual(['Lớp tin 1', 'Lớp tin 2'])
   })
 })
