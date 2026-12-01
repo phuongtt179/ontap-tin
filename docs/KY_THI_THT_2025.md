@@ -1,61 +1,61 @@
 # Kỳ thi Tin học trẻ Bảng A 2025 — danh sách tổng
 
 Tạo 24/11/2026. Danh sách kỳ thi theo https://laptrinh.codemath.vn/contests/?search=tin%20h%E1%BB%8Dc%20tr%E1%BA%BB%20b%E1%BA%A3ng%20A.
-Trong app: trang **Đề thi** (giáo viên) → mỗi kỳ là 1 đề thi khoá **PYTHON A LUYỆN THI**, đang **tắt**; nút **Các bài** để thêm / sửa đề và test.
+Trong app: trang **Đề thi** (giáo viên) → mỗi kỳ là 1 đề thi khoá **PYTHON A LUYỆN THI** (thầy đã bật cả 33 kỳ); nút **Các bài** để thêm / sửa đề và test.
 
 Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đề — thầy cô bổ sung · ⚠ cần thầy cô kiểm tra lại.
 
-**Tổng: 33 kỳ thi, 144 bài — có đề 85 bài, còn thiếu 59 bài.**
+**Tổng: 33 kỳ thi, 144 bài — đủ đề + test cả 144 bài** (01/12/2026: bổ sung 59 bài còn thiếu từ `docs/De_THT_bang_A_2025_2026.md`, thầy chép từ codemath).
 
 | Kỳ thi | Giờ | Số bài | Có đề | Còn thiếu |
 |---|---|---|---|---|
-| [Chung kết quốc gia](https://laptrinh.codemath.vn/contest/25ckqg) | 120 phút | 5 | 4 | Dãy số |
-| [Khu vực miền Bắc + Trung](https://laptrinh.codemath.vn/contest/25kvbtr) | 100 phút | 5 | 4 | Ghép hình vuông |
-| [Khu vực miền Nam](https://laptrinh.codemath.vn/contest/25kvn) | 100 phút | 5 | 4 | Đồng hồ |
+| [Chung kết quốc gia](https://laptrinh.codemath.vn/contest/25ckqg) | 120 phút | 5 | 5 | — |
+| [Khu vực miền Bắc + Trung](https://laptrinh.codemath.vn/contest/25kvbtr) | 100 phút | 5 | 5 | — |
+| [Khu vực miền Nam](https://laptrinh.codemath.vn/contest/25kvn) | 100 phút | 5 | 5 | — |
 | [Sơ khảo toàn quốc – Đợt 1](https://laptrinh.codemath.vn/contest/25_sk1) | 90 phút | 5 | 5 | — |
 | [Sơ khảo toàn quốc – Đợt 2](https://laptrinh.codemath.vn/contest/25_sk2) | 90 phút | 5 | 5 | — |
 | [Sơ khảo toàn quốc – Đợt 3](https://laptrinh.codemath.vn/contest/25_sk3) | 90 phút | 5 | 5 | — |
 | [Hà Nội – Vòng sơ khảo](https://laptrinh.codemath.vn/contest/25_hn_sk) | 90 phút | 5 | 5 | — |
-| [Hà Nội – Chung kết](https://laptrinh.codemath.vn/contest/25_hn_ck) | 120 phút | 5 | 2 | Tính biểu thức, Lấy bóng, Tổng dãy đặc biệt |
-| [Gia Lai – Ninh Bình](https://laptrinh.codemath.vn/contest/2025_gl_nb) | 90 phút | 5 | 3 | Để dành, Đứng cạnh nhau |
-| [Hà Nội – Gia Lâm](https://laptrinh.codemath.vn/contest/26_hn_gl) | 90 phút | 4 | 0 | Mua vở, Hình chữ nhật, Dãy số, Tin học trẻ huyện Gia Lâm |
+| [Hà Nội – Chung kết](https://laptrinh.codemath.vn/contest/25_hn_ck) | 120 phút | 5 | 5 | — |
+| [Gia Lai – Ninh Bình](https://laptrinh.codemath.vn/contest/2025_gl_nb) | 90 phút | 5 | 5 | — |
+| [Hà Nội – Gia Lâm](https://laptrinh.codemath.vn/contest/26_hn_gl) | 90 phút | 4 | 4 | — |
 | [Vũng Tàu – TP Vũng Tàu](https://laptrinh.codemath.vn/contest/tpvt_25) | 120 phút | 4 | 4 | — |
-| [Bắc Ninh – Thuận Thành](https://laptrinh.codemath.vn/contest/thth25) | 90 phút | 4 | 2 | Hàng gạch, Đổi quà |
-| [Vĩnh Long – Vũng Liêm](https://laptrinh.codemath.vn/contest/vl_vl25) | 120 phút | 4 | 3 | Tính giá trị biểu thức |
-| [Quảng Ninh](https://laptrinh.codemath.vn/contest/qni_25) | 90 phút | 5 | 3 | Diện tích, Tách số |
+| [Bắc Ninh – Thuận Thành](https://laptrinh.codemath.vn/contest/thth25) | 90 phút | 4 | 4 | — |
+| [Vĩnh Long – Vũng Liêm](https://laptrinh.codemath.vn/contest/vl_vl25) | 120 phút | 4 | 4 | — |
+| [Quảng Ninh](https://laptrinh.codemath.vn/contest/qni_25) | 90 phút | 5 | 5 | — |
 | [Đà Nẵng](https://laptrinh.codemath.vn/contest/dn25) | 100 phút | 4 | 4 | — |
 | [Bắc Giang](https://laptrinh.codemath.vn/contest/25_bg) | 90 phút | 5 | 5 | — |
-| [Bắc Ninh + Quảng Bình](https://laptrinh.codemath.vn/contest/25_bn_qb) | 120 phút | 5 | 0 | Đồng xu, Thứ mấy, Ốc sên, Số chẵn đẹp, Robot điều hòa |
-| [Bình Dương](https://laptrinh.codemath.vn/contest/25_bd) | 90 phút | 5 | 0 | Viên bi, Tháng mấy, Gấp ba, Chênh lệch 1, Tìm kho báu |
-| [Khánh Hòa](https://laptrinh.codemath.vn/contest/25_kh) | 90 phút | 4 | 0 | Giữa AB, Tách lẻ, Dãy số, Số trùng |
-| [Quảng Trị + Hưng Yên](https://laptrinh.codemath.vn/contest/25_qtr_hy) | 90 phút | 5 | 0 | Giờ thi, Thẻ bài, Đồng xu, Số đẹp, Số tích liên tiếp |
-| [Nghệ An + Vĩnh Long](https://laptrinh.codemath.vn/contest/25_na_vl) | 90 phút | 5 | 0 | Gấp ba, Bóng đèn, Xếp domino, Mật mã, Số cân bằng |
-| [Lâm Đồng](https://laptrinh.codemath.vn/contest/25_ld) | 90 phút | 5 | 0 | Diện tích, Hạt dẻ, Tô màu, Đếm ký tự, Biến đổi số |
-| [Tuyên Quang](https://laptrinh.codemath.vn/contest/25_tq) | 120 phút | 4 | 0 | Bánh quy, Số có ba chữ số, Tổng cặp số, Số chẵn lẻ đan xen |
-| [Vĩnh Phúc](https://laptrinh.codemath.vn/contest/25_vp) | 90 phút | 4 | 0 | Giữa A và B, Tách số, Tính tổng, Ký tự liên tiếp |
+| [Bắc Ninh + Quảng Bình](https://laptrinh.codemath.vn/contest/25_bn_qb) | 120 phút | 5 | 5 | — |
+| [Bình Dương](https://laptrinh.codemath.vn/contest/25_bd) | 90 phút | 5 | 5 | — |
+| [Khánh Hòa](https://laptrinh.codemath.vn/contest/25_kh) | 90 phút | 4 | 4 | — |
+| [Quảng Trị + Hưng Yên](https://laptrinh.codemath.vn/contest/25_qtr_hy) | 90 phút | 5 | 5 | — |
+| [Nghệ An + Vĩnh Long](https://laptrinh.codemath.vn/contest/25_na_vl) | 90 phút | 5 | 5 | — |
+| [Lâm Đồng](https://laptrinh.codemath.vn/contest/25_ld) | 90 phút | 5 | 5 | — |
+| [Tuyên Quang](https://laptrinh.codemath.vn/contest/25_tq) | 120 phút | 4 | 4 | — |
+| [Vĩnh Phúc](https://laptrinh.codemath.vn/contest/25_vp) | 90 phút | 4 | 4 | — |
 | [Đà Nẵng – Hải Châu](https://laptrinh.codemath.vn/contest/2025_hc) | 100 phút | 4 | 4 | — |
 | [Đà Nẵng – Hòa Vang](https://laptrinh.codemath.vn/contest/2025_hv) | 90 phút | 3 | 3 | — |
 | [Quảng Ninh – Đông Triều](https://laptrinh.codemath.vn/contest/2025_dtr) | 120 phút | 4 | 4 | — |
-| [Hà Nội – Bắc Từ Liêm](https://laptrinh.codemath.vn/contest/2025_btl) | 90 phút | 3 | 1 | Ma trận xoắn ốc, Ký tự |
-| [Hà Nội – Nam Từ Liêm](https://laptrinh.codemath.vn/contest/2025_ntl) | 120 phút | 4 | 3 | Đoạn thẳng |
-| [Đà Nẵng – Sơn Trà](https://laptrinh.codemath.vn/contest/2025_str) | 120 phút | 4 | 3 | Diện tích |
+| [Hà Nội – Bắc Từ Liêm](https://laptrinh.codemath.vn/contest/2025_btl) | 90 phút | 3 | 3 | — |
+| [Hà Nội – Nam Từ Liêm](https://laptrinh.codemath.vn/contest/2025_ntl) | 120 phút | 4 | 4 | — |
+| [Đà Nẵng – Sơn Trà](https://laptrinh.codemath.vn/contest/2025_str) | 120 phút | 4 | 4 | — |
 | [Đà Nẵng – Liên Chiểu](https://laptrinh.codemath.vn/contest/2025_lc) | 90 phút | 3 | 3 | — |
 | [Đà Nẵng – Ngũ Hành Sơn](https://laptrinh.codemath.vn/contest/2025_nghs) | 90 phút | 4 | 4 | — |
-| [Đà Nẵng – Thanh Khê](https://laptrinh.codemath.vn/contest/2025_thkh) | 120 phút | 3 | 2 | Robot thất lạc |
+| [Đà Nẵng – Thanh Khê](https://laptrinh.codemath.vn/contest/2025_thkh) | 120 phút | 3 | 3 | — |
 
 ## Chi tiết từng kỳ
 
 ### Chung kết quốc gia (120 phút)
 
 1. ✅ **Đếm ô màu** — codemath, bài [dom_qg25](https://laptrinh.codemath.vn/problem/dom_qg25).
-2. ❌ **Dãy số** — Chưa có đề — thầy cô bổ sung đề bài và test.
+2. ✅ **Dãy số** — đề từ codemath (thầy cung cấp 01/12/2026).
 3. ✅ **Số đối xứng** — codemath, bài [sdx_qg25](https://laptrinh.codemath.vn/problem/sdx_qg25).
 4. ✅ **Đảo đoạn** — codemath, bài [ddoan_qg25](https://laptrinh.codemath.vn/problem/ddoan_qg25).
 5. ✅ **Tô màu** — codemath, bài [tomau_qg25](https://laptrinh.codemath.vn/problem/tomau_qg25).
 
 ### Khu vực miền Bắc + Trung (100 phút)
 
-1. ❌ **Ghép hình vuông** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Ghép hình vuông** — đề từ codemath (thầy cung cấp 01/12/2026).
 2. ✅ **Xây nhà** — codemath, bài [xnh_kv25](https://laptrinh.codemath.vn/problem/xnh_kv25).
 3. ✅ **Tìm chữ số** — codemath, bài [tcs_kv25](https://laptrinh.codemath.vn/problem/tcs_kv25).
 4. ✅ **Chia hết cho 3** — codemath, bài [ch3_kv25](https://laptrinh.codemath.vn/problem/ch3_kv25).
@@ -63,7 +63,7 @@ Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đ�
 
 ### Khu vực miền Nam (100 phút)
 
-1. ❌ **Đồng hồ** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Đồng hồ** — đề từ codemath (thầy cung cấp 01/12/2026).
 2. ✅ **Tính tổng cột** — codemath, bài [ttcot_kv25n](https://laptrinh.codemath.vn/problem/ttcot_kv25n).
 3. ✅ **Dãy số con lắc** — codemath, bài [dscl_kv25n](https://laptrinh.codemath.vn/problem/dscl_kv25n).
 4. ✅ **Xâu** — codemath, bài [xau_kv25n](https://laptrinh.codemath.vn/problem/xau_kv25n).
@@ -103,26 +103,26 @@ Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đ�
 
 ### Hà Nội – Chung kết (120 phút)
 
-1. ❌ **Tính biểu thức** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Lấy bóng** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Tổng dãy đặc biệt** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Tính biểu thức** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Lấy bóng** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Tổng dãy đặc biệt** — đề từ codemath (thầy cung cấp 01/12/2026).
 4. ✅ **Tổng hai đường chéo** — codemath, bài [thdc_hn25](https://laptrinh.codemath.vn/problem/thdc_hn25).
 5. ✅ **Biến đổi dãy số** — codemath, bài [bdds_hn25](https://laptrinh.codemath.vn/problem/bdds_hn25).
 
 ### Gia Lai – Ninh Bình (90 phút)
 
 1. ✅ **Chạy bộ** — sách "Lập trình giải toán Python" (bài đã soạn trong khoá Python, thêm test). ⚠ trùng tên bài trong sách (kỳ khác cùng năm) — codemath không công khai đề kỳ này, nên đối chiếu đề gốc
-2. ❌ **Để dành** — Chưa có đề — thầy cô bổ sung đề bài và test.
+2. ✅ **Để dành** — đề từ codemath (thầy cung cấp 01/12/2026).
 3. ✅ **Tổng dãy K** — sách "Lập trình giải toán Python" (bài đã soạn trong khoá Python, thêm test). ⚠ trùng tên bài trong sách (kỳ khác cùng năm) — codemath không công khai đề kỳ này, nên đối chiếu đề gốc
-4. ❌ **Đứng cạnh nhau** — Chưa có đề — thầy cô bổ sung đề bài và test.
+4. ✅ **Đứng cạnh nhau** — đề từ codemath (thầy cung cấp 01/12/2026).
 5. ✅ **Chu vi tam giác** — sách "Lập trình giải toán Python" (bài đã soạn trong khoá Python, thêm test). ⚠ trùng tên bài trong sách (kỳ khác cùng năm) — codemath không công khai đề kỳ này, nên đối chiếu đề gốc
 
 ### Hà Nội – Gia Lâm (90 phút)
 
-1. ❌ **Mua vở** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Hình chữ nhật** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Dãy số** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Tin học trẻ huyện Gia Lâm** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Mua vở** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Hình chữ nhật** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Dãy số** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ✅ **Tin học trẻ huyện Gia Lâm** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Vũng Tàu – TP Vũng Tàu (120 phút)
 
@@ -134,22 +134,22 @@ Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đ�
 ### Bắc Ninh – Thuận Thành (90 phút)
 
 1. ✅ **Tính tổng** — sách "Lập trình giải toán Python" (bài đã soạn trong khoá Python, thêm test).
-2. ❌ **Hàng gạch** — Chưa có đề — thầy cô bổ sung đề bài và test.
+2. ✅ **Hàng gạch** — đề từ codemath (thầy cung cấp 01/12/2026).
 3. ✅ **Số tròn** — codemath, bài [stron](https://laptrinh.codemath.vn/problem/stron).
-4. ❌ **Đổi quà** — Chưa có đề — thầy cô bổ sung đề bài và test.
+4. ✅ **Đổi quà** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Vĩnh Long – Vũng Liêm (120 phút)
 
 1. ✅ **Tính tổng** — codemath, bài [ttong_vl_vl25](https://laptrinh.codemath.vn/problem/ttong_vl_vl25).
 2. ✅ **Thi đấu bóng đá** — codemath, bài [tdbd_vl_vl25](https://laptrinh.codemath.vn/problem/tdbd_vl_vl25).
-3. ❌ **Tính giá trị biểu thức** — Chưa có đề — thầy cô bổ sung đề bài và test.
+3. ✅ **Tính giá trị biểu thức** — đề từ codemath (thầy cung cấp 01/12/2026).
 4. ✅ **Tìm số dư** — codemath, bài [tsdu_vl_vl25](https://laptrinh.codemath.vn/problem/tsdu_vl_vl25).
 
 ### Quảng Ninh (90 phút)
 
-1. ❌ **Diện tích** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Diện tích** — đề từ codemath (thầy cung cấp 01/12/2026).
 2. ✅ **Vị trí** — codemath, bài [vtri_qni25](https://laptrinh.codemath.vn/problem/vtri_qni25).
-3. ❌ **Tách số** — Chưa có đề — thầy cô bổ sung đề bài và test.
+3. ✅ **Tách số** — đề từ codemath (thầy cung cấp 01/12/2026).
 4. ✅ **Dãy số** — codemath, bài [dso_qni25](https://laptrinh.codemath.vn/problem/dso_qni25).
 5. ✅ **Tặng kẹo** — codemath, bài [tkeo_qni25](https://laptrinh.codemath.vn/problem/tkeo_qni25).
 
@@ -170,64 +170,64 @@ Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đ�
 
 ### Bắc Ninh + Quảng Bình (120 phút)
 
-1. ❌ **Đồng xu** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Thứ mấy** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Ốc sên** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Số chẵn đẹp** — Chưa có đề — thầy cô bổ sung đề bài và test.
-5. ❌ **Robot điều hòa** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Đồng xu** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Thứ mấy** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Ốc sên** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ✅ **Số chẵn đẹp** — đề từ codemath (thầy cung cấp 01/12/2026).
+5. ✅ **Robot điều hòa** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Bình Dương (90 phút)
 
-1. ❌ **Viên bi** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Tháng mấy** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Gấp ba** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Chênh lệch 1** — Chưa có đề — thầy cô bổ sung đề bài và test.
-5. ❌ **Tìm kho báu** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Viên bi** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Tháng mấy** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Gấp ba** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ✅ **Chênh lệch 1** — đề từ codemath (thầy cung cấp 01/12/2026).
+5. ✅ **Tìm kho báu** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Khánh Hòa (90 phút)
 
-1. ❌ **Giữa AB** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Tách lẻ** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Dãy số** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Số trùng** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ⚠ **Giữa AB** — đề từ codemath (thầy cung cấp 01/12/2026). Đề gốc ghi ví dụ 2 in ra `0` nhưng phần kết quả nói in `NA` — đã sửa ví dụ thành `NA`.
+2. ✅ **Tách lẻ** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Dãy số** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ✅ **Số trùng** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Quảng Trị + Hưng Yên (90 phút)
 
-1. ❌ **Giờ thi** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Thẻ bài** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Đồng xu** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Số đẹp** — Chưa có đề — thầy cô bổ sung đề bài và test.
-5. ❌ **Số tích liên tiếp** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Giờ thi** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Thẻ bài** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Đồng xu** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ✅ **Số đẹp** — đề từ codemath (thầy cung cấp 01/12/2026).
+5. ✅ **Số tích liên tiếp** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Nghệ An + Vĩnh Long (90 phút)
 
-1. ❌ **Gấp ba** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Bóng đèn** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Xếp domino** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Mật mã** — Chưa có đề — thầy cô bổ sung đề bài và test.
-5. ❌ **Số cân bằng** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Gấp ba** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Bóng đèn** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Xếp domino** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ✅ **Mật mã** — đề từ codemath (thầy cung cấp 01/12/2026).
+5. ✅ **Số cân bằng** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Lâm Đồng (90 phút)
 
-1. ❌ **Diện tích** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Hạt dẻ** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Tô màu** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Đếm ký tự** — Chưa có đề — thầy cô bổ sung đề bài và test.
-5. ❌ **Biến đổi số** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Diện tích** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Hạt dẻ** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Tô màu** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ⚠ **Đếm ký tự** — đề từ codemath (thầy cung cấp 01/12/2026). Ví dụ 1 của đề gốc ghi N = 2 nhưng kết quả 2 chỉ đúng với N = 7 — đã sửa thành 7.
+5. ✅ **Biến đổi số** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Tuyên Quang (120 phút)
 
-1. ❌ **Bánh quy** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Số có ba chữ số** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Tổng cặp số** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Số chẵn lẻ đan xen** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Bánh quy** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Số có ba chữ số** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Tổng cặp số** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ⚠ **Số chẵn lẻ đan xen** — đề từ codemath (thầy cung cấp 01/12/2026). Đề gốc nói "ít nhất 2 chữ số" nhưng ví dụ 8..15 → 5 lại tính cả 8 và 9 — làm theo ví dụ (tính cả số 1 chữ số) và ghi rõ trong đề.
 
 ### Vĩnh Phúc (90 phút)
 
-1. ❌ **Giữa A và B** — Chưa có đề — thầy cô bổ sung đề bài và test.
-2. ❌ **Tách số** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Tính tổng** — Chưa có đề — thầy cô bổ sung đề bài và test.
-4. ❌ **Ký tự liên tiếp** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Giữa A và B** — đề từ codemath (thầy cung cấp 01/12/2026).
+2. ✅ **Tách số** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Tính tổng** — đề từ codemath (thầy cung cấp 01/12/2026).
+4. ✅ **Ký tự liên tiếp** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Đà Nẵng – Hải Châu (100 phút)
 
@@ -252,19 +252,19 @@ Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đ�
 ### Hà Nội – Bắc Từ Liêm (90 phút)
 
 1. ✅ **Tính tổng** — codemath, bài [tt_btl25](https://laptrinh.codemath.vn/problem/tt_btl25).
-2. ❌ **Ma trận xoắn ốc** — Chưa có đề — thầy cô bổ sung đề bài và test.
-3. ❌ **Ký tự** — Chưa có đề — thầy cô bổ sung đề bài và test.
+2. ✅ **Ma trận xoắn ốc** — đề từ codemath (thầy cung cấp 01/12/2026).
+3. ✅ **Ký tự** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Hà Nội – Nam Từ Liêm (120 phút)
 
 1. ✅ **Chu vi** — codemath, bài [chv_hn_ntl25](https://laptrinh.codemath.vn/problem/chv_hn_ntl25).
 2. ✅ **Tích lớn nhất** — codemath, bài [tln_hn_ntl25](https://laptrinh.codemath.vn/problem/tln_hn_ntl25).
 3. ✅ **Dãy số** — codemath, bài [ds_hn_ntl25](https://laptrinh.codemath.vn/problem/ds_hn_ntl25).
-4. ❌ **Đoạn thẳng** — Chưa có đề — thầy cô bổ sung đề bài và test.
+4. ✅ **Đoạn thẳng** — đề từ codemath (thầy cung cấp 01/12/2026).
 
 ### Đà Nẵng – Sơn Trà (120 phút)
 
-1. ❌ **Diện tích** — Đề gốc cần hình vẽ (vị trí a, b trên hình) — chưa đọc được hình, thầy cô bổ sung.
+1. ✅ **Diện tích** — đề từ codemath (thầy cung cấp 01/12/2026).
 2. ✅ **Trang sách** — codemath, bài [trs_str25](https://laptrinh.codemath.vn/problem/trs_str25).
 3. ✅ **Hái táo** — codemath, bài [haitao_str25](https://laptrinh.codemath.vn/problem/haitao_str25).
 4. ✅ **Số tròn** — codemath, bài [stron_str25](https://laptrinh.codemath.vn/problem/stron_str25).
@@ -284,7 +284,7 @@ Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đ�
 
 ### Đà Nẵng – Thanh Khê (120 phút)
 
-1. ❌ **Robot thất lạc** — Chưa có đề — thầy cô bổ sung đề bài và test.
+1. ✅ **Robot thất lạc** — đề từ codemath (thầy cung cấp 01/12/2026).
 2. ✅ **Ăn khế trả vàng** — codemath, bài [ankhe_thk25](https://laptrinh.codemath.vn/problem/ankhe_thk25).
 3. ✅ **Đếm ký tự** — codemath, bài [demkt_thk25](https://laptrinh.codemath.vn/problem/demkt_thk25).
 
@@ -293,4 +293,5 @@ Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đ�
 - Bài vẽ hình bằng Scratch (0 điểm) của Hòa Vang và Liên Chiểu không đưa vào (máy chấm Python không chấm được).
 - Lời giải mẫu và test do Claude tự viết, chạy thật; mọi ví dụ của đề gốc đều khớp; bài khó được đối chiếu với cách vét cạn.
 - Đề công khai trên codemath được diễn đạt lại, giữ nguyên dữ liệu vào / ra và ví dụ; không chép test của codemath.
-- Các kỳ 2026 trên codemath chưa công khai đề nên chưa làm.
+- 59 bài bổ sung 01/12/2026: đề giữ nguyên văn bản thầy chép từ codemath (hình đã chuyển sang Cloudinary của app); test do Claude tự sinh từ lời giải mẫu, ví dụ của đề đều khớp, bài khó đối chiếu vét cạn. Bài ở ngân hàng: nguồn "THT 2025 – <kỳ>", mở cho 8 khoá Python.
+- Các kỳ 2026 và Newton Sparks 2025 đã có đề trong `docs/De_THT_bang_A_2025_2026.md` nhưng chưa nhập.
