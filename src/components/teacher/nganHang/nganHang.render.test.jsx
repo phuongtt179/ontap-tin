@@ -14,6 +14,8 @@ import BaiNganHangModal from './BaiNganHangModal'
 import ChonBaiNganHang from './ChonBaiNganHang'
 import LocBaiNganHang from './LocBaiNganHang'
 import LamBaiLuyen from '../../student/luyenBai/LamBaiLuyen'
+import LamBaiScratch from '../../student/luyenBai/LamBaiScratch'
+import DanhSachScratch from '../../student/luyenBai/DanhSachScratch'
 import { LOC_TRONG } from '../../../domain/nganHang'
 
 const khong = () => {}
@@ -35,5 +37,14 @@ describe('ngân hàng bài + luyện bài', () => {
   it('học sinh: trang Luyện bài + làm 1 bài (đang tải)', () => {
     expect(renderToString(<MemoryRouter><LuyenBaiPage /></MemoryRouter>)).toContain('Luyện bài')
     expect(renderToString(<LamBaiLuyen baiId="b" userId="u" onQuayLai={khong} />)).toContain('animate-spin')
+  })
+  it('học sinh Scratch: cửa sổ làm bài (đang tải) + danh sách theo chủ đề', () => {
+    expect(renderToString(<LamBaiScratch baiId="b" userId="u" onQuayLai={khong} />)).toContain('animate-spin')
+    const ds = [{ id: 1, ten: 'Mây trôi', dang: 'S2.3 Chạy ngang, hiện lại phía kia' }, { id: 2, ten: 'Vẽ sao', dang: 'S1.2 Tự vẽ nhân vật' }]
+    const h = renderToString(<DanhSachScratch ds={ds} diem={{ 1: 10 }} chuDe="" onMo={khong} />)
+    expect(h).toContain('1. Giao diện và nhân vật')
+    expect(h).toContain('2. Toạ độ và di chuyển')
+    expect(h.indexOf('Vẽ sao')).toBeLessThan(h.indexOf('Mây trôi'))
+    expect(h).toContain('✅')
   })
 })

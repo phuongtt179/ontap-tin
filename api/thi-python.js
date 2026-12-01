@@ -6,10 +6,16 @@
 // • Luyện bài lẻ (ngân hàng bai_luyen): gửi luyen_bai_id thay session_id; không giới hạn lần, cách nhau ≥ 10 giây.
 // • Mỗi test tối đa 2 giây. Mỗi bài thi tối đa 10 lần nộp, tính lần cao nhất. Học sinh chỉ thấy đúng / sai / lỗi /
 //   quá giờ của từng test, không thấy input, output.
+// • Luyện kĩ năng SCRATCH (bai_luyen ung_dung = 'scratch', cach_cham = 'cau_truc'): gửi luyen_bai_id + du_an (project.json trình duyệt
+//   tách từ tệp .sb3 — không tải tệp lên Cloudinary) + tu_kiem (các mục học sinh tự tick). Máy chủ kiểm tra cấu trúc theo yêu cầu
+//   lưu ở bai_luyen_test (input = yêu cầu JSON, expected = tên yêu cầu) và ghi kết quả — học sinh không tự ghi kết quả được.
 import pg from 'pg'
 import { requireUser } from './_auth.js'
 import { chayWandbox } from '../src/utils/wandbox.js'
 import { TOI_DA_LAN, GIAY_MOI_TEST, DO_DAI_TOI_DA, chamLanNop, loiKhongDuocNop, diemKyThi, loiKhongDuocLuyen } from '../src/domain/chamPython.js'
+import { tachTuKiem, kiemTraDuAn, diemLuyenScratch } from '../src/domain/scratchLuyen.js'
+
+const KB_TOI_DA_DU_AN = 3000   // project.json (không kèm ảnh, âm thanh); Vercel nhận tối đa ~4,5 MB mỗi yêu cầu
 
 export const config = { maxDuration: 60 }
 
@@ -51,38 +57,70 @@ async function chayVaCham(ma, tests) {
   return chamLanNop(tests, ketQuaChay)
 }
 
-// Luyện bài lẻ từ ngân hàng (bai_luyen): không giới hạn lần, cách nhau ≥ 10 giây; chỉ bài mở cho khoá em đã được duyệt
-async function chamLuyen(res, user, baiId, ma) {
+// Luyện bài lẻ từ ngân hàng (bai_luyen): không giới hạn lần, cách nhau ≥ 10 giây; chỉ bài mở cho khoá em đã được duyệt.
+// cham(c, bai) → { luu: ket_qua lưu vào bai_luyen_nop, diem, traVe: phần trả cho học sinh }; ungDung: chỉ nhận bài của ứng dụng này.
+async function luyen(res, user, baiId, ungDung, code, cham) {
   const c = await db().connect()
   try {
     const laGiaoVien = ['teacher', 'assistant'].includes(user.role)
-    const { rows: [bai] } = await c.query('select id, ung_dung, cach_cham from public.bai_luyen where id = $1', [baiId])
+    const { rows: [bai] } = await c.query('select id, ung_dung, cach_cham, de_bai from public.bai_luyen where id = $1', [baiId])
     const { rows: [mo] } = await c.query(
       `select 1 from public.bai_luyen_mo m join public.student_enrollments e on e.grade = m.grade
        where m.bai_id = $1 and e.user_id = $2 and e.is_approved = true limit 1`, [baiId, user.id])
     const { rows: [cuoi] } = await c.query('select created_at from public.bai_luyen_nop where user_id = $1 order by created_at desc limit 1', [user.id])
     const loi = loiKhongDuocLuyen({ bai, duocMo: !!mo, laGiaoVien, lanCuoi: cuoi?.created_at })
     if (loi) return res.status(loi === 'forbidden' ? 403 : loi === 'cho_chut' ? 429 : 400).json({ error: loi })
-    const { rows: tests } = await c.query('select input, expected, diem from public.bai_luyen_test where bai_id = $1 order by thu_tu, id', [baiId])
-    const { ket_qua, diem } = await chayVaCham(ma, tests)
+    if (bai.ung_dung !== ungDung) return res.status(400).json({ error: 'khong_cham_tu_dong' })
+    const { luu, diem, traVe } = await cham(c, bai)
     await c.query('begin')
     await c.query('insert into public.bai_luyen_nop (bai_id, user_id, code, ket_qua, diem) values ($1, $2, $3, $4, $5)',
-      [baiId, user.id, ma, JSON.stringify(ket_qua), diem])
+      [baiId, user.id, code, JSON.stringify(luu), diem])
     const { rows: [kq] } = await c.query(
       `insert into public.bai_luyen_ket_qua (bai_id, user_id, diem, so_lan) values ($1, $2, $3, 1)
        on conflict (bai_id, user_id) do update set diem = greatest(bai_luyen_ket_qua.diem, excluded.diem),
          so_lan = bai_luyen_ket_qua.so_lan + 1, cap_nhat = now()
        returning diem, so_lan`, [baiId, user.id, diem])
     await c.query('commit')
-    return res.status(200).json({ ket_qua, diem, diem_cao_nhat: Number(kq.diem), so_lan: kq.so_lan })
+    return res.status(200).json({ ...traVe, diem, diem_cao_nhat: Number(kq.diem), so_lan: kq.so_lan })
   } catch (e) {
     await c.query('rollback').catch(() => {})
     if (!e.maLoi) console.error('thi-python luyen', e)
     const maLoi = e.maLoi || 'loi_may_chu'
-    return res.status(maLoi === 'may_cham_loi' ? 503 : maLoi === 'de_chua_co_test' ? 400 : 500).json({ error: maLoi })
+    return res.status(maLoi === 'may_cham_loi' ? 503 : e.maLoi ? 400 : 500).json({ error: maLoi })
   } finally {
     c.release()
   }
+}
+
+/** luyện bài Python: chạy test trên Wandbox */
+function chamLuyen(res, user, baiId, ma) {
+  return luyen(res, user, baiId, 'python', ma, async (c) => {
+    const { rows: tests } = await c.query('select input, expected, diem from public.bai_luyen_test where bai_id = $1 order by thu_tu, id', [baiId])
+    const { ket_qua, diem } = await chayVaCham(ma, tests)
+    return { luu: ket_qua, diem, traVe: { ket_qua } }
+  })
+}
+
+/** đọc project.json học sinh gửi (trình duyệt tách từ tệp .sb3) → đối tượng dự án; lỗi → ném { maLoi } */
+function docDuAn(chuoi) {
+  if (chuoi.length > KB_TOI_DA_DU_AN * 1024) throw Object.assign(new Error('lon'), { maLoi: 'tep_qua_lon' })
+  try {
+    const p = JSON.parse(chuoi)
+    if (!Array.isArray(p?.targets)) throw new Error('khong_phai_sb3')
+    return p
+  } catch { throw Object.assign(new Error('sb3'), { maLoi: 'tep_khong_hop_le' }) }
+}
+
+/** luyện kĩ năng Scratch: kiểm tra cấu trúc project.json theo yêu cầu (bai_luyen_test) + các mục học sinh tự tick */
+function chamLuyenScratch(res, user, baiId, duAn, tenTep, tuKiemGui) {
+  return luyen(res, user, baiId, 'scratch', `[Scratch] ${String(tenTep || '').slice(0, 120)}`, async (c, bai) => {
+    const { rows: yc } = await c.query('select input, expected from public.bai_luyen_test where bai_id = $1 order by thu_tu, id', [baiId])
+    const cacYeuCau = yc.map(r => { try { return { ten: r.expected, yc: JSON.parse(r.input) } } catch { return { ten: r.expected, yc: null } } })
+    const soTuKiem = tachTuKiem(bai.de_bai).tuKiem.length
+    const tuKiem = Array.from({ length: soTuKiem }, (_, i) => Array.isArray(tuKiemGui) && tuKiemGui[i] === true)
+    const may = kiemTraDuAn(docDuAn(duAn), cacYeuCau)
+    return { luu: { may, tu_kiem: tuKiem }, diem: diemLuyenScratch(may, tuKiem), traVe: { may, tu_kiem: tuKiem } }
+  })
 }
 
 export default async function handler(req, res) {
@@ -90,6 +128,11 @@ export default async function handler(req, res) {
   const user = await requireUser(req, res)
   if (!user) return
   if (!process.env.CHAM_THI_DATABASE_URL) return res.status(500).json({ error: 'chua_cau_hinh' })
+
+  // luyen_bai_id + du_an: luyện kĩ năng Scratch (kiểm tra cấu trúc project.json tách từ tệp .sb3)
+  if (req.body?.luyen_bai_id && req.body?.du_an) {
+    return chamLuyenScratch(res, user, req.body.luyen_bai_id, String(req.body.du_an), req.body.ten_tep, req.body.tu_kiem)
+  }
 
   // luyen_bai_id: luyện bài lẻ trong ngân hàng (không gắn với lượt thi)
   if (req.body?.luyen_bai_id) {

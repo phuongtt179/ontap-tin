@@ -68,7 +68,8 @@ export const GIAY_GIUA_HAI_LAN_LUYEN = 10
  */
 export function loiKhongDuocLuyen({ bai, duocMo, laGiaoVien, lanCuoi }, bayGio = Date.now()) {
   if (!bai) return 'khong_co_bai'
-  if (bai.ung_dung !== 'python' || bai.cach_cham !== 'test') return 'khong_cham_tu_dong'
+  const tuDong = (bai.ung_dung === 'python' && bai.cach_cham === 'test') || (bai.ung_dung === 'scratch' && bai.cach_cham === 'cau_truc')
+  if (!tuDong) return 'khong_cham_tu_dong'
   if (!laGiaoVien && !duocMo) return 'forbidden'
   if (lanCuoi && bayGio - new Date(lanCuoi).getTime() < GIAY_GIUA_HAI_LAN_LUYEN * 1000) return 'cho_chut'
   return null

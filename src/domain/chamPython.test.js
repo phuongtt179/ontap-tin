@@ -125,5 +125,10 @@ describe('loiKhongDuocLuyen — luyện bài lẻ trong ngân hàng', () => {
   it('bài không có / không chấm tự động', () => {
     expect(loiKhongDuocLuyen({ bai: null, duocMo: true }, bay)).toBe('khong_co_bai')
     expect(loiKhongDuocLuyen({ bai: { ung_dung: 'scratch', cach_cham: 'tieu_chi' }, duocMo: true }, bay)).toBe('khong_cham_tu_dong')
+    expect(loiKhongDuocLuyen({ bai: { ung_dung: 'python', cach_cham: 'cau_truc' }, duocMo: true }, bay)).toBe('khong_cham_tu_dong')
+  })
+  it('bài luyện kĩ năng Scratch (kiểm tra cấu trúc .sb3) được nộp, vẫn chặn khoá chưa mở', () => {
+    expect(loiKhongDuocLuyen({ bai: { ung_dung: 'scratch', cach_cham: 'cau_truc' }, duocMo: true }, bay)).toBeNull()
+    expect(loiKhongDuocLuyen({ bai: { ung_dung: 'scratch', cach_cham: 'cau_truc' }, duocMo: false }, bay)).toBe('forbidden')
   })
 })

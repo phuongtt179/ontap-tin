@@ -1,4 +1,5 @@
-// Trang Ngân hàng bài (/teacher/ngan-hang): danh sách bài Python, lọc, thêm / sửa / xoá, mở – đóng nhiều bài cho 1 khoá.
+// Trang Ngân hàng bài (/teacher/ngan-hang): danh sách bài Python (thêm / sửa / xoá) hoặc bài luyện kĩ năng Scratch (xem, xoá),
+// lọc, mở – đóng nhiều bài cho 1 khoá (chỉ khoá cùng ứng dụng).
 // Dữ liệu: hooks/useNganHang + data/nganHang.js · lọc: domain/nganHang.locBai · sửa bài: components/teacher/nganHang/BaiNganHangModal.
 import { useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
@@ -7,7 +8,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useGrades } from '../../hooks/useGrades'
 import { useNganHang } from '../../hooks/useNganHang'
 import { xoaBaiLuyen, moNhieuBaiChoKhoa, dongNhieuBaiVoiKhoa } from '../../data/nganHang'
-import { locBai, khoaHopUngDung, DO_KHO, LOC_TRONG } from '../../domain/nganHang'
+import { locBai, khoaHopUngDung, DO_KHO, LOC_TRONG, UNG_DUNG } from '../../domain/nganHang'
 import LocBaiNganHang from '../../components/teacher/nganHang/LocBaiNganHang'
 import BaiNganHangModal from '../../components/teacher/nganHang/BaiNganHangModal'
 
@@ -16,9 +17,10 @@ const TRANG = 100
 
 export default function NganHangPage() {
   const { canDelete } = useAuth()
+  const [ungDung, setUngDung] = useState('python')
   const { grades: tatCaKhoa } = useGrades()
-  const grades = useMemo(() => khoaHopUngDung(tatCaKhoa, 'python'), [tatCaKhoa])   // bài Python chỉ mở cho khoá Python
-  const { ds, taiLai } = useNganHang('python')
+  const grades = useMemo(() => khoaHopUngDung(tatCaKhoa, ungDung), [tatCaKhoa, ungDung])   // bài Python chỉ mở cho khoá Python, Scratch cho khoá Scratch
+  const { ds, taiLai } = useNganHang(ungDung)
   const [loc, setLoc] = useState(LOC_TRONG)
   const [chon, setChon] = useState(new Set())
   const [khoaMo, setKhoaMo] = useState('')
@@ -49,12 +51,17 @@ export default function NganHangPage() {
   return (
     <div className="p-4 md:p-8 space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2"><Library size={24} /> Ngân hàng bài · 🐍 Python</h1>
-        <button onClick={() => setSua('moi')} className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+        <h1 className="text-2xl font-bold text-gray-800 flex items-center gap-2"><Library size={24} /> Ngân hàng bài
+          {['python', 'scratch'].map(u => (
+            <button key={u} onClick={() => { setUngDung(u); setChon(new Set()); setKhoaMo(''); setLoc(LOC_TRONG) }}
+              className={`text-sm font-medium px-3 py-1 rounded-full border ${ungDung === u ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-300'}`}>{UNG_DUNG[u]}</button>
+          ))}
+        </h1>
+        {ungDung === 'python' && <button onClick={() => setSua('moi')} className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
           <Plus size={16} /> Thêm bài
-        </button>
+        </button>}
       </div>
-      <LocBaiNganHang loc={loc} setLoc={l => { setLoc(l); setSoHien(TRANG) }} grades={grades} />
+      <LocBaiNganHang loc={loc} setLoc={l => { setLoc(l); setSoHien(TRANG) }} grades={grades} ungDung={ungDung} />
       <div className="flex flex-wrap items-center gap-2 text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">
         <span className="text-gray-600">Đã chọn <b>{chon.size}</b> bài</span>
         <button onClick={() => setChon(new Set(loc_.map(b => b.id)))} className="text-indigo-600 hover:underline">chọn hết {loc_.length} bài đang lọc</button>
@@ -86,7 +93,7 @@ export default function NganHangPage() {
                     {b.so_ky_thi > 0 && <span>Dùng ở {b.so_ky_thi} kỳ thi</span>}
                   </div>
                 </div>
-                <button onClick={() => setSua(b.id)} className="p-1.5 text-gray-400 hover:text-indigo-600" title="Sửa"><Pencil size={14} /></button>
+                {ungDung === 'python' && <button onClick={() => setSua(b.id)} className="p-1.5 text-gray-400 hover:text-indigo-600" title="Sửa"><Pencil size={14} /></button>}
                 {canDelete && <button onClick={() => xoa(b)} className="p-1.5 text-red-400 hover:text-red-600" title="Xoá"><Trash2 size={14} /></button>}
               </div>
             ))}

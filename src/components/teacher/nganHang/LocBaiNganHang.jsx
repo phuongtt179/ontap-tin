@@ -1,8 +1,9 @@
 // Thanh lọc ngân hàng bài (dùng chung: trang Ngân hàng bài, cửa sổ chọn bài cho kỳ thi). Lọc thật ở domain/nganHang.locBai.
 import { Search } from 'lucide-react'
 import { DANG_PYTHON, DO_KHO } from '../../../domain/nganHang'
+import { DANG_SCRATCH } from '../../../domain/scratchLuyen'
 
-export default function LocBaiNganHang({ loc, setLoc, grades = [], coKhoa = true }) {
+export default function LocBaiNganHang({ loc, setLoc, grades = [], coKhoa = true, ungDung = 'python' }) {
   const doi = (k, v) => setLoc(l => ({ ...l, [k]: v }))
   const o = 'border border-gray-300 rounded-lg px-2 py-1.5 text-sm bg-white'
   return (
@@ -12,7 +13,7 @@ export default function LocBaiNganHang({ loc, setLoc, grades = [], coKhoa = true
         <input value={loc.tim} onChange={e => doi('tim', e.target.value)} placeholder="Tìm tên, nguồn…" className={`${o} pl-7 w-48`} />
       </label>
       <select value={loc.dang} onChange={e => doi('dang', e.target.value)} className={o}>
-        <option value="">Mọi dạng</option>{DANG_PYTHON.map(d => <option key={d}>{d}</option>)}
+        <option value="">Mọi dạng</option>{(ungDung === 'scratch' ? DANG_SCRATCH : DANG_PYTHON).map(d => <option key={d}>{d}</option>)}
       </select>
       <select value={loc.do_kho} onChange={e => doi('do_kho', e.target.value)} className={o}>
         <option value="">Mọi độ khó</option>{Object.entries(DO_KHO).map(([k, v]) => <option key={k} value={k}>{v}</option>)}

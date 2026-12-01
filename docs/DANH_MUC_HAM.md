@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **423** hàm / hằng · thiếu mô tả: **65**
+Tổng: **433** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -123,6 +123,18 @@ Tổng: **423** hàm / hằng · thiếu mô tả: **65**
 - `ganTenYeuCau(ds, tenCua = {}, lopCua = {})` — gắn tên + lớp của em vào từng yêu cầu; created_at / fulfilled_at lấy cột mới, thiếu thì cột cũ
 - `locVaXepYeuCau(ds, { trangThai, theo = 'date', tangDan = false })` — yêu cầu theo trạng thái, xếp theo quà / tên / lớp (chữ, kiểu tiếng Việt) hoặc ngày (mặc định)
 - `quaTheoKhoa(ds, khoa)` — quà hiện khi lọc theo khoá: quà của khoá đó + quà chung; '__all__' → mọi quà
+
+### scratchLuyen.js — Quy tắc luyện kĩ năng Scratch (ngân hàng bài ung_dung = 'scratch', cach_cham = 'cau_truc'): • chủ đề / dạng bài (DANG_SCRATCH) để xếp danh sách bài kiểu codemath; • đề có phần "Tự kiểm tra" (học sinh tự tick) — tachTuKiem; • máy kiểm tra cấu trúc tệp .sb3 (project.json): có khối nào, bao nhiêu nhân vật / trang phục / phông nền / biến / danh sách — kiemTraDuAn. Hàm thuần: không gọi mạng, không giao diện → dùng chung trình duyệt và máy chủ (api/thi-python.js), kiểm tra tự động.
+
+- `CHU_DE_SCRATCH` *(hằng)* — 10 chủ đề luyện kĩ năng Scratch cơ bản (đã duyệt 01/12/2026)
+- `DANG_SCRATCH` *(hằng)* — dạng bài Scratch: mã S{chủ đề}.{số} + tên — cột bai_luyen.dang lưu "S2.3 Chạy ngang, hiện lại phía kia"
+- `chuDeCuaDang(dang)` — chủ đề của một dạng bài ("S2.3 …" → '2. Toạ độ và di chuyển'), không nhận ra → ''
+- `sapXepBaiScratch(ds)` — sắp bài Scratch theo dạng (S1.1 < S1.2 < … < S2.1 < … < S10.4, so số chứ không so chữ) rồi theo tên
+- `tachTuKiem(deBai)` — tách đề Scratch thành phần đề và danh sách tự kiểm tra (các dòng "- [ ] …" sau tiêu đề "Tự kiểm tra")
+- `tomTatDuAn(project)` — tóm tắt project.json của tệp .sb3 → { khoi: Set(opcode), nhanVat, trangPhuc, phongNen, bien, danhSach, amThanh }
+- `datYeuCau(tt, yc)` — một yêu cầu có đạt không (tt = tomTatDuAn)
+- `kiemTraDuAn(project, cacYeuCau = [])` — kiểm tra dự án theo danh sách yêu cầu [{ ten, yc }] → [{ ten, dat }]
+- `diemLuyenScratch(ketQuaMay = [], tuKiem = [])` — điểm 1 lần luyện Scratch (thang 10): máy kiểm + học sinh tự tick, mỗi mục ngang nhau; đạt hết = 10
 
 ### soanCauHoi.js — Quy tắc soạn câu hỏi (cửa sổ thêm / sửa của giáo viên): form trống, form từ câu đã lưu, kiểm tra + dữ liệu lưu theo 8 loại. Hàm thuần: không gọi mạng, không giao diện (lỗi trả về dạng chữ để nơi gọi hiện thông báo).
 
@@ -463,6 +475,10 @@ Tổng: **423** hàm / hằng · thiếu mô tả: **65**
 - `ghiNhatKyAi(studentId, cauHoi, traLoi, context)` — ghi nhật ký 1 lượt hỏi AI (câu hỏi + câu trả lời) để giáo viên xem lại. Không chờ, lỗi không chặn em học tiếp
 
 ## src/hooks/ — Hook giao diện (tải dữ liệu + trạng thái cho trang)
+
+### useBaiLuyen.js — Tải 1 bài luyện trong ngân hàng cho học sinh: đề (không kèm lời giải / test) + các lần nộp gần nhất của em. Dùng chung cho luyện Python (LamBaiLuyen) và luyện kĩ năng Scratch (LamBaiScratch).
+
+- `useBaiLuyen(baiId, userId)` — → { bai (null = đang tải, false = không mở được), cacLan, setCacLan }
 
 ### useBaiThucHanh.js — Phần THỰC HÀNH của trang Học bài: danh sách bài nộp theo từng ô bài, chọn tệp / ghi chú, nộp, nộp lại, chờ thầy cô nhận xét (hỏi lại định kỳ, nhẹ), AI chấm (chỉ khi bật chế độ AI trực tiếp — hiện tắt cố định). Trang Học bài chỉ việc gọi hook này và truyền kết quả xuống BanDoBaiThucHanh / ChiTietBaiThucHanh.
 

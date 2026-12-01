@@ -1,12 +1,11 @@
 // Làm 1 bài luyện trong ngân hàng: đọc đề, chọn file .py, nộp → máy chủ chấm ngay (api/thi-python.js, luyen_bai_id).
 // Không giới hạn số lần (cách nhau ≥ 10 giây). Học sinh chỉ thấy đúng / sai từng test, không thấy test.
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import toast from 'react-hot-toast'
-import { ArrowLeft, Loader2, Send, Upload } from 'lucide-react'
-import { layDeBai, layLanNopLuyen } from '../../../data/nganHang'
+import { Loader2, Send, Upload } from 'lucide-react'
+import { useBaiLuyen } from '../../../hooks/useBaiLuyen'
 import { apiFetch } from '../../../lib/apiFetch'
-import { DO_KHO } from '../../../domain/nganHang'
-import MarkdownContent from '../../ui/MarkdownContent'
+import KhungBaiLuyen from './KhungBaiLuyen'
 
 const KY = { dung: '✅', sai: '❌', loi: '💥', qua_gio: '⏱️' }
 const LOI = {
@@ -18,21 +17,10 @@ const LOI = {
 }
 
 export default function LamBaiLuyen({ baiId, userId, onQuayLai, onCham }) {
-  const [bai, setBai] = useState(null)
-  const [cacLan, setCacLan] = useState([])
+  const { bai, cacLan, setCacLan } = useBaiLuyen(baiId, userId)
   const [code, setCode] = useState('')
   const [tenFile, setTenFile] = useState('')
   const [dang, setDang] = useState(false)
-
-  useEffect(() => {
-    let huy = false
-    Promise.all([layDeBai(baiId), layLanNopLuyen(baiId, userId)]).then(([b, l]) => {
-      if (huy) return
-      setBai(b.data || false)
-      setCacLan(l.data || [])
-    })
-    return () => { huy = true }
-  }, [baiId, userId])
 
   async function chonFile(e) {
     const f = e.target.files?.[0]
@@ -58,19 +46,10 @@ export default function LamBaiLuyen({ baiId, userId, onQuayLai, onCham }) {
     }
   }
 
-  if (bai === null) return <div className="flex justify-center py-10"><Loader2 className="animate-spin text-gray-400" /></div>
-  if (bai === false) return <p className="text-sm text-gray-500">Không mở được bài này. <button onClick={onQuayLai} className="text-indigo-600">Quay lại</button></p>
   const caoNhat = cacLan.length ? Math.max(...cacLan.map(l => Number(l.diem))) : null
   const moiNhat = cacLan[0]
   return (
-    <div className="space-y-4">
-      <button onClick={onQuayLai} className="text-sm text-indigo-600 flex items-center gap-1"><ArrowLeft size={14} /> Danh sách bài</button>
-      <div className="bg-white rounded-2xl border border-gray-200 p-5">
-        <h2 className="text-lg font-bold text-gray-800">{bai.ten}</h2>
-        <p className="text-xs text-gray-500 mb-3">{[DO_KHO[bai.do_kho], bai.dang, bai.nguon].filter(Boolean).join(' · ')}</p>
-        <div className="text-sm text-gray-800"><MarkdownContent text={bai.de_bai} /></div>
-      </div>
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 space-y-3">
+    <KhungBaiLuyen bai={bai} onQuayLai={onQuayLai}>
         <label className="flex items-center gap-3 border-2 border-dashed border-gray-300 rounded-xl px-4 py-3 cursor-pointer hover:bg-gray-50">
           <Upload size={18} className="text-gray-500" />
           <span className="text-sm text-gray-700">{tenFile ? <>Đã chọn <b>{tenFile}</b> — bấm để chọn file khác</> : 'Chọn file bài làm (.py)'}</span>
@@ -88,7 +67,6 @@ export default function LamBaiLuyen({ baiId, userId, onQuayLai, onCham }) {
           </div>
         )}
         <p className="text-[11px] text-gray-500">✅ đúng · ❌ sai kết quả · 💥 lỗi chương trình · ⏱️ quá 2 giây. Em nộp bao nhiêu lần cũng được, mỗi lần cách nhau 10 giây.</p>
-      </div>
-    </div>
+    </KhungBaiLuyen>
   )
 }
