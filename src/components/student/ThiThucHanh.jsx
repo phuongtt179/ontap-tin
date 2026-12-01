@@ -1,11 +1,16 @@
-// Phần thực hành của đề thi: Python (nộp là máy chủ chấm bằng test, biết điểm ngay — tối đa 10 lần, tính lần cao nhất)
+// Phần thực hành của đề thi: Python (soạn code / mở tệp .py, chạy thử — KhungCodePython; nộp là máy chủ chấm bằng test,
+// biết điểm ngay — tối đa 10 lần, tính lần cao nhất)
 // và Scratch (nộp file .sb3, giáo viên chấm sau, có AI chấm nháp ở phía giáo viên).
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { Loader2, Send, Upload, CheckCircle } from 'lucide-react'
 import { layLanNopPython, layTepThucHanh, nopTepThucHanh } from '../../data/baiLam'
 import { apiFetch } from '../../lib/apiFetch'
+import { docNhap } from '../../lib/banNhap'
 import { uploadFile } from '../../lib/cloudinary'
+
+// ô soạn code (CodeMirror ~160 KB) chỉ tải khi cần, không làm nặng các trang khác
+const KhungCodePython = lazy(() => import('./KhungCodePython'))
 
 const TOI_DA_LAN = 10
 const NHAN = {
@@ -26,8 +31,8 @@ const LOI = {
 
 // baiId: bài trong kỳ thi nhiều bài (KyThiPython) — mỗi bài 10 lần riêng; null = đề 1 bài kiểu cũ. onCham(kết quả máy chủ) sau mỗi lần chấm
 export function ThiPython({ sessionId, baiId = null, onCham }) {
-  const [code, setCode] = useState('')
-  const [tenFile, setTenFile] = useState('')
+  const luuKey = `nhap_thi_${sessionId}_${baiId || 'de'}`
+  const [code, setCode] = useState(() => docNhap(luuKey))
   const [dang, setDang] = useState(false)
   const [cacLan, setCacLan] = useState([])   // [{ lan, ket_qua, diem }]
 
@@ -41,16 +46,8 @@ export function ThiPython({ sessionId, baiId = null, onCham }) {
   const caoNhat = cacLan.length ? Math.max(...cacLan.map(l => Number(l.diem))) : null
   const moiNhat = cacLan[cacLan.length - 1]
 
-  async function chonFile(e) {
-    const f = e.target.files?.[0]
-    if (!f) return
-    if (!/\.py$/i.test(f.name)) { toast.error('Em chọn file .py nhé'); return }
-    setCode(await f.text())
-    setTenFile(f.name)
-  }
-
   async function nop() {
-    if (!code.trim()) { toast.error('Em chọn file bài làm trước'); return }
+    if (!code.trim()) { toast.error('Em viết code trước đã'); return }
     setDang(true)
     try {
       const r = await apiFetch('/api/thi-python', baiId ? { session_id: sessionId, bai_id: baiId, code } : { session_id: sessionId, code })
@@ -68,15 +65,10 @@ export function ThiPython({ sessionId, baiId = null, onCham }) {
 
   return (
     <div className="space-y-3">
-      <label className="flex items-center gap-3 border-2 border-dashed border-gray-300 rounded-xl px-4 py-3 cursor-pointer hover:bg-gray-50">
-        <Upload size={18} className="text-gray-500" />
-        <span className="text-sm text-gray-700">{tenFile ? <>Đã chọn <b>{tenFile}</b> — bấm để chọn file khác</> : 'Chọn file bài làm (.py)'}</span>
-        <input type="file" accept=".py" className="hidden" onChange={chonFile} />
-      </label>
-      {code && (
-        <pre className="bg-gray-900 text-gray-100 text-xs rounded-lg p-3 max-h-64 overflow-auto whitespace-pre-wrap">{code}</pre>
-      )}
-      <button onClick={nop} disabled={dang || !code || conLai === 0}
+      <Suspense fallback={<div className="h-[340px] rounded-lg border border-gray-200 bg-gray-50 animate-pulse" />}>
+        <KhungCodePython code={code} setCode={setCode} luuKey={luuKey} />
+      </Suspense>
+      <button onClick={nop} disabled={dang || !code.trim() || conLai === 0}
         className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm disabled:opacity-50">
         {dang ? <><Loader2 size={15} className="animate-spin" /> Đang chấm…</> : <><Send size={15} /> Nộp chấm (còn {conLai}/{TOI_DA_LAN} lần)</>}
       </button>

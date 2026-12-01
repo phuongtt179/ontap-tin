@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { diemTongLuot, diemCaoNhat, testHopLe, loiDeThi, duLieuDeThi, deDanhChoLop } from './deThi'
+import { diemTongLuot, diemCaoNhat, testHopLe, loiDeThi, duLieuDeThi, deDanhChoLop, loaiDeThi, NHOM_DE_THI } from './deThi'
 
 const DE = { has_practical: true, theory_weight: 60, practical_weight: 40 }
 
@@ -46,5 +46,17 @@ describe('soạn đề', () => {
     expect(deDanhChoLop({ class_names: null }, 'Ca 1')).toBe(true)
     expect(deDanhChoLop({ class_names: ['Ca 2'] }, 'Ca 1')).toBe(false)
     expect(deDanhChoLop({ class_names: ['Ca 2'] }, '')).toBe(true)
+  })
+})
+
+describe('loaiDeThi — phân nhóm trang Đề thi', () => {
+  it('theo loại thực hành; không có thực hành → chỉ lý thuyết', () => {
+    expect(loaiDeThi({ has_practical: true, practical_type: 'scratch' })).toBe('scratch')
+    expect(loaiDeThi({ has_practical: true, practical_type: 'python' })).toBe('python')
+    expect(loaiDeThi({ has_practical: false, practical_type: 'python' })).toBe('ly_thuyet')
+    expect(loaiDeThi({ has_practical: true, practical_type: null })).toBe('ly_thuyet')
+  })
+  it('mọi loại đều có nhãn', () => {
+    for (const l of ['python', 'scratch', 'word', 'ppt', 'ly_thuyet']) expect(NHOM_DE_THI[l]).toBeTruthy()
   })
 })

@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **433** hàm / hằng · thiếu mô tả: **65**
+Tổng: **437** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -73,6 +73,8 @@ Tổng: **433** hàm / hằng · thiếu mô tả: **65**
 - `testHopLe(tests)` — test Python dùng được: có output mong đợi
 - `loiDeThi(form, tests = [], soBai = 0)` — kiểm tra đề trước khi lưu → câu báo lỗi, hoặc null nếu được. soBai > 0: kỳ thi nhiều bài (test nằm theo từng bài)
 - `duLieuDeThi(form)` — form → dữ liệu ghi vào exams. Đề chỉ có thực hành → 100% điểm thực hành; không thực hành → 100% lý thuyết
+- `loaiDeThi(de)` — loại đề để phân nhóm trang Đề thi → 'python' | 'scratch' | 'word' | 'ppt' | 'ly_thuyet' (không có phần thực hành)
+- `NHOM_DE_THI` *(hằng)* — nhãn các nhóm đề thi, theo thứ tự hiện trên trang Đề thi
 - `deDanhChoLop(de, lop)` — đề hiện cho lớp đang lọc: đề không giới hạn lớp, hoặc có lớp đó trong danh sách
 
 ### dinhDangCauHoi.js — Đọc định dạng nội dung câu hỏi (cột questions.question / options) — dùng chung cho mọi nơi hiển thị câu hỏi. Hàm thuần: không gọi mạng, không giao diện.
@@ -656,6 +658,11 @@ Tổng: **433** hàm / hằng · thiếu mô tả: **65**
 ### apiFetch.js
 
 - `apiFetch(path, body)` — Gọi API serverless (/api/...) kèm access token của phiên đăng nhập — máy chủ dùng nó để xác minh người gọi là ai, vai trò gì (xem api/_auth.js). Trả về Response như fetch.
+
+### banNhap.js — Bản nháp lưu trên máy học sinh (localStorage): lỡ tải lại trang không mất bài đang làm. Trình duyệt chặn lưu (chế độ ẩn danh, đầy bộ nhớ) thì bỏ qua — app vẫn dùng bình thường.
+
+- `docNhap(khoa)` — đọc bản nháp theo khoá (không có / lỗi → '')
+- `ghiNhap(khoa, giaTri)` — ghi bản nháp theo khoá (lỗi thì bỏ qua)
 
 ### cloudinary.js
 

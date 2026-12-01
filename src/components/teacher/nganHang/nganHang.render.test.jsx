@@ -16,6 +16,7 @@ import LocBaiNganHang from './LocBaiNganHang'
 import LamBaiLuyen from '../../student/luyenBai/LamBaiLuyen'
 import LamBaiScratch from '../../student/luyenBai/LamBaiScratch'
 import DanhSachScratch from '../../student/luyenBai/DanhSachScratch'
+import KhungCodePython from '../../student/KhungCodePython'
 import { LOC_TRONG } from '../../../domain/nganHang'
 
 const khong = () => {}
@@ -46,5 +47,9 @@ describe('ngân hàng bài + luyện bài', () => {
     expect(h).toContain('2. Toạ độ và di chuyển')
     expect(h.indexOf('Vẽ sao')).toBeLessThan(h.indexOf('Mây trôi'))
     expect(h).toContain('✅')
+  })
+  it('khung soạn code Python: có chạy thử và mở tệp .py', () => {
+    const h = renderToString(<KhungCodePython code="print(1)" setCode={khong} luuKey="k" />)
+    for (const chu of ['Bài làm (Python)', 'Mở tệp .py', 'Chạy thử']) expect(h).toContain(chu)
   })
 })

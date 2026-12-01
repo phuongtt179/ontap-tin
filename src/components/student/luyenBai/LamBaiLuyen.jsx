@@ -1,11 +1,16 @@
-// Làm 1 bài luyện trong ngân hàng: đọc đề, chọn file .py, nộp → máy chủ chấm ngay (api/thi-python.js, luyen_bai_id).
+// Làm 1 bài luyện Python trong ngân hàng: đề bên trái, soạn code + chạy thử bên phải (KhungCodePython), nộp → máy chủ chấm ngay
+// (api/thi-python.js, luyen_bai_id).
 // Không giới hạn số lần (cách nhau ≥ 10 giây). Học sinh chỉ thấy đúng / sai từng test, không thấy test.
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import toast from 'react-hot-toast'
-import { Loader2, Send, Upload } from 'lucide-react'
+import { Loader2, Send } from 'lucide-react'
 import { useBaiLuyen } from '../../../hooks/useBaiLuyen'
 import { apiFetch } from '../../../lib/apiFetch'
 import KhungBaiLuyen from './KhungBaiLuyen'
+import { docNhap } from '../../../lib/banNhap'
+
+// ô soạn code (CodeMirror ~160 KB) chỉ tải khi cần, không làm nặng các trang khác
+const KhungCodePython = lazy(() => import('../KhungCodePython'))
 
 const KY = { dung: '✅', sai: '❌', loi: '💥', qua_gio: '⏱️' }
 const LOI = {
@@ -18,19 +23,12 @@ const LOI = {
 
 export default function LamBaiLuyen({ baiId, userId, onQuayLai, onCham }) {
   const { bai, cacLan, setCacLan } = useBaiLuyen(baiId, userId)
-  const [code, setCode] = useState('')
-  const [tenFile, setTenFile] = useState('')
+  const luuKey = `nhap_luyen_${userId}_${baiId}`
+  const [code, setCode] = useState(() => docNhap(luuKey))
   const [dang, setDang] = useState(false)
 
-  async function chonFile(e) {
-    const f = e.target.files?.[0]
-    if (!f) return
-    if (!/\.py$/i.test(f.name)) { toast.error('Em chọn file .py nhé'); return }
-    setCode(await f.text()); setTenFile(f.name)
-  }
-
   async function nop() {
-    if (!code.trim()) { toast.error('Em chọn file bài làm trước'); return }
+    if (!code.trim()) { toast.error('Em viết code trước đã'); return }
     setDang(true)
     try {
       const r = await apiFetch('/api/thi-python', { luyen_bai_id: baiId, code })
@@ -49,14 +47,11 @@ export default function LamBaiLuyen({ baiId, userId, onQuayLai, onCham }) {
   const caoNhat = cacLan.length ? Math.max(...cacLan.map(l => Number(l.diem))) : null
   const moiNhat = cacLan[0]
   return (
-    <KhungBaiLuyen bai={bai} onQuayLai={onQuayLai}>
-        <label className="flex items-center gap-3 border-2 border-dashed border-gray-300 rounded-xl px-4 py-3 cursor-pointer hover:bg-gray-50">
-          <Upload size={18} className="text-gray-500" />
-          <span className="text-sm text-gray-700">{tenFile ? <>Đã chọn <b>{tenFile}</b> — bấm để chọn file khác</> : 'Chọn file bài làm (.py)'}</span>
-          <input type="file" accept=".py" className="hidden" onChange={chonFile} />
-        </label>
-        {code && <pre className="bg-gray-900 text-gray-100 text-xs rounded-lg p-3 max-h-64 overflow-auto whitespace-pre-wrap">{code}</pre>}
-        <button onClick={nop} disabled={dang || !code}
+    <KhungBaiLuyen bai={bai} onQuayLai={onQuayLai} haiCot>
+        <Suspense fallback={<div className="h-[340px] rounded-lg border border-gray-200 bg-gray-50 animate-pulse" />}>
+        <KhungCodePython code={code} setCode={setCode} luuKey={luuKey} />
+      </Suspense>
+        <button onClick={nop} disabled={dang || !code.trim()}
           className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm disabled:opacity-50">
           {dang ? <><Loader2 size={15} className="animate-spin" /> Đang chấm…</> : <><Send size={15} /> Nộp chấm</>}
         </button>

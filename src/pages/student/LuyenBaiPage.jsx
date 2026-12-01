@@ -44,7 +44,7 @@ export default function LuyenBaiPage() {
   if (mo) {
     const Lam = mo.ung_dung === 'scratch' ? LamBaiScratch : LamBaiLuyen
     return (
-      <div className="p-4 md:p-8 max-w-3xl">
+      <div className={`p-4 md:p-8 ${mo.ung_dung === 'scratch' ? 'max-w-3xl' : 'max-w-7xl'}`}>
         <Lam baiId={mo.id} userId={user.id} onQuayLai={() => setMo(null)}
           onCham={(id, d) => setDiem(x => ({ ...x, [id]: Math.max(x[id] ?? 0, d) }))} />
       </div>

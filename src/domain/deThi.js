@@ -47,5 +47,13 @@ export function duLieuDeThi(form) {
   }
 }
 
+/** loại đề để phân nhóm trang Đề thi → 'python' | 'scratch' | 'word' | 'ppt' | 'ly_thuyet' (không có phần thực hành) */
+export function loaiDeThi(de) {
+  return de?.has_practical && ['python', 'scratch', 'word', 'ppt'].includes(de.practical_type) ? de.practical_type : 'ly_thuyet'
+}
+
+/** nhãn các nhóm đề thi, theo thứ tự hiện trên trang Đề thi */
+export const NHOM_DE_THI = { python: '🐍 Python', scratch: '🐱 Scratch', word: '📝 Word', ppt: '📊 PowerPoint', ly_thuyet: '📄 Chỉ lý thuyết' }
+
 /** đề hiện cho lớp đang lọc: đề không giới hạn lớp, hoặc có lớp đó trong danh sách */
 export const deDanhChoLop = (de, lop) => !lop || !de.class_names?.length || de.class_names.includes(lop)
