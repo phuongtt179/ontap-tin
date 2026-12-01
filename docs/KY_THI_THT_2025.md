@@ -294,4 +294,4 @@ Ký hiệu: ✅ có đề + test (nguồn ghi bên cạnh) · ❌ chưa có đ�
 - Lời giải mẫu và test do Claude tự viết, chạy thật; mọi ví dụ của đề gốc đều khớp; bài khó được đối chiếu với cách vét cạn.
 - Đề công khai trên codemath được diễn đạt lại, giữ nguyên dữ liệu vào / ra và ví dụ; không chép test của codemath.
 - 59 bài bổ sung 01/12/2026: đề giữ nguyên văn bản thầy chép từ codemath (hình đã chuyển sang Cloudinary của app); test do Claude tự sinh từ lời giải mẫu, ví dụ của đề đều khớp, bài khó đối chiếu vét cạn. Bài ở ngân hàng: nguồn "THT 2025 – <kỳ>", mở cho 8 khoá Python.
-- Các kỳ 2026 và Newton Sparks 2025 đã có đề trong `docs/De_THT_bang_A_2025_2026.md` nhưng chưa nhập.
+- Các kỳ 2026, Codemath Challenge 2026 và Newton Sparks 2025/2026: xem `docs/KY_THI_THT_2026.md`.
