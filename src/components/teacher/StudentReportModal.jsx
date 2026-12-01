@@ -9,6 +9,9 @@ import { X, Loader2, Flame, Star, GraduationCap, CheckCircle2, ClipboardList, Fi
 import { apiFetch } from '../../lib/apiFetch'
 import { layBaiNopChoBaoCao } from '../../data/baiNop'
 import { demBaiDaXuatBan } from '../../data/baiHoc'
+import { feedbackVisible } from '../../lib/aiMode'
+import { MUC, mucCua } from '../../utils/muc'
+import { demTheoMuc, xepLoaiBaoCao, NHAN_XEP_LOAI } from '../../domain/baoCaoHocSinh'
 
 function computeBadges({ streakMax, stickerTotal, lessonsDone, hasReward }) {
   const b = []
@@ -40,54 +43,56 @@ export default function StudentReportModal({ student, onClose }) {
   const [exporting, setExporting] = useState(false)
   const reportRef = useRef(null)
 
-  useEffect(() => { load() }, [])
-
-  async function load() {
-    setLoading(true)
+  // tải dữ liệu 1 lần khi mở báo cáo (đổi kỳ chỉ lọc lại tại chỗ, không tải lại)
+  useEffect(() => {
+    let huy = false
     const grades = [...new Set((student.enrollments || []).map(e => e.grade).filter(Boolean))]
-    const [prof, prog, subs, exams, rewards, allLessons] = await Promise.all([
+    Promise.all([
       laySticker(student.id),
       layTienDoChoBaoCao(student.id),
       layBaiNopChoBaoCao(student.id),
       layDiemThiCuaEm(student.id),
       layTrangThaiDoiQuaCuaEm(student.id),
       grades.length ? demBaiDaXuatBan(grades) : Promise.resolve({ count: 0 }),
-    ])
-    setD({
-      profile: prof.data || {},
-      progress: prog.data || [],
-      submissions: subs.data || [],
-      exams: exams.data || [],
-      hasReward: (rewards.data || []).some(r => r.status === 'fulfilled'),
-      totalLessons: allLessons.count || 0,
-      grades,
+    ]).then(([prof, prog, subs, exams, rewards, allLessons]) => {
+      if (huy) return
+      setD({
+        profile: prof.data || {},
+        progress: prog.data || [],
+        submissions: subs.data || [],
+        exams: exams.data || [],
+        hasReward: (rewards.data || []).some(r => r.status === 'fulfilled'),
+        totalLessons: allLessons.count || 0,
+        grades,
+      })
+      setLoading(false)
     })
-    setLoading(false)
-  }
+    return () => { huy = true }
+  }, [student])
 
-  const inPeriod = s => allTime || (s && String(s).slice(0, 7) === month)
   const periodLabel = allTime ? 'Toàn bộ' : `Tháng ${month.slice(5, 7)}/${month.slice(0, 4)}`
 
   const view = useMemo(() => {
     if (!d) return null
+    const inPeriod = s => allTime || (s && String(s).slice(0, 7) === month)
     const p = d.profile
     const completed = d.progress.filter(x => x.completed)
     const quizzesTaken = d.progress.filter(x => (x.quiz_total || 0) > 0)
     const quizzesPassed = quizzesTaken.filter(x => x.quiz_passed)
-    const subs = d.submissions.filter(x => x.score != null && inPeriod(x.submitted_at))
+    // chỉ bài học sinh đã thấy kết quả (giáo viên chấm / đã duyệt bài AI chấm) và có mức T/H/C — không dùng điểm AI nội bộ
+    const subs = d.submissions.filter(x => feedbackVisible(x) && mucCua(x) && inPeriod(x.submitted_at))
     const exams = d.exams.filter(x => inPeriod(x.submitted_at))
-    const avgPractice = subs.length ? subs.reduce((s, x) => s + Number(x.score), 0) / subs.length : null
+    const muc = demTheoMuc(subs)
     const badges = computeBadges({ streakMax: p.streak_max ?? 0, stickerTotal: p.sticker_total ?? 0, lessonsDone: completed.length, hasReward: d.hasReward })
-    // Xếp loại tổng quan
-    const basis = avgPractice != null ? avgPractice : (d.totalLessons ? (completed.length / d.totalLessons) * 10 : 0)
-    const rating = basis >= 8 ? { label: 'Tốt', cls: 'bg-green-100 text-green-700' } : basis >= 6.5 ? { label: 'Khá', cls: 'bg-blue-100 text-blue-700' } : { label: 'Cần cố gắng', cls: 'bg-amber-100 text-amber-700' }
-    return { p, completed, quizzesTaken, quizzesPassed, subs, exams, avgPractice, badges, rating }
+    const rating = NHAN_XEP_LOAI[xepLoaiBaoCao(muc, d.totalLessons ? completed.length / d.totalLessons : 0)]
+    return { p, completed, quizzesTaken, quizzesPassed, subs, exams, muc, badges, rating }
   }, [d, month, allTime])
 
   const summary = view ? [
     `- Bài học hoàn thành: ${view.completed.length}/${d.totalLessons || '?'}`,
     `- Quiz đạt: ${view.quizzesPassed.length}/${view.quizzesTaken.length}`,
-    `- Điểm thực hành trung bình (${periodLabel}): ${view.avgPractice != null ? view.avgPractice.toFixed(1) + '/10' : 'chưa có'}`,
+    `- Bài thực hành (${periodLabel}): ${view.muc.tong ? `${view.muc.tong} bài — ${view.muc.T} Hoàn thành tốt, ${view.muc.H} Hoàn thành, ${view.muc.C} Chưa hoàn thành` : 'chưa có'}`,
+    `- Xếp loại chung: ${view.rating.ten}`,
     `- Chuỗi ngày học liên tục: ${view.p.streak_days ?? 0} (cao nhất ${view.p.streak_max ?? 0})`,
     `- Sticker tích lũy: ${view.p.sticker_total ?? 0}`,
     view.exams.length ? `- Kết quả thi (${periodLabel}): ${view.exams.map(e => `${e.exams?.title || 'Bài thi'} đúng ${e.correct}/${e.total}`).join('; ')}` : '',
@@ -167,14 +172,16 @@ export default function StudentReportModal({ student, onClose }) {
                 {(student.enrollments || []).length > 0 && (
                   <span className="text-sm text-gray-500">· {(student.enrollments || []).map(e => e.grade + (e.class_name ? `/${e.class_name}` : '')).join(', ')}</span>
                 )}
-                <span className={`ml-auto text-xs font-bold px-2.5 py-1 rounded-full ${view.rating.cls}`}>Xếp loại: {view.rating.label}</span>
+                <span className={`ml-auto text-xs font-bold px-2.5 py-1 rounded-full ${view.rating.cls}`}>Xếp loại: {view.rating.ten}</span>
               </div>
 
               {/* KPI */}
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                 <Kpi icon={<GraduationCap size={18} />} color="text-indigo-500" value={`${view.completed.length}${d.totalLessons ? `/${d.totalLessons}` : ''}`} label="Bài hoàn thành" sub="tổng" />
                 <Kpi icon={<CheckCircle2 size={18} />} color="text-green-500" value={`${view.quizzesPassed.length}/${view.quizzesTaken.length}`} label="Quiz đạt" sub="tổng" />
-                <Kpi icon={<FileText size={18} />} color="text-amber-500" value={view.avgPractice != null ? view.avgPractice.toFixed(1) : '—'} label="Điểm TH TB" sub={view.subs.length ? `${view.subs.length} bài` : periodLabel} />
+                <Kpi icon={<FileText size={18} />} color="text-amber-500"
+                  value={view.muc.tong ? <span><span className="text-green-600">{view.muc.T}T</span> <span className="text-blue-600">{view.muc.H}H</span> <span className="text-orange-500">{view.muc.C}C</span></span> : '—'}
+                  label="Thực hành" sub={view.muc.tong ? `${view.muc.tong} bài` : periodLabel} />
                 <Kpi icon={<Flame size={18} />} color="text-orange-500" value={view.p.streak_days ?? 0} label="Chuỗi ngày" sub={`cao nhất ${view.p.streak_max ?? 0}`} />
                 <Kpi icon={<Star size={18} />} color="text-yellow-500" value={view.p.sticker_total ?? 0} label="Sticker" sub="tổng" />
               </div>
@@ -208,7 +215,7 @@ export default function StudentReportModal({ student, onClose }) {
                           <div className="text-sm font-semibold text-gray-800 truncate">{s.lessons?.title || 'Bài thực hành'}</div>
                           {s.teacher_comment && <div className="text-[11px] text-gray-500 line-clamp-2 leading-snug">{s.teacher_comment}</div>}
                         </div>
-                        <span className={`shrink-0 text-sm font-black ${s.score >= 8 ? 'text-green-600' : s.score >= 5 ? 'text-amber-600' : 'text-red-500'}`}>{s.score}/10</span>
+                        <span className={`shrink-0 text-[11px] font-black px-2 py-0.5 rounded-lg border ${MUC[mucCua(s)].cls}`}>{mucCua(s)} · {MUC[mucCua(s)].ten}</span>
                       </div>
                     ))}
                   </div>

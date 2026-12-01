@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **420** hàm / hằng · thiếu mô tả: **65**
+Tổng: **423** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -17,6 +17,12 @@ Tổng: **420** hàm / hằng · thiếu mô tả: **65**
 - `baiCoNoiDung(t)` — bài tập có nội dung thật (đề, tiêu chí, tệp đề hoặc học liệu) — bài trống không lưu
 - `tieuChiThanhChu(rubric)` — tiêu chí chấm AI soạn lỡ trả dạng object { tiêu chí: điểm } → chữ đọc được
 - `tepKhongConDung(baiCu, pptxMoi, baiTapMoi = [])` — Tệp trên Cloudinary không còn bài nào dùng sau khi sửa bài (thay bài giảng / gỡ tệp đề) → nên xoá. @param baiCu { pptx_url, practice_instructions } · @param pptxMoi · @param baiTapMoi [{ instruction_file_url, hoc_lieu }]
+
+### baoCaoHocSinh.js — Quy tắc báo cáo học tập gửi phụ huynh (components/teacher/StudentReportModal): bài thực hành đánh giá theo MỨC T/H/C (Thông tư 27, xem utils/muc.js) — không dùng điểm số (điểm AI chấm nháp chỉ để gợi ý mức cho giáo viên). Hàm thuần: không gọi mạng, không giao diện → kiểm tra tự động (baoCaoHocSinh.test.js).
+
+- `demTheoMuc(subs = [])` — đếm bài thực hành theo mức → { T, H, C, tong } (bài chưa có mức thì bỏ qua)
+- `xepLoaiBaoCao(dem, tiLeHoanThanh = 0)` — Xếp loại tổng quan của báo cáo → 'T' (Hoàn thành tốt) | 'H' (Hoàn thành) | 'C' (Cần cố gắng). Có bài thực hành trong kỳ: hơn 1/3 số bài mức C → C; ngược lại từ một nửa số bài mức T trở lên → T; còn lại → H. Chưa có bài thực hành: theo tỉ lệ bài học đã hoàn thành (từ 80% → T, từ 50% → H, dưới 50% → C).
+- `NHAN_XEP_LOAI` *(hằng)* — nhãn hiển thị của xếp loại báo cáo
 
 ### cayNoiDung.js — Quy tắc cây nội dung (chủ đề → đơn vị → tiêu đề nhỏ) của giáo viên. Hàm thuần.
 
@@ -230,7 +236,7 @@ Tổng: **420** hàm / hằng · thiếu mô tả: **65**
 - `layBaiNopDeChamTheoBai(lessonId, userIds)` — trang Chấm bài — theo bài: bài nộp của các học sinh đang xem
 - `layBaiNopDeChamTheoHs(userId, grade)` — trang Chấm bài — theo học sinh: bài em nộp CHỈ trong khoá đang chọn (em học nhiều khoá không lẫn bài khoá khác), tối đa 500 bài gần nhất
 - `layTrangThaiDuyet(userIds, lessonIds)` — đã nộp / đã duyệt chưa — trang Trợ lý giáo viên
-- `layBaiNopChoBaoCao(userId)` — bài nộp của 1 học sinh cho báo cáo cá nhân
+- `layBaiNopChoBaoCao(userId)` — bài nộp của 1 học sinh cho báo cáo cá nhân (kèm mức T/H/C và trạng thái duyệt để chỉ tính bài học sinh đã thấy kết quả)
 - `laySoStickerDaThuong(id)` — ───────── sticker thưởng theo mức (cột sticker_thuong) ─────────
 - `ghiStickerDaThuong(id, cu, moi)` — ghi số sticker đã thưởng CHỈ KHI số cũ chưa đổi (2 tab / duyệt trùng không cộng 2 lần); data rỗng = có người ghi trước
 - `demBaiChuaCham(dk)` — ⚠ chưa có mô tả

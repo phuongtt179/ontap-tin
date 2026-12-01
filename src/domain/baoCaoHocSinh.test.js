@@ -1,0 +1,33 @@
+import { describe, it, expect } from 'vitest'
+import { demTheoMuc, xepLoaiBaoCao, NHAN_XEP_LOAI } from './baoCaoHocSinh'
+
+describe('demTheoMuc — đếm bài thực hành theo mức', () => {
+  it('dùng mức giáo viên chọn, KHÔNG dùng điểm AI nội bộ', () => {
+    // điểm AI 8.5 nhưng giáo viên chốt mức H → tính H
+    expect(demTheoMuc([{ muc: 'H', score: 8.5 }, { muc: 'T', score: 5 }])).toEqual({ T: 1, H: 1, C: 0, tong: 2 })
+  })
+  it('bài cũ chưa có mức thì quy từ điểm; bài chưa chấm bỏ qua', () => {
+    expect(demTheoMuc([{ score: 9 }, { score: 6 }, { score: 2 }, { score: null }, {}])).toEqual({ T: 1, H: 1, C: 1, tong: 3 })
+  })
+})
+
+describe('xepLoaiBaoCao', () => {
+  it('đa số T, không nhiều C → Hoàn thành tốt', () => {
+    expect(xepLoaiBaoCao({ T: 6, H: 4, C: 1, tong: 11 })).toBe('T')
+  })
+  it('ít T → Hoàn thành', () => {
+    expect(xepLoaiBaoCao({ T: 2, H: 8, C: 1, tong: 11 })).toBe('H')
+  })
+  it('hơn 1/3 số bài mức C → Cần cố gắng, dù có nhiều T', () => {
+    expect(xepLoaiBaoCao({ T: 5, H: 0, C: 4, tong: 9 })).toBe('C')
+    expect(xepLoaiBaoCao({ T: 6, H: 0, C: 3, tong: 9 })).toBe('T')   // đúng 1/3 chưa tính là "hơn"
+  })
+  it('chưa có bài thực hành → theo tỉ lệ bài học hoàn thành', () => {
+    expect(xepLoaiBaoCao({ T: 0, H: 0, C: 0, tong: 0 }, 41 / 42)).toBe('T')
+    expect(xepLoaiBaoCao(null, 0.6)).toBe('H')
+    expect(xepLoaiBaoCao(undefined, 0.2)).toBe('C')
+  })
+  it('có đủ nhãn cho 3 xếp loại', () => {
+    expect(Object.keys(NHAN_XEP_LOAI)).toEqual(['T', 'H', 'C'])
+  })
+})

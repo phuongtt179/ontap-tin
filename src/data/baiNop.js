@@ -78,10 +78,10 @@ export function layTrangThaiDuyet(userIds, lessonIds) {
   return supabase.from(BANG).select('user_id, reviewed_at').in('user_id', userIds).in('lesson_id', lessonIds)
 }
 
-/** bài nộp của 1 học sinh cho báo cáo cá nhân */
+/** bài nộp của 1 học sinh cho báo cáo cá nhân (kèm mức T/H/C và trạng thái duyệt để chỉ tính bài học sinh đã thấy kết quả) */
 export function layBaiNopChoBaoCao(userId) {
-  return supabase.from(BANG).select('score, teacher_comment, graded_by, submitted_at, lessons(title)')
-    .eq('user_id', userId).order('submitted_at', { ascending: false })
+  return supabase.from(BANG).select('score, muc, reviewed_at, ai_graded_at, teacher_comment, graded_by, submitted_at, lessons(title)')
+    .eq('user_id', userId).order('submitted_at', { ascending: false }).limit(1000)
 }
 
 // ───────── sticker thưởng theo mức (cột sticker_thuong) ─────────
