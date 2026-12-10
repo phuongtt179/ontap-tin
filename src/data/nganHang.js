@@ -76,6 +76,12 @@ export function layLanNopLuyen(baiId, userId) {
     .order('created_at', { ascending: false }).limit(20)
 }
 
+/** giáo viên — báo cáo học sinh: mọi lần nộp luyện bài của 1 em (không kèm code cho nhẹ), mới nhất trước */
+export function layLuyenBaiChoBaoCao(userId) {
+  return supabase.from('bai_luyen_nop').select('bai_id, diem, created_at, bai_luyen(ten, ung_dung)').eq('user_id', userId)
+    .order('created_at', { ascending: false }).limit(GIOI_HAN)
+}
+
 /** giáo viên: kết quả luyện của mọi học sinh ở 1 bài */
 export function layKetQuaTheoBai(baiId) {
   return supabase.from('bai_luyen_ket_qua').select('user_id, diem, so_lan, cap_nhat, profiles(full_name, username)').eq('bai_id', baiId)

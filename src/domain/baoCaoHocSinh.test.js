@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { demTheoMuc, xepLoaiBaoCao, NHAN_XEP_LOAI } from './baoCaoHocSinh'
+import { demTheoMuc, xepLoaiBaoCao, NHAN_XEP_LOAI, thangVN, tongHopLuyenBai } from './baoCaoHocSinh'
 
 describe('demTheoMuc — đếm bài thực hành theo mức', () => {
   it('dùng mức giáo viên chọn, KHÔNG dùng điểm AI nội bộ', () => {
@@ -29,5 +29,27 @@ describe('xepLoaiBaoCao', () => {
   })
   it('có đủ nhãn cho 3 xếp loại', () => {
     expect(Object.keys(NHAN_XEP_LOAI)).toEqual(['T', 'H', 'C'])
+  })
+})
+
+describe('thangVN — tháng theo giờ Việt Nam', () => {
+  it('bài nộp 6h sáng 1/12 giờ VN (23h 30/11 UTC) thuộc tháng 12', () => {
+    expect(thangVN('2026-11-30T23:00:00+00:00')).toBe('2026-12')
+  })
+  it('sang năm mới: 5h sáng 1/1 giờ VN thuộc tháng 01 năm sau', () => {
+    expect(thangVN('2026-12-31T22:00:00Z')).toBe('2027-01')
+  })
+  it('chuỗi có múi giờ +07 và chuỗi rỗng / sai', () => {
+    expect(thangVN('2026-12-01T00:30:00+07:00')).toBe('2026-12')
+    expect(thangVN(null)).toBe('')
+    expect(thangVN('abc')).toBe('')
+  })
+})
+
+describe('tongHopLuyenBai — luyện bài ngân hàng', () => {
+  it('đếm bài khác nhau, số lần nộp, số bài đạt 10', () => {
+    const nops = [{ bai_id: 'a', diem: 5 }, { bai_id: 'a', diem: 10 }, { bai_id: 'b', diem: '7.5' }]
+    expect(tongHopLuyenBai(nops)).toEqual({ soBai: 2, soLan: 3, soBaiDat: 1 })
+    expect(tongHopLuyenBai()).toEqual({ soBai: 0, soLan: 0, soBaiDat: 0 })
   })
 })

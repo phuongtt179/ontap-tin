@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **437** hàm / hằng · thiếu mô tả: **65**
+Tổng: **440** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -22,6 +22,8 @@ Tổng: **437** hàm / hằng · thiếu mô tả: **65**
 
 - `demTheoMuc(subs = [])` — đếm bài thực hành theo mức → { T, H, C, tong } (bài chưa có mức thì bỏ qua)
 - `xepLoaiBaoCao(dem, tiLeHoanThanh = 0)` — Xếp loại tổng quan của báo cáo → 'T' (Hoàn thành tốt) | 'H' (Hoàn thành) | 'C' (Cần cố gắng). Có bài thực hành trong kỳ: hơn 1/3 số bài mức C → C; ngược lại từ một nửa số bài mức T trở lên → T; còn lại → H. Chưa có bài thực hành: theo tỉ lệ bài học đã hoàn thành (từ 80% → T, từ 50% → H, dưới 50% → C).
+- `thangVN(moc)` — Tháng (YYYY-MM) của 1 mốc thời gian theo giờ Việt Nam (UTC+7). Mốc trong cơ sở dữ liệu lưu giờ UTC, nên bài nộp từ 0h đến trước 7h sáng ngày 1 (giờ VN) nếu cắt chuỗi UTC sẽ bị tính sang tháng trước. Mốc rỗng / sai → ''.
+- `tongHopLuyenBai(nops = [])` — Tổng hợp luyện bài ở ngân hàng bài (Python / Scratch — bảng bai_luyen_nop, điểm thang 10) → { soBai, soLan, soBaiDat }. soBai: số bài khác nhau đã nộp · soLan: tổng số lần nộp · soBaiDat: số bài có lần nộp đạt điểm tối đa (10).
 - `NHAN_XEP_LOAI` *(hằng)* — nhãn hiển thị của xếp loại báo cáo
 
 ### cayNoiDung.js — Quy tắc cây nội dung (chủ đề → đơn vị → tiêu đề nhỏ) của giáo viên. Hàm thuần.
@@ -427,6 +429,7 @@ Tổng: **437** hàm / hằng · thiếu mô tả: **65**
 - `layDeBai(id)` — 1 bài để học sinh làm: chỉ đề, không có lời giải / test
 - `layKetQuaCuaEm(userId)` — kết quả luyện của em (điểm cao nhất, số lần) theo từng bài
 - `layLanNopLuyen(baiId, userId)` — các lần nộp của em ở 1 bài, mới nhất trước
+- `layLuyenBaiChoBaoCao(userId)` — giáo viên — báo cáo học sinh: mọi lần nộp luyện bài của 1 em (không kèm code cho nhẹ), mới nhất trước
 - `layKetQuaTheoBai(baiId)` — giáo viên: kết quả luyện của mọi học sinh ở 1 bài
 - `moNhieuBaiChoKhoa(ids, grade)` — mở nhiều bài cùng lúc cho 1 khoá (bài đã mở thì giữ nguyên)
 - `dongNhieuBaiVoiKhoa(ids, grade)` — đóng nhiều bài với 1 khoá

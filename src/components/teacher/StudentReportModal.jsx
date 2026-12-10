@@ -5,13 +5,14 @@ import { layDiemThiCuaEm } from '../../data/baiLam'
 import { layTrangThaiDoiQuaCuaEm } from '../../data/phanThuong'
 import { toPng } from 'html-to-image'
 import toast from 'react-hot-toast'
-import { X, Loader2, Flame, Star, GraduationCap, CheckCircle2, ClipboardList, FileText, Medal, Bot, User, CalendarCheck, Download, Sparkles } from 'lucide-react'
+import { X, Loader2, Flame, Star, GraduationCap, CheckCircle2, ClipboardList, FileText, Medal, Bot, User, CalendarCheck, Download, Sparkles, Code2, AlertTriangle } from 'lucide-react'
 import { apiFetch } from '../../lib/apiFetch'
 import { layBaiNopChoBaoCao } from '../../data/baiNop'
 import { demBaiDaXuatBan } from '../../data/baiHoc'
+import { layLuyenBaiChoBaoCao } from '../../data/nganHang'
 import { feedbackVisible } from '../../lib/aiMode'
 import { MUC, mucCua } from '../../utils/muc'
-import { demTheoMuc, xepLoaiBaoCao, NHAN_XEP_LOAI } from '../../domain/baoCaoHocSinh'
+import { demTheoMuc, xepLoaiBaoCao, NHAN_XEP_LOAI, thangVN, tongHopLuyenBai } from '../../domain/baoCaoHocSinh'
 
 function computeBadges({ streakMax, stickerTotal, lessonsDone, hasReward }) {
   const b = []
@@ -36,7 +37,7 @@ function Kpi({ icon, label, value, sub, color }) {
 export default function StudentReportModal({ student, onClose }) {
   const [loading, setLoading] = useState(true)
   const [d, setD] = useState(null)
-  const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7)) // YYYY-MM
+  const [month, setMonth] = useState(() => thangVN(new Date())) // YYYY-MM theo giờ Việt Nam
   const [allTime, setAllTime] = useState(false)
   const [note, setNote] = useState('')
   const [aiLoading, setAiLoading] = useState(false)
@@ -54,12 +55,14 @@ export default function StudentReportModal({ student, onClose }) {
       layDiemThiCuaEm(student.id),
       layTrangThaiDoiQuaCuaEm(student.id),
       grades.length ? demBaiDaXuatBan(grades) : Promise.resolve({ count: 0 }),
-    ]).then(([prof, prog, subs, exams, rewards, allLessons]) => {
+      layLuyenBaiChoBaoCao(student.id),
+    ]).then(([prof, prog, subs, exams, rewards, allLessons, luyen]) => {
       if (huy) return
       setD({
         profile: prof.data || {},
         progress: prog.data || [],
         submissions: subs.data || [],
+        luyenBai: luyen.data || [],
         exams: exams.data || [],
         hasReward: (rewards.data || []).some(r => r.status === 'fulfilled'),
         totalLessons: allLessons.count || 0,
@@ -74,24 +77,29 @@ export default function StudentReportModal({ student, onClose }) {
 
   const view = useMemo(() => {
     if (!d) return null
-    const inPeriod = s => allTime || (s && String(s).slice(0, 7) === month)
+    const inPeriod = s => allTime || thangVN(s) === month
     const p = d.profile
     const completed = d.progress.filter(x => x.completed)
     const quizzesTaken = d.progress.filter(x => (x.quiz_total || 0) > 0)
     const quizzesPassed = quizzesTaken.filter(x => x.quiz_passed)
     // chỉ bài học sinh đã thấy kết quả (giáo viên chấm / đã duyệt bài AI chấm) và có mức T/H/C — không dùng điểm AI nội bộ
-    const subs = d.submissions.filter(x => feedbackVisible(x) && mucCua(x) && inPeriod(x.submitted_at))
+    const subsKy = d.submissions.filter(x => inPeriod(x.submitted_at))
+    const subs = subsKy.filter(x => feedbackVisible(x) && mucCua(x))
+    // bài đã nộp trong kỳ nhưng chưa vào báo cáo (chưa chấm, hoặc AI chấm mà giáo viên chưa duyệt) — chỉ nhắc giáo viên, không xuất ảnh
+    const choDuyet = subsKy.length - subs.length
+    const luyen = tongHopLuyenBai(d.luyenBai.filter(x => inPeriod(x.created_at)))
     const exams = d.exams.filter(x => inPeriod(x.submitted_at))
     const muc = demTheoMuc(subs)
     const badges = computeBadges({ streakMax: p.streak_max ?? 0, stickerTotal: p.sticker_total ?? 0, lessonsDone: completed.length, hasReward: d.hasReward })
     const rating = NHAN_XEP_LOAI[xepLoaiBaoCao(muc, d.totalLessons ? completed.length / d.totalLessons : 0)]
-    return { p, completed, quizzesTaken, quizzesPassed, subs, exams, muc, badges, rating }
+    return { p, completed, quizzesTaken, quizzesPassed, subs, choDuyet, luyen, exams, muc, badges, rating }
   }, [d, month, allTime])
 
   const summary = view ? [
     `- Bài học hoàn thành: ${view.completed.length}/${d.totalLessons || '?'}`,
     `- Quiz đạt: ${view.quizzesPassed.length}/${view.quizzesTaken.length}`,
     `- Bài thực hành (${periodLabel}): ${view.muc.tong ? `${view.muc.tong} bài — ${view.muc.T} Hoàn thành tốt, ${view.muc.H} Hoàn thành, ${view.muc.C} Chưa hoàn thành` : 'chưa có'}`,
+    view.luyen.soBai ? `- Luyện bài lập trình (${periodLabel}): ${view.luyen.soBai} bài, ${view.luyen.soBaiDat} bài đạt điểm tối đa, ${view.luyen.soLan} lần nộp` : '',
     `- Xếp loại chung: ${view.rating.ten}`,
     `- Chuỗi ngày học liên tục: ${view.p.streak_days ?? 0} (cao nhất ${view.p.streak_max ?? 0})`,
     `- Sticker tích lũy: ${view.p.sticker_total ?? 0}`,
@@ -152,6 +160,12 @@ export default function StudentReportModal({ student, onClose }) {
           <div className="flex justify-center py-16"><Loader2 size={30} className="animate-spin text-indigo-400" /></div>
         ) : (
           <div className="flex-1 overflow-y-auto p-3">
+            {view.choDuyet > 0 && (
+              <div className="mb-2 flex items-start gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                <AlertTriangle size={14} className="shrink-0 mt-0.5" />
+                <span>Kỳ này em còn <b>{view.choDuyet}</b> bài thực hành đã nộp nhưng chưa chấm hoặc AI đã chấm mà thầy/cô chưa duyệt — chưa tính vào báo cáo. Duyệt ở trang Chấm bài rồi mở lại báo cáo.</span>
+              </div>
+            )}
             {/* ===== VÙNG XUẤT ẢNH ===== */}
             <div ref={reportRef} className="bg-white rounded-xl p-5 space-y-4">
               {/* Brand header */}
@@ -206,7 +220,7 @@ export default function StudentReportModal({ student, onClose }) {
 
               {/* Bài thực hành đã chấm */}
               <Section icon={<FileText size={14} className="text-amber-500" />} title={`Bài thực hành đã chấm — ${periodLabel} (${view.subs.length})`}>
-                {view.subs.length === 0 ? <Empty text="Không có bài thực hành nào trong kỳ này." /> : (
+                {view.subs.length === 0 ? <Empty text={view.choDuyet ? 'Chưa có bài thực hành nào được duyệt trong kỳ này.' : 'Không có bài thực hành nào trong kỳ này.'} /> : (
                   <div className="space-y-1.5">
                     {view.subs.map((s, i) => (
                       <div key={i} className="flex items-start gap-2 bg-gray-50 border border-gray-100 rounded-lg px-3 py-1.5">
@@ -221,6 +235,15 @@ export default function StudentReportModal({ student, onClose }) {
                   </div>
                 )}
               </Section>
+
+              {/* Luyện bài ngân hàng (Python / Scratch) — máy chấm tự động, chỉ hiện khi em có luyện */}
+              {view.luyen.soBai > 0 && (
+                <Section icon={<Code2 size={14} className="text-emerald-500" />} title={`Luyện bài lập trình — ${periodLabel}`}>
+                  <div className="flex items-center gap-2 bg-gray-50 border border-gray-100 rounded-lg px-3 py-1.5 text-sm text-gray-700">
+                    Đã luyện <b>{view.luyen.soBai}</b> bài · <b className="text-green-600">{view.luyen.soBaiDat}</b> bài đạt điểm tối đa · {view.luyen.soLan} lần nộp
+                  </div>
+                </Section>
+              )}
 
               {/* Kết quả thi */}
               <Section icon={<ClipboardList size={14} className="text-indigo-500" />} title={`Kết quả thi — ${periodLabel} (${view.exams.length})`}>

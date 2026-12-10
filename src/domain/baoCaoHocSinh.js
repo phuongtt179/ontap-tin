@@ -26,6 +26,27 @@ export function xepLoaiBaoCao(dem, tiLeHoanThanh = 0) {
   return tiLeHoanThanh >= 0.8 ? 'T' : tiLeHoanThanh >= 0.5 ? 'H' : 'C'
 }
 
+/**
+ * Tháng (YYYY-MM) của 1 mốc thời gian theo giờ Việt Nam (UTC+7). Mốc trong cơ sở dữ liệu lưu giờ UTC, nên bài nộp từ
+ * 0h đến trước 7h sáng ngày 1 (giờ VN) nếu cắt chuỗi UTC sẽ bị tính sang tháng trước. Mốc rỗng / sai → ''.
+ */
+export function thangVN(moc) {
+  if (!moc) return ''
+  const t = new Date(moc).getTime()
+  if (Number.isNaN(t)) return ''
+  return new Date(t + 7 * 3600 * 1000).toISOString().slice(0, 7)
+}
+
+/**
+ * Tổng hợp luyện bài ở ngân hàng bài (Python / Scratch — bảng bai_luyen_nop, điểm thang 10) → { soBai, soLan, soBaiDat }.
+ * soBai: số bài khác nhau đã nộp · soLan: tổng số lần nộp · soBaiDat: số bài có lần nộp đạt điểm tối đa (10).
+ */
+export function tongHopLuyenBai(nops = []) {
+  const caoNhat = new Map()
+  for (const n of nops) caoNhat.set(n.bai_id, Math.max(caoNhat.get(n.bai_id) ?? 0, Number(n.diem) || 0))
+  return { soBai: caoNhat.size, soLan: nops.length, soBaiDat: [...caoNhat.values()].filter(d => d >= 10).length }
+}
+
 /** nhãn hiển thị của xếp loại báo cáo */
 export const NHAN_XEP_LOAI = {
   T: { ten: 'Hoàn thành tốt', cls: 'bg-green-100 text-green-700' },
