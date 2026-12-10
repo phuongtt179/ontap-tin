@@ -49,7 +49,20 @@ describe('thangVN — tháng theo giờ Việt Nam', () => {
 describe('tongHopLuyenBai — luyện bài ngân hàng', () => {
   it('đếm bài khác nhau, số lần nộp, số bài đạt 10', () => {
     const nops = [{ bai_id: 'a', diem: 5 }, { bai_id: 'a', diem: 10 }, { bai_id: 'b', diem: '7.5' }]
-    expect(tongHopLuyenBai(nops)).toEqual({ soBai: 2, soLan: 3, soBaiDat: 1 })
-    expect(tongHopLuyenBai()).toEqual({ soBai: 0, soLan: 0, soBaiDat: 0 })
+    expect(tongHopLuyenBai(nops)).toMatchObject({ soBai: 2, soLan: 3, soBaiDat: 1 })
+    expect(tongHopLuyenBai()).toEqual({ soBai: 0, soLan: 0, soBaiDat: 0, danhSach: [] })
+  })
+  it('danh sách từng bài: tên, ứng dụng, điểm cao nhất, số lần — giữ thứ tự nộp gần nhất', () => {
+    const nops = [
+      { bai_id: 'b', diem: 4, bai_luyen: { ten: 'Tổng hai số', ung_dung: 'python' } },
+      { bai_id: 'a', diem: 10, bai_luyen: { ten: 'Mèo đi dạo', ung_dung: 'scratch' } },
+      { bai_id: 'b', diem: 8, bai_luyen: { ten: 'Tổng hai số', ung_dung: 'python' } },
+      { bai_id: 'c', diem: 6 },
+    ]
+    expect(tongHopLuyenBai(nops).danhSach).toEqual([
+      { bai_id: 'b', ten: 'Tổng hai số', ung_dung: 'python', diem: 8, soLan: 2 },
+      { bai_id: 'a', ten: 'Mèo đi dạo', ung_dung: 'scratch', diem: 10, soLan: 1 },
+      { bai_id: 'c', ten: 'Bài luyện', ung_dung: '', diem: 6, soLan: 1 },
+    ])
   })
 })
