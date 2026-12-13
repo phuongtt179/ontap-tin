@@ -76,3 +76,25 @@ export const timTheoTen = (hocSinh, tim) =>
 const BANG_MAU = ['bg-blue-100 text-blue-700', 'bg-green-100 text-green-700', 'bg-purple-100 text-purple-700', 'bg-orange-100 text-orange-700', 'bg-pink-100 text-pink-700']
 /** màu nhãn cho từng khoá (theo thứ tự khoá, lặp lại sau 5 màu) */
 export const mauTheoKhoa = cacKhoa => Object.fromEntries(cacKhoa.map((g, i) => [g, BANG_MAU[i % BANG_MAU.length]]))
+
+const thoat = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+
+/**
+ * Trang HTML để in danh sách học sinh (đang lọc theo khoá / lớp) — STT, họ tên, tên đăng nhập, khoá · lớp, cột ghi chú trống.
+ * Lọc khoá thì chỉ ghi khoá đó ở mỗi em; ngay: chuỗi ngày in (vd '13/12/2026').
+ */
+export function htmlDanhSachIn(ds, { khoa = '', lop = '', ngay = '' } = {}) {
+  const tieuDe = ['DANH SÁCH HỌC SINH', lop && `LỚP ${lop}`].filter(Boolean).join(' — ')
+  const phu = [khoa && `Khoá: ${khoa}`, `Sĩ số: ${ds.length}`, ngay && `Ngày in: ${ngay}`].filter(Boolean).join(' · ')
+  const khoaLop = s => (s.enrollments || []).filter(e => !khoa || e.grade === khoa)
+    .map(e => e.grade + (e.class_name ? ` · ${e.class_name}` : '')).join(', ')
+  const dong = ds.map((s, i) => `<tr><td class="c">${i + 1}</td><td>${thoat(s.full_name)}</td><td>${thoat(s.username || '')}</td>`
+    + `<td>${thoat(khoaLop(s))}</td><td></td></tr>`).join('')
+  return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${thoat(tieuDe)}</title><style>
+body{font-family:"Times New Roman",serif;margin:16mm;color:#000}h1{font-size:18pt;text-align:center;margin:0 0 4pt}
+p{text-align:center;margin:0 0 12pt;font-size:12pt}table{width:100%;border-collapse:collapse;font-size:12pt}
+th,td{border:1px solid #000;padding:4pt 6pt;text-align:left}th{background:#eee}td.c,th.c{text-align:center;width:36pt}
+tr{page-break-inside:avoid}@page{size:A4;margin:12mm}@media print{body{margin:0}}
+</style></head><body><h1>${thoat(tieuDe)}</h1><p>${thoat(phu)}</p><table><thead><tr><th class="c">STT</th><th>Họ và tên</th>`
+    + `<th>Tên đăng nhập</th><th>Khoá · lớp</th><th style="width:25%">Ghi chú</th></tr></thead><tbody>${dong}</tbody></table></body></html>`
+}

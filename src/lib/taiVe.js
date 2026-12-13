@@ -18,3 +18,15 @@ export async function luuTepVeMay(url, ten) {
     window.open(url, '_blank', 'noopener')
   }
 }
+
+/** mở trang HTML ở cửa sổ mới rồi gọi hộp thoại in (in giấy hoặc lưu PDF); trình duyệt chặn cửa sổ bật lên → false */
+export function moTrangIn(html) {
+  const w = window.open('', '_blank')
+  if (!w) return false
+  w.document.open()
+  w.document.write(html)
+  w.document.close()
+  w.focus()
+  setTimeout(() => w.print(), 300)
+  return true
+}

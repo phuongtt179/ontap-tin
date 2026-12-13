@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { docDanhSachNhap, tenDangNhapCanKiemTra, danhDauTrung, loiTaoTaiKhoan, ghepGhiDanh, locTheoKhoaLop, chiaTheoDuyet, timTheoTen, mauTheoKhoa } from './hocSinh'
+import { docDanhSachNhap, tenDangNhapCanKiemTra, danhDauTrung, loiTaoTaiKhoan, ghepGhiDanh, locTheoKhoaLop, chiaTheoDuyet, timTheoTen, mauTheoKhoa, htmlDanhSachIn } from './hocSinh'
 
 describe('đọc danh sách nhập', () => {
   const ds = docDanhSachNhap('Nguyễn Văn An, nguyenvanan, matkhau123, Kĩ Năng 1, Ca 1\n\n  Bình\tbinh\tabc  \nCường, cuong\nDung, dung có dấu, 123456\n, x, 123456')
@@ -63,5 +63,26 @@ describe('danh sách học sinh', () => {
     const m = mauTheoKhoa(['1', '2', '3', '4', '5', '6'])
     expect(m['6']).toBe(m['1'])
     expect(m['2']).not.toBe(m['1'])
+  })
+})
+
+describe('htmlDanhSachIn — in danh sách lớp', () => {
+  const ds = [
+    { full_name: 'Nguyễn <An>', username: 'an01', enrollments: [{ grade: 'Python', class_name: 'A' }, { grade: 'Scratch D1', class_name: 'B' }] },
+    { full_name: 'Trần Bình', username: null, enrollments: [] },
+  ]
+  it('tiêu đề có lớp, sĩ số, khoá, ngày; STT đánh từ 1', () => {
+    const h = htmlDanhSachIn(ds, { khoa: 'Python', lop: 'A', ngay: '13/12/2026' })
+    expect(h).toContain('DANH SÁCH HỌC SINH — LỚP A')
+    expect(h).toContain('Khoá: Python · Sĩ số: 2 · Ngày in: 13/12/2026')
+    expect(h).toContain('<td class="c">1</td>')
+    expect(h).toContain('<td class="c">2</td>')
+  })
+  it('lọc khoá thì chỉ ghi khoá đó; thoát ký tự HTML trong tên', () => {
+    const h = htmlDanhSachIn(ds, { khoa: 'Python' })
+    expect(h).toContain('<td>Python · A</td>')
+    expect(h).not.toContain('Scratch D1 · B')
+    expect(h).toContain('Nguyễn &lt;An&gt;')
+    expect(htmlDanhSachIn(ds)).toContain('Python · A, Scratch D1 · B')
   })
 })
