@@ -38,13 +38,20 @@ export function thangVN(moc) {
 }
 
 /**
- * Tổng hợp luyện bài ở ngân hàng bài (Python / Scratch — bảng bai_luyen_nop, điểm thang 10) → { soBai, soLan, soBaiDat }.
- * soBai: số bài khác nhau đã nộp · soLan: tổng số lần nộp · soBaiDat: số bài có lần nộp đạt điểm tối đa (10).
+ * Tổng hợp luyện bài ở ngân hàng bài (Python / Scratch — bảng bai_luyen_nop, điểm thang 10) → { soBai, soLan, soBaiDat, danhSach }.
+ * soBai: số bài khác nhau đã nộp · soLan: tổng số lần nộp · soBaiDat: số bài có lần nộp đạt điểm tối đa (10) ·
+ * danhSach: từng bài [{ bai_id, ten, ung_dung, diem (cao nhất), soLan }], theo thứ tự nộp gần nhất trước (nops đã xếp mới nhất trước).
  */
 export function tongHopLuyenBai(nops = []) {
-  const caoNhat = new Map()
-  for (const n of nops) caoNhat.set(n.bai_id, Math.max(caoNhat.get(n.bai_id) ?? 0, Number(n.diem) || 0))
-  return { soBai: caoNhat.size, soLan: nops.length, soBaiDat: [...caoNhat.values()].filter(d => d >= 10).length }
+  const theoBai = new Map()
+  for (const n of nops) {
+    const b = theoBai.get(n.bai_id) || { bai_id: n.bai_id, ten: n.bai_luyen?.ten || 'Bài luyện', ung_dung: n.bai_luyen?.ung_dung || '', diem: 0, soLan: 0 }
+    b.diem = Math.max(b.diem, Number(n.diem) || 0)
+    b.soLan++
+    theoBai.set(n.bai_id, b)
+  }
+  const danhSach = [...theoBai.values()]
+  return { soBai: danhSach.length, soLan: nops.length, soBaiDat: danhSach.filter(b => b.diem >= 10).length, danhSach }
 }
 
 /** nhãn hiển thị của xếp loại báo cáo */

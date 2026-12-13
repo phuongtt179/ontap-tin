@@ -10,6 +10,7 @@ import { apiFetch } from '../../lib/apiFetch'
 import { layBaiNopChoBaoCao } from '../../data/baiNop'
 import { demBaiDaXuatBan } from '../../data/baiHoc'
 import { layLuyenBaiChoBaoCao } from '../../data/nganHang'
+import { UNG_DUNG } from '../../domain/nganHang'
 import { feedbackVisible } from '../../lib/aiMode'
 import { MUC, mucCua } from '../../utils/muc'
 import { demTheoMuc, xepLoaiBaoCao, NHAN_XEP_LOAI, thangVN, tongHopLuyenBai } from '../../domain/baoCaoHocSinh'
@@ -190,12 +191,15 @@ export default function StudentReportModal({ student, onClose }) {
               </div>
 
               {/* KPI */}
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                 <Kpi icon={<GraduationCap size={18} />} color="text-indigo-500" value={`${view.completed.length}${d.totalLessons ? `/${d.totalLessons}` : ''}`} label="Bài hoàn thành" sub="tổng" />
                 <Kpi icon={<CheckCircle2 size={18} />} color="text-green-500" value={`${view.quizzesPassed.length}/${view.quizzesTaken.length}`} label="Quiz đạt" sub="tổng" />
                 <Kpi icon={<FileText size={18} />} color="text-amber-500"
                   value={view.muc.tong ? <span><span className="text-green-600">{view.muc.T}T</span> <span className="text-blue-600">{view.muc.H}H</span> <span className="text-orange-500">{view.muc.C}C</span></span> : '—'}
                   label="Thực hành" sub={view.muc.tong ? `${view.muc.tong} bài` : periodLabel} />
+                <Kpi icon={<Code2 size={18} />} color="text-emerald-500"
+                  value={view.luyen.soBai ? `${view.luyen.soBaiDat}/${view.luyen.soBai}` : '—'}
+                  label="Luyện bài đạt 10" sub={view.luyen.soBai ? `${view.luyen.soLan} lần nộp` : periodLabel} />
                 <Kpi icon={<Flame size={18} />} color="text-orange-500" value={view.p.streak_days ?? 0} label="Chuỗi ngày" sub={`cao nhất ${view.p.streak_max ?? 0}`} />
                 <Kpi icon={<Star size={18} />} color="text-yellow-500" value={view.p.sticker_total ?? 0} label="Sticker" sub="tổng" />
               </div>
@@ -236,14 +240,25 @@ export default function StudentReportModal({ student, onClose }) {
                 )}
               </Section>
 
-              {/* Luyện bài ngân hàng (Python / Scratch) — máy chấm tự động, chỉ hiện khi em có luyện */}
-              {view.luyen.soBai > 0 && (
-                <Section icon={<Code2 size={14} className="text-emerald-500" />} title={`Luyện bài lập trình — ${periodLabel}`}>
-                  <div className="flex items-center gap-2 bg-gray-50 border border-gray-100 rounded-lg px-3 py-1.5 text-sm text-gray-700">
-                    Đã luyện <b>{view.luyen.soBai}</b> bài · <b className="text-green-600">{view.luyen.soBaiDat}</b> bài đạt điểm tối đa · {view.luyen.soLan} lần nộp
+              {/* Luyện bài ngân hàng (Python / Scratch) — máy chấm tự động, điểm thang 10 */}
+              <Section icon={<Code2 size={14} className="text-emerald-500" />} title={`Luyện bài — ${periodLabel} (${view.luyen.soBai})`}>
+                {view.luyen.soBai === 0 ? <Empty text="Không có bài luyện nào trong kỳ này." /> : (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] text-gray-500 px-1">
+                      Đã luyện <b>{view.luyen.soBai}</b> bài · <b className="text-green-600">{view.luyen.soBaiDat}</b> bài đạt 10 điểm · {view.luyen.soLan} lần nộp
+                    </div>
+                    {view.luyen.danhSach.map(b => (
+                      <div key={b.bai_id} className="flex items-center gap-2 bg-gray-50 border border-gray-100 rounded-lg px-3 py-1.5">
+                        <div className="flex-1 min-w-0">
+                          <div className="text-sm font-semibold text-gray-800 truncate">{b.ten}</div>
+                          <div className="text-[10px] text-gray-400">{UNG_DUNG[b.ung_dung] || b.ung_dung} · {b.soLan} lần nộp</div>
+                        </div>
+                        <span className={`shrink-0 text-sm font-bold ${b.diem >= 10 ? 'text-green-600' : b.diem >= 5 ? 'text-blue-600' : 'text-orange-500'}`}>{b.diem}/10</span>
+                      </div>
+                    ))}
                   </div>
-                </Section>
-              )}
+                )}
+              </Section>
 
               {/* Kết quả thi */}
               <Section icon={<ClipboardList size={14} className="text-indigo-500" />} title={`Kết quả thi — ${periodLabel} (${view.exams.length})`}>
