@@ -23,7 +23,7 @@ Tổng: **440** hàm / hằng · thiếu mô tả: **65**
 - `demTheoMuc(subs = [])` — đếm bài thực hành theo mức → { T, H, C, tong } (bài chưa có mức thì bỏ qua)
 - `xepLoaiBaoCao(dem, tiLeHoanThanh = 0)` — Xếp loại tổng quan của báo cáo → 'T' (Hoàn thành tốt) | 'H' (Hoàn thành) | 'C' (Cần cố gắng). Có bài thực hành trong kỳ: hơn 1/3 số bài mức C → C; ngược lại từ một nửa số bài mức T trở lên → T; còn lại → H. Chưa có bài thực hành: theo tỉ lệ bài học đã hoàn thành (từ 80% → T, từ 50% → H, dưới 50% → C).
 - `thangVN(moc)` — Tháng (YYYY-MM) của 1 mốc thời gian theo giờ Việt Nam (UTC+7). Mốc trong cơ sở dữ liệu lưu giờ UTC, nên bài nộp từ 0h đến trước 7h sáng ngày 1 (giờ VN) nếu cắt chuỗi UTC sẽ bị tính sang tháng trước. Mốc rỗng / sai → ''.
-- `tongHopLuyenBai(nops = [])` — Tổng hợp luyện bài ở ngân hàng bài (Python / Scratch — bảng bai_luyen_nop, điểm thang 10) → { soBai, soLan, soBaiDat }. soBai: số bài khác nhau đã nộp · soLan: tổng số lần nộp · soBaiDat: số bài có lần nộp đạt điểm tối đa (10).
+- `tongHopLuyenBai(nops = [])` — Tổng hợp luyện bài ở ngân hàng bài (Python / Scratch — bảng bai_luyen_nop, điểm thang 10) → { soBai, soLan, soBaiDat, danhSach }. soBai: số bài khác nhau đã nộp · soLan: tổng số lần nộp · soBaiDat: số bài có lần nộp đạt điểm tối đa (10) · danhSach: từng bài [{ bai_id, ten, ung_dung, diem (cao nhất), soLan }], theo thứ tự nộp gần nhất trước (nops đã xếp mới nhất trước).
 - `NHAN_XEP_LOAI` *(hằng)* — nhãn hiển thị của xếp loại báo cáo
 
 ### cayNoiDung.js — Quy tắc cây nội dung (chủ đề → đơn vị → tiêu đề nhỏ) của giáo viên. Hàm thuần.
