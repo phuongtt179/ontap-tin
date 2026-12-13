@@ -2,11 +2,13 @@
 // Dữ liệu + thao tác: hooks/useHocSinh · quy tắc: domain/hocSinh.js · phần giao diện: components/teacher/hocSinh/.
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Upload, Clock } from 'lucide-react'
+import { Upload, Clock, Printer } from 'lucide-react'
+import toast from 'react-hot-toast'
 import { useAuth } from '../../context/AuthContext'
 import { useGrades } from '../../hooks/useGrades'
 import { useHocSinh } from '../../hooks/useHocSinh'
-import { locTheoKhoaLop, chiaTheoDuyet, timTheoTen, mauTheoKhoa } from '../../domain/hocSinh'
+import { locTheoKhoaLop, chiaTheoDuyet, timTheoTen, mauTheoKhoa, htmlDanhSachIn } from '../../domain/hocSinh'
+import { moTrangIn } from '../../lib/taiVe'
 import StudentReportModal from '../../components/teacher/StudentReportModal'
 import NhapHocSinhModal from '../../components/teacher/hocSinh/NhapHocSinhModal'
 import SuaHocSinhModal from '../../components/teacher/hocSinh/SuaHocSinhModal'
@@ -48,6 +50,12 @@ export default function StudentsPage() {
     setDangXoa(false)
   }
 
+  // in danh sách đang hiện (lọc khoá / lớp / tên) — giấy A4 hoặc lưu PDF từ hộp thoại in
+  function inDanhSach() {
+    const html = htmlDanhSachIn(dangHien, { khoa, lop, ngay: new Date().toLocaleDateString('vi-VN') })
+    if (!moTrangIn(html)) toast.error('Trình duyệt đang chặn cửa sổ bật lên — cho phép rồi bấm In lại')
+  }
+
   return (
     <div className="p-4 md:p-8">
       <div className="flex items-center justify-between mb-6">
@@ -64,6 +72,11 @@ export default function StudentsPage() {
               <span className="bg-amber-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">{choDuyet.length}</span>
             </button>
           )}
+          <button onClick={inDanhSach} disabled={loading || !dangHien.length}
+            title={lop ? `In danh sách lớp ${lop}` : 'In danh sách đang hiện — chọn lớp ở ô lọc để in từng lớp'}
+            className="flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition disabled:opacity-40">
+            <Printer size={16} /> In danh sách
+          </button>
           <button onClick={() => setMoNhap(true)}
             className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
             <Upload size={16} /> Nhập học sinh

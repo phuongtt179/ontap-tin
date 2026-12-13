@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **440** hàm / hằng · thiếu mô tả: **65**
+Tổng: **442** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -97,6 +97,7 @@ Tổng: **440** hàm / hằng · thiếu mô tả: **65**
 - `chiaTheoDuyet(hocSinh)` — chờ duyệt: tài khoản chưa duyệt hoặc còn ghi danh chưa duyệt; còn lại là đã duyệt
 - `timTheoTen(hocSinh, tim)` — tìm theo tên (không phân biệt hoa thường)
 - `mauTheoKhoa(cacKhoa)` — màu nhãn cho từng khoá (theo thứ tự khoá, lặp lại sau 5 màu)
+- `htmlDanhSachIn(ds, { khoa = '', lop = '', ngay = '' } = {})` — Trang HTML để in danh sách học sinh (đang lọc theo khoá / lớp) — STT, họ tên, tên đăng nhập, khoá · lớp, cột ghi chú trống. Lọc khoá thì chỉ ghi khoá đó ở mỗi em; ngay: chuỗi ngày in (vd '13/12/2026').
 
 ### hoiThoai.js — Quy tắc hộp thư giáo viên: gom tin thành cuộc trò chuyện theo học sinh, lọc, đếm chưa đọc. Hàm thuần.
 
@@ -687,6 +688,7 @@ Tổng: **440** hàm / hằng · thiếu mô tả: **65**
 ### taiVe.js — Tải tệp trên mạng về máy với đúng tên gốc (học liệu bài học). Thẻ <a download> không đổi được tên khi tệp nằm ở trang khác (Cloudinary), nên tải về dạng blob rồi lưu; lỗi thì mở tệp ở tab mới.
 
 - `luuTepVeMay(url, ten)` — tải tệp ở url về máy, đặt tên `ten`; không tải được thì mở tab mới để em tự lưu
+- `moTrangIn(html)` — mở trang HTML ở cửa sổ mới rồi gọi hộp thoại in (in giấy hoặc lưu PDF); trình duyệt chặn cửa sổ bật lên → false
 
 ## api/ — Máy chủ Vercel — chỉ tệp dùng chung `_*.js`
 
