@@ -1,0 +1,133 @@
+================================================================
+PHẦN 1 — THÔNG TIN BÀI HỌC (điền vào form tạo bài học)
+================================================================
+
+Tên bài:   Bài 5: Chèn hình ảnh và thiết kế thiệp
+Khoá:      KN-TIỂU HỌC
+Chủ đề:    3. Vẽ với Paint
+Mô tả:     Đặt kích thước tờ thiệp, chèn ảnh có sẵn, thêm lời chúc và trang trí — tự làm tấm thiệp tặng người thân!
+
+
+================================================================
+PHẦN 2 — LÝ THUYẾT (dán vào ô "💡 Lý thuyết (markdown)")
+================================================================
+
+Sinh nhật bạn thân, ngày 20/11 hay Tết sắp đến — em muốn tặng một tấm thiệp do **chính tay mình làm**? Với Paint, em có thể ghép **ảnh có sẵn** + **hình tự vẽ** + **lời chúc** thành một tấm thiệp thật đẹp! 💌
+
+## Bước 1: Chọn kích thước tờ thiệp
+
+1. Bấm **Resize** (khi chưa chọn gì) hoặc **Image → Resize**.
+2. Bỏ tick **Maintain aspect ratio** (Giữ tỉ lệ), chọn **Pixels**.
+3. Nhập chiều ngang (**Horizontal**) và chiều dọc (**Vertical**), ví dụ **1000 × 700** cho thiệp nằm ngang.
+
+Cũng có thể kéo ô vuông nhỏ ở **góc dưới bên phải** tờ giấy để kéo to, thu nhỏ tờ giấy.
+
+## Bước 2: Chèn ảnh có sẵn — Paste from
+
+1. Bấm **mũi tên dưới nút Paste** → chọn **Paste from** (Dán từ tệp).
+2. Tìm đến ảnh trong máy (thầy cô để sẵn trong thư mục, hoặc ảnh em tải về) → bấm **Open**.
+3. Ảnh hiện ở góc trên bên trái, **đang được chọn**: kéo ảnh tới chỗ em muốn, kéo ô vuông ở góc để **thu nhỏ**.
+
+⚠️ Ảnh to hơn tờ giấy thì Paint sẽ **phóng tờ giấy to theo**. Khi đó em thu nhỏ ảnh rồi kéo tờ giấy về lại kích thước cũ.
+
+## Bước 3: Viết lời chúc
+
+Dùng **Text (A)**, chọn phông chữ đẹp, cỡ chữ to, màu nổi bật, bật **Transparent**. Lời chúc ngắn gọn, **đúng chính tả**, có dấu tiếng Việt. ✍️
+
+## Bước 4: Trang trí
+
+- Viền thiệp: vẽ **hình chữ nhật** sát mép, chọn nét dày hoặc kiểu bút sáp.
+- Hoạ tiết: ngôi sao, trái tim, bóng bay — **sao chép** để có nhiều cái giống nhau.
+- Nền: tô màu nhạt để chữ và ảnh nổi bật.
+
+## Bố cục đẹp
+
+- 🎯 Có **một điểm nổi bật** (ảnh chính hoặc lời chúc to nhất).
+- 🧭 Các phần **không chồng lên nhau**, chừa khoảng trống ở mép.
+- 🎨 Dùng **3–4 màu** hợp nhau, đừng dùng quá nhiều màu.
+
+## Nhớ nhé!
+
+**Resize** chọn cỡ thiệp → **Paste from** chèn ảnh → **Text** viết lời chúc → **trang trí** viền và hoạ tiết. Lưu **PNG** rồi gửi tặng người thân nhé! 🎁
+
+
+================================================================
+PHẦN 3 — BÀI THỰC HÀNH (dán toàn bộ khối dưới đây vào ô nhập
+bài thực hành; app tự tách thành 4 bài, phần "Tiêu chí chấm"
+ở cuối mỗi bài chỉ AI và thầy cô thấy)
+================================================================
+
+BÀI 1 – Ảnh con vật em yêu
+
+Yêu cầu:
+1. Đổi kích thước tờ giấy thành 800 × 600 pixel.
+2. Dùng Paste from chèn 1 ảnh con vật (ảnh thầy cô để sẵn hoặc ảnh em tải về).
+3. Thu nhỏ ảnh cho vừa, đặt ảnh ở giữa tờ giấy.
+4. Gõ tên con vật ở bên dưới ảnh.
+5. Lưu ảnh với tên HoTen_Thiep1.png và nộp lên hệ thống.
+
+Gợi ý: Bấm mũi tên dưới nút Paste → Paste from. Ảnh vừa chèn đang được chọn, kéo ô vuông ở góc để thu nhỏ.
+
+Tiêu chí chấm
+Tờ giấy có kích thước khoảng 800 × 600 (nằm ngang, không quá to): 2đ
+Có chèn 1 ảnh con vật nằm gọn trong tờ giấy: 3đ
+Có tên con vật gõ bằng Text, đúng chính tả: 3đ
+Đặt đúng tên file dạng HoTen_Thiep1.png (không dấu, có họ tên của em): 2đ
+
+BÀI 2 – Thiệp sinh nhật
+
+Nội dung cần gõ:
+Chúc mừng sinh nhật!
+Chúc bạn luôn vui vẻ và học giỏi.
+
+Yêu cầu:
+1. Tờ thiệp nằm ngang khoảng 1000 × 700 pixel, tô nền màu nhạt.
+2. Chèn 1 ảnh bánh sinh nhật hoặc tự vẽ chiếc bánh có nến.
+3. Gõ 2 dòng chúc như trên; dòng "Chúc mừng sinh nhật!" to nhất.
+4. Trang trí thêm ít nhất 3 quả bóng bay (vẽ 1 quả rồi sao chép).
+5. Lưu ảnh với tên HoTen_Thiep2.png và nộp lên hệ thống.
+
+Gợi ý: Bóng bay là hình Oval tô màu + 1 đường Curve làm dây.
+
+Tiêu chí chấm
+Thiệp có nền màu và kích thước nằm ngang: 1đ
+Có hình bánh sinh nhật (ảnh chèn hoặc tự vẽ): 2đ
+Gõ đúng 2 dòng chúc, có dấu, dòng đầu to nhất: 3đ
+Có ít nhất 3 quả bóng bay: 2đ
+Đặt đúng tên file dạng HoTen_Thiep2.png (không dấu, có họ tên của em): 2đ
+
+BÀI 3 – Thiệp tri ân thầy cô
+
+Yêu cầu:
+1. Làm 1 tấm thiệp tặng thầy cô nhân ngày Nhà giáo Việt Nam 20/11.
+2. Thiệp có: dòng chữ "Mừng ngày Nhà giáo Việt Nam 20/11", một lời chúc do em tự viết (ít nhất 1 câu), tên của em ở cuối.
+3. Có ít nhất 1 hình ảnh (bó hoa, quyển sách…) — chèn ảnh hoặc tự vẽ.
+4. Có viền trang trí quanh thiệp.
+5. Lưu ảnh với tên HoTen_Thiep3.png và nộp lên hệ thống.
+
+Gợi ý: Viền trang trí là hình chữ nhật sát mép giấy, chọn Size thật dày.
+
+Tiêu chí chấm
+Có dòng chữ "Mừng ngày Nhà giáo Việt Nam 20/11": 2đ
+Có lời chúc tự viết (ít nhất 1 câu, có dấu, đúng chính tả) và tên của em: 2đ
+Có ít nhất 1 hình ảnh hợp chủ đề: 2đ
+Có viền trang trí quanh thiệp: 1đ
+Bố cục gọn: chữ dễ đọc, không bị hình che: 1đ
+Đặt đúng tên file dạng HoTen_Thiep3.png (không dấu, có họ tên của em): 2đ
+
+BÀI 4 – Thiệp tự chọn
+
+Yêu cầu:
+1. Em tự chọn dịp: Tết, 8/3, sinh nhật mẹ, Trung thu, Giáng sinh…
+2. Thiệp có: ít nhất 1 ảnh chèn bằng Paste from, ít nhất 1 hình tự vẽ bằng Shapes, lời chúc phù hợp dịp đó, tên người nhận và tên của em.
+3. Dùng 3–4 màu hợp nhau, bố cục gọn gàng.
+4. Lưu ảnh với tên HoTen_Thiep4.png và nộp lên hệ thống.
+
+Gợi ý: Nghĩ trước: thiệp tặng ai, dịp gì, lời chúc gì — rồi mới bắt đầu vẽ.
+
+Tiêu chí chấm
+Có ít nhất 1 ảnh chèn và 1 hình tự vẽ: 2đ
+Lời chúc phù hợp với dịp, có dấu, đúng chính tả: 2đ
+Có tên người nhận và tên của em: 2đ
+Bố cục đẹp: có điểm nổi bật, không chồng chéo, màu hợp nhau: 2đ
+Đặt đúng tên file dạng HoTen_Thiep4.png (không dấu, có họ tên của em): 2đ
