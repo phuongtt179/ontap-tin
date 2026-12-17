@@ -1,0 +1,124 @@
+================================================================
+PHẦN 1 — THÔNG TIN BÀI HỌC (điền vào form tạo bài học)
+================================================================
+
+Tên bài:   Bài 3: Vẽ phong cảnh đơn giản
+Khoá:      KN-TIỂU HỌC
+Chủ đề:    3. Vẽ với Paint
+Mô tả:     Ghép bầu trời, mặt trời, núi, cây, ngôi nhà thành một bức tranh phong cảnh — vẽ từ xa đến gần!
+
+
+================================================================
+PHẦN 2 — LÝ THUYẾT (dán vào ô "💡 Lý thuyết (markdown)")
+================================================================
+
+Ở bài trước, em đã vẽ được hình tròn, hình vuông, tam giác. Hôm nay em sẽ **ghép** chúng lại thành cả một **bức tranh phong cảnh**: có trời, có núi, có cây, có nhà! 🏞️
+
+## Phong cảnh gồm những gì?
+
+Một bức tranh phong cảnh thường có 3 phần:
+
+- ☁️ **Bầu trời** ở trên: mặt trời, mây, chim bay.
+- ⛰️ **Cảnh xa** ở giữa: núi, đồi, biển.
+- 🌳 **Cảnh gần** ở dưới: mặt đất, cỏ, cây, nhà, đường đi.
+
+## Vẽ theo thứ tự: từ XA đến GẦN
+
+1. Kẻ một **đường chân trời** chia đôi tờ giấy (trên là trời, dưới là đất).
+2. Tô **trời** và **đất** bằng thùng sơn trước.
+3. Vẽ **cảnh xa** (núi, mặt trời) — vật ở xa thì vẽ **nhỏ** hơn.
+4. Vẽ **cảnh gần** (cây, nhà) — vật ở gần thì vẽ **to** hơn, đặt **thấp** hơn trên tranh.
+
+## Vẽ các chi tiết bằng hình
+
+- ☀️ **Mặt trời**: hình tròn (giữ Shift) + các tia là **Line**.
+- ☁️ **Mây**: vài hình **Oval** chồng lên nhau, ruột trắng, không viền.
+- ⛰️ **Núi**: hình **Triangle** hoặc vẽ bằng **Curve (đường cong)**.
+- 🌳 **Cây**: thân là hình chữ nhật nâu, tán là hình tròn xanh.
+- 🐦 **Chim**: vẽ chữ **V** nhỏ bằng Pencil hoặc Curve.
+
+## Công cụ Curve — đường cong
+
+1. Chọn **Curve**, kéo chuột vẽ một **đường thẳng**.
+2. Bấm-giữ vào giữa đường và **kéo** → đường cong như đồi núi.
+3. Có thể kéo thêm một lần nữa để uốn đường cong hai chỗ.
+
+## Phóng to để tô chỗ nhỏ
+
+Chỗ nhỏ khó tô? Dùng **Magnifier (Kính lúp)** hoặc thanh **phóng to** ở góc dưới bên phải để phóng to rồi tô, xong thì thu nhỏ lại. 🔍
+
+## Nhớ nhé!
+
+Vẽ **trời và đất trước**, rồi **xa trước — gần sau**. Vật ở xa nhỏ, vật ở gần to. Tranh sẽ có chiều sâu như thật! 🌄
+
+
+================================================================
+PHẦN 3 — BÀI THỰC HÀNH (dán toàn bộ khối dưới đây vào ô nhập
+bài thực hành; app tự tách thành 4 bài, phần "Tiêu chí chấm"
+ở cuối mỗi bài chỉ AI và thầy cô thấy)
+================================================================
+
+BÀI 1 – Bầu trời buổi sáng
+
+Yêu cầu:
+1. Tô nền tờ giấy màu xanh da trời.
+2. Vẽ 1 mặt trời tròn màu vàng, có ít nhất 6 tia nắng.
+3. Vẽ ít nhất 2 đám mây trắng.
+4. Lưu ảnh với tên HoTen_PhongCanh1.png và nộp lên hệ thống.
+
+Gợi ý: Đám mây là 3–4 hình Oval chồng lên nhau, chọn Outline là No outline và Fill là Solid color màu trắng.
+
+Tiêu chí chấm
+Nền trời được tô màu xanh: 2đ
+Có mặt trời tròn màu vàng (hoặc cam): 2đ
+Mặt trời có ít nhất 6 tia nắng: 2đ
+Có ít nhất 2 đám mây: 2đ
+Đặt đúng tên file dạng HoTen_PhongCanh1.png (không dấu, có họ tên của em): 2đ
+
+BÀI 2 – Đồi núi và cây xanh
+
+Yêu cầu:
+1. Kẻ đường chân trời, tô trời màu xanh dương, tô đất màu xanh lá.
+2. Vẽ ít nhất 2 ngọn núi hoặc ngọn đồi ở phía xa.
+3. Vẽ ít nhất 2 cái cây (thân nâu, tán xanh) ở phía gần.
+4. Lưu ảnh với tên HoTen_PhongCanh2.png và nộp lên hệ thống.
+
+Gợi ý: Núi dùng Triangle hoặc Curve. Cây ở gần vẽ to hơn và thấp hơn núi trên tranh.
+
+Tiêu chí chấm
+Tranh chia rõ phần trời và phần đất, đều được tô màu: 2đ
+Có ít nhất 2 ngọn núi hoặc đồi: 2đ
+Có ít nhất 2 cái cây có thân và tán khác màu: 3đ
+Cây vẽ to hơn và nằm thấp hơn núi (thể hiện gần – xa): 1đ
+Đặt đúng tên file dạng HoTen_PhongCanh2.png (không dấu, có họ tên của em): 2đ
+
+BÀI 3 – Ngôi nhà bên đường
+
+Yêu cầu:
+1. Vẽ một bức tranh có: bầu trời, mặt trời, 1 ngôi nhà có mái và cửa, 1 con đường dẫn tới cửa nhà, ít nhất 1 cái cây.
+2. Tô màu kín tất cả các phần.
+3. Lưu ảnh với tên HoTen_PhongCanh3.png và nộp lên hệ thống.
+
+Gợi ý: Con đường vẽ bằng 2 đường thẳng (Line) chụm lại dần về phía ngôi nhà, rồi tô màu bên trong.
+
+Tiêu chí chấm
+Có đủ bầu trời, mặt trời, ngôi nhà (mái + cửa), con đường, cây: 4đ
+Các phần được tô màu kín, không tràn lem: 3đ
+Bố cục hợp lí (trời ở trên, nhà và cây đứng trên mặt đất): 1đ
+Đặt đúng tên file dạng HoTen_PhongCanh3.png (không dấu, có họ tên của em): 2đ
+
+BÀI 4 – Biển xanh
+
+Yêu cầu:
+1. Vẽ tranh biển: bầu trời, mặt biển có sóng, bãi cát.
+2. Vẽ thêm ít nhất 2 trong các thứ sau: thuyền buồm, chim hải âu, mặt trời, cây dừa, con cá.
+3. Lưu ảnh với tên HoTen_PhongCanh4.png và nộp lên hệ thống.
+
+Gợi ý: Sóng biển vẽ bằng Curve hoặc cọ vẽ màu trắng nhấp nhô. Thuyền buồm là 1 hình thang (hoặc nửa hình tròn) và 1 tam giác.
+
+Tiêu chí chấm
+Có đủ 3 phần: trời, biển, bãi cát, được tô màu khác nhau: 3đ
+Mặt biển có vẽ sóng: 1đ
+Có ít nhất 2 chi tiết thêm (thuyền, chim, mặt trời, dừa, cá…): 3đ
+Tranh gọn gàng, tô kín màu: 1đ
+Đặt đúng tên file dạng HoTen_PhongCanh4.png (không dấu, có họ tên của em): 2đ

@@ -1,0 +1,127 @@
+================================================================
+PHẦN 1 — THÔNG TIN BÀI HỌC (điền vào form tạo bài học)
+================================================================
+
+Tên bài:   Bài 1: Làm quen Paint
+Khoá:      KN-TIỂU HỌC
+Chủ đề:    3. Vẽ với Paint
+Mô tả:     Mở phần mềm Paint, làm quen với bút chì, cục tẩy, bảng màu — và lưu bức vẽ đầu tiên của em!
+
+
+================================================================
+PHẦN 2 — LÝ THUYẾT (dán vào ô "💡 Lý thuyết (markdown)")
+================================================================
+
+Em có thích vẽ tranh không? Trên máy tính có một "tờ giấy vẽ" không bao giờ hết giấy, không lo bẩn tay, vẽ sai thì xoá được ngay. Đó là phần mềm **Paint**! 🎨
+
+## Paint là gì?
+
+**Paint** là phần mềm vẽ tranh có sẵn trong máy tính Windows. Với Paint, em có thể vẽ nét, vẽ hình, tô màu, viết chữ lên tranh rồi **lưu lại** để in hoặc gửi cho thầy cô.
+
+## Mở Paint như thế nào?
+
+1. Bấm nút **Start** (biểu tượng cửa sổ ở góc dưới bên trái màn hình).
+2. Gõ chữ **paint** vào ô tìm kiếm.
+3. Bấm vào **Paint** để mở.
+
+## Cửa sổ Paint có gì?
+
+- 📋 **Thanh công cụ** ở phía trên: chứa bút, tẩy, hình, màu…
+- ⬜ **Vùng vẽ (Canvas)**: tờ giấy trắng ở giữa — nơi em vẽ.
+- 🎨 **Bảng màu (Colors)**: các ô màu để chọn màu vẽ.
+- 📏 **Thanh trạng thái** ở dưới cùng: cho biết kích thước tranh và có nút **phóng to / thu nhỏ**.
+
+## Các công cụ đầu tiên
+
+- ✏️ **Pencil (Bút chì)**: vẽ nét mảnh, tự do như cầm bút chì.
+- 🖌️ **Brushes (Cọ vẽ)**: vẽ nét to, mềm như cọ. Bấm mũi tên dưới Brushes để chọn kiểu cọ khác (cọ thư pháp, bút sáp, bình xịt…).
+- 🧽 **Eraser (Cục tẩy)**: xoá phần vẽ sai.
+- 📐 **Size (Độ dày)**: chọn nét mảnh hay nét dày.
+- 🎨 **Màu 1 (Color 1)** là màu khi em **bấm chuột trái**. **Màu 2 (Color 2)** là màu khi em **bấm chuột phải**.
+
+Muốn đổi màu: bấm vào ô **Color 1**, rồi bấm vào một màu trong bảng màu.
+
+## Vẽ sai thì sao?
+
+Đừng lo! Bấm **Ctrl + Z** để **quay lại** bước vừa vẽ (Undo). Bấm nhiều lần thì quay lại nhiều bước. 🔙
+
+## Lưu bức vẽ
+
+1. Bấm **File** → **Save as** (Lưu thành).
+2. Chọn kiểu **PNG picture** (ảnh PNG).
+3. Gõ tên tệp, ví dụ **NguyenVanAn_Paint1** → bấm **Save**.
+
+Mẹo: tên tệp nên viết **không dấu, không cách**, có họ tên của em để thầy cô biết bài của ai.
+
+## Nhớ nhé!
+
+Paint giống tờ giấy vẽ thần kì: vẽ — sai thì **Ctrl + Z** — vẽ tiếp. Vẽ xong nhớ **lưu ảnh PNG** rồi nộp lên hệ thống nhé! 🌟
+
+
+================================================================
+PHẦN 3 — BÀI THỰC HÀNH (dán toàn bộ khối dưới đây vào ô nhập
+bài thực hành; app tự tách thành 4 bài, phần "Tiêu chí chấm"
+ở cuối mỗi bài chỉ AI và thầy cô thấy)
+================================================================
+
+BÀI 1 – Chữ kí và tên của em
+
+Yêu cầu:
+1. Mở Paint.
+2. Dùng Pencil (bút chì) viết tên của em thật to giữa tờ giấy.
+3. Đổi sang màu khác, dùng Brushes (cọ vẽ) gạch một đường dưới tên.
+4. Lưu ảnh dạng PNG với tên HoTen_Paint1.png và nộp lên hệ thống.
+
+Gợi ý: Muốn đổi màu, bấm ô Color 1 rồi bấm màu em thích. Viết sai thì bấm Ctrl + Z.
+
+Tiêu chí chấm
+Có viết tên của học sinh trên tranh (đọc được): 4đ
+Có đường gạch dưới tên bằng nét to (cọ vẽ): 2đ
+Tên và đường gạch có ít nhất 2 màu khác nhau: 2đ
+Đặt đúng tên file dạng HoTen_Paint1.png (không dấu, có họ tên của em): 2đ
+
+BÀI 2 – Cầu vồng bảy màu
+
+Yêu cầu:
+1. Dùng Brushes (cọ vẽ), chọn nét dày (Size).
+2. Vẽ 7 đường cong nằm sát nhau thành cầu vồng, mỗi đường một màu: đỏ, cam, vàng, lục, lam, chàm, tím.
+3. Lưu ảnh với tên HoTen_Paint2.png và nộp lên hệ thống.
+
+Gợi ý: Vẽ đường cong bằng cách giữ chuột trái và kéo thành hình cái cầu. Đổi màu trước mỗi đường.
+
+Tiêu chí chấm
+Có các đường cong xếp thành hình cầu vồng: 3đ
+Có đủ 7 màu khác nhau: 3đ
+Nét vẽ dày, rõ (dùng cọ hoặc chọn độ dày lớn): 2đ
+Đặt đúng tên file dạng HoTen_Paint2.png (không dấu, có họ tên của em): 2đ
+
+BÀI 3 – Thử các loại cọ
+
+Yêu cầu:
+1. Vẽ 4 đường ngang, mỗi đường dùng 1 kiểu cọ khác nhau (ví dụ: cọ thường, cọ thư pháp, bút sáp, bình xịt).
+2. Mỗi đường một màu khác nhau.
+3. Lưu ảnh với tên HoTen_Paint3.png và nộp lên hệ thống.
+
+Gợi ý: Bấm mũi tên nhỏ dưới chữ Brushes để thấy các kiểu cọ.
+
+Tiêu chí chấm
+Có ít nhất 4 đường nét: 2đ
+Các đường dùng ít nhất 3 kiểu cọ khác nhau (nét trông khác nhau rõ): 4đ
+Các đường có màu khác nhau: 2đ
+Đặt đúng tên file dạng HoTen_Paint3.png (không dấu, có họ tên của em): 2đ
+
+BÀI 4 – Bông hoa đầu tiên
+
+Yêu cầu:
+1. Dùng Pencil hoặc Brushes vẽ 1 bông hoa: có nhụy, cánh hoa, cuống và lá.
+2. Cánh hoa và lá dùng màu khác nhau.
+3. Nếu vẽ lem ra ngoài, dùng Eraser (cục tẩy) để xoá cho gọn.
+4. Lưu ảnh với tên HoTen_Paint4.png và nộp lên hệ thống.
+
+Gợi ý: Vẽ nhụy hoa tròn ở giữa trước, sau đó vẽ cánh xung quanh, cuối cùng vẽ cuống và lá.
+
+Tiêu chí chấm
+Tranh có hình bông hoa nhận ra được (nhụy, cánh): 3đ
+Có cuống và lá: 2đ
+Dùng ít nhất 3 màu (cánh, nhụy, lá khác màu): 3đ
+Đặt đúng tên file dạng HoTen_Paint4.png (không dấu, có họ tên của em): 2đ
