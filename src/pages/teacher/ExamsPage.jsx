@@ -1,12 +1,13 @@
 // Trang Đề thi của giáo viên (/teacher/exams): danh sách đề chia nhóm Python / Scratch / Word / PowerPoint / lý thuyết
-// (domain/deThi.loaiDeThi), bật / tắt, xoá, mở kết quả. Soạn đề: components/teacher/deThi/.
+// (domain/deThi.loaiDeThi), lọc theo khoá, bật / tắt, xoá, mở kết quả. Soạn đề: components/teacher/deThi/.
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { Plus, Pencil, Trash2, BarChart2, Clock, ToggleLeft, ToggleRight, Eye, ListOrdered } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { layTatCaDeThi, xoaDeThi, datMoDeThi } from '../../data/deThi'
-import { loaiDeThi, NHOM_DE_THI } from '../../domain/deThi'
+import { useGrades } from '../../hooks/useGrades'
+import { loaiDeThi, NHOM_DE_THI, khoaCuaDeThi } from '../../domain/deThi'
 import DeThiFormModal from '../../components/teacher/deThi/DeThiFormModal'
 import BaiKyThiModal from '../../components/teacher/deThi/BaiKyThiModal'
 
@@ -20,6 +21,8 @@ export default function ExamsPage() {
   const [editExam, setEditExam] = useState(null)
   const [baiExam, setBaiExam] = useState(null)   // kỳ thi đang mở cửa sổ "Các bài"
   const [nhom, setNhom] = useState('')            // '' = tất cả
+  const [chonKhoa, setChonKhoa] = useState('')    // '' = tất cả khoá
+  const { grades } = useGrades()
 
   // Chỉ hiện vòng xoay khi đổi bộ lọc; lưu / xoá xong thì tải ngầm để giữ nguyên danh sách và vị trí đang xem
   const daTai = useRef(false)
@@ -49,8 +52,11 @@ export default function ExamsPage() {
     else fetchExams()
   }
 
-  const demNhom = useMemo(() => exams.reduce((d, e) => { const l = loaiDeThi(e); d[l] = (d[l] || 0) + 1; return d }, {}), [exams])
-  const hien = nhom ? exams.filter(e => loaiDeThi(e) === nhom) : exams
+  const cacKhoa = useMemo(() => khoaCuaDeThi(exams, grades), [exams, grades])
+  const khoa = cacKhoa.some(k => k.khoa === chonKhoa) ? chonKhoa : ''   // khoá vừa hết đề (xoá / đổi khoá) → về tất cả
+  const deCuaKhoa = useMemo(() => (khoa ? exams.filter(e => e.grade === khoa) : exams), [exams, khoa])
+  const demNhom = useMemo(() => deCuaKhoa.reduce((d, e) => { const l = loaiDeThi(e); d[l] = (d[l] || 0) + 1; return d }, {}), [deCuaKhoa])
+  const hien = nhom ? deCuaKhoa.filter(e => loaiDeThi(e) === nhom) : deCuaKhoa
 
   return (
     <div className="p-4 md:p-8">
@@ -63,8 +69,13 @@ export default function ExamsPage() {
       </div>
 
       {exams.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-4">
-          {[['', 'Tất cả', exams.length], ...Object.entries(NHOM_DE_THI).map(([k, v]) => [k, v, demNhom[k] || 0])].map(([k, v, n]) => (
+        <div className="flex flex-wrap items-center gap-2 mb-4">
+          <select value={khoa} onChange={e => setChonKhoa(e.target.value)} aria-label="Lọc theo khoá"
+            className="text-sm border border-gray-300 rounded-lg px-3 py-1.5 bg-white text-gray-700 max-w-full">
+            <option value="">Tất cả khoá ({exams.length})</option>
+            {cacKhoa.map(k => <option key={k.khoa} value={k.khoa}>{k.khoa} ({k.so})</option>)}
+          </select>
+          {[['', 'Tất cả', deCuaKhoa.length], ...Object.entries(NHOM_DE_THI).map(([k, v]) => [k, v, demNhom[k] || 0])].map(([k, v, n]) => (
             <button key={k || 'all'} onClick={() => setNhom(k)}
               className={`text-sm px-3 py-1.5 rounded-full border ${nhom === k ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'}`}>
               {v} <span className={nhom === k ? 'text-indigo-100' : 'text-gray-400'}>{n}</span>

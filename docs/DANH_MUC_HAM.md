@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **442** hàm / hằng · thiếu mô tả: **65**
+Tổng: **443** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -78,6 +78,7 @@ Tổng: **442** hàm / hằng · thiếu mô tả: **65**
 - `loaiDeThi(de)` — loại đề để phân nhóm trang Đề thi → 'python' | 'scratch' | 'word' | 'ppt' | 'ly_thuyet' (không có phần thực hành)
 - `NHOM_DE_THI` *(hằng)* — nhãn các nhóm đề thi, theo thứ tự hiện trên trang Đề thi
 - `deDanhChoLop(de, lop)` — đề hiện cho lớp đang lọc: đề không giới hạn lớp, hoặc có lớp đó trong danh sách
+- `khoaCuaDeThi(cacDe, thuTuKhoa = [])` — các khoá đang có đề, kèm số đề → [{ khoa, so }], theo thứ tự khoá đã xếp; khoá không còn trong danh sách xếp cuối
 
 ### dinhDangCauHoi.js — Đọc định dạng nội dung câu hỏi (cột questions.question / options) — dùng chung cho mọi nơi hiển thị câu hỏi. Hàm thuần: không gọi mạng, không giao diện.
 
