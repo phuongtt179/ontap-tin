@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **443** hàm / hằng · thiếu mô tả: **65**
+Tổng: **453** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -67,6 +67,14 @@ Tổng: **443** hàm / hằng · thiếu mô tả: **65**
 
 - `dungDapAn(type, ans, correct)` — Câu trả lời có đúng không. Câu tự luận (essay) luôn false — không chấm tự động, giáo viên chấm. - matching: các cặp "1-a,2-b" không phân biệt thứ tự cặp - drag_word / fill_blank: nhiều ô cách nhau dấu phẩy, so từng ô theo thứ tự, không phân biệt hoa thường - word_order: so cả câu (xem sameSentence) - còn lại: so nguyên câu, bỏ khoảng trắng hai đầu, không phân biệt hoa thường
 - `diemTuDong(questions, answers, thangDiem = 10)` — Điểm phần tự chấm của một lượt làm bài. Câu tự luận KHÔNG tính vào mẫu số. @param questions [{ type, correct_answer }] @param answers câu trả lời theo vị trí câu (mảng hoặc object { 0: '...', 1: '...' }) @param thangDiem điểm tối đa phần tự chấm (mặc định 10) @returns { soDung, soCau, diem (làm tròn 1 chữ số), phanTram (số nguyên) }
+
+### dauTep.js — "Dấu tệp" của bài nộp — để báo 2 học sinh nộp trùng tệp (trang Chấm bài). Hàm thuần: không gọi mạng, không giao diện. Scratch sinh ngẫu nhiên id cho từng khối lệnh: hai tệp chung id khối nghĩa là cùng một tệp gốc, dù đã đổi tên hay sửa thêm.
+
+- `bam32(chuoi)` — băm chuỗi thành số nguyên 32 bit có dấu (FNV-1a) — lưu gọn id khối lệnh vào cột int[]
+- `dauKhoiScratch(project)` — project.json của tệp .sb3 → mã băm id các khối lệnh (bỏ ô menu / số đi kèm khối, bỏ biến thả rời)
+- `thongTinTepTai(url)` — đường dẫn Cloudinary → { ma: mã tệp, luc: lúc tải lên (ISO) }; đường dẫn khác → null từng phần
+- `nenSoNguyenTep(url)` — nội dung giống từng byte có đáng báo không — code Python / chữ ngắn thì hai em viết giống nhau là bình thường
+- `cauBaoTrung(t)` — kết quả tim_bai_trung của 1 bài → câu cảnh báo cho giáo viên (null nếu không trùng)
 
 ### deThi.js — Quy tắc đề thi. Hàm thuần: không gọi mạng, không giao diện.
 
@@ -301,6 +309,12 @@ Tổng: **443** hàm / hằng · thiếu mô tả: **65**
 - `ghiThuTu(bang, ds)` — ghi lại thứ tự sau khi kéo / bấm lên xuống: chỉ ghi dòng có thứ tự đổi
 - `suaChuDeVaLienQuan(id, { tenCu, khoaCu, tenMoi, khoaMoi })` — Sửa tên / khoá của chủ đề + kéo theo: đổi tên → bài học, câu hỏi, đơn vị đổi theo; đổi khoá → đơn vị chuyển khoá. Đổi tên đơn vị TRƯỚC rồi mới chuyển khoá (bước sau tìm đơn vị theo tên mới — chạy song song thì có thể sót). Trả { error } của bước sửa chủ đề.
 
+### dauTep.js — Tầng dữ liệu — bảng bai_nop_dau_tep (dấu tệp bài nộp, để báo nộp trùng). Chỉ giáo viên / trợ giảng đọc ghi được (RLS).
+
+- `layBaiThieuDauTep(ids, grade, so)` — bài nộp chưa có dấu tệp: các bài `ids` trước, rồi bài khác cùng khoá (hàm máy chủ bai_thieu_dau_tep)
+- `luuDauTep(dong)` — lưu dấu tệp vừa tính; tệp đã có dấu (người khác tính trước) thì bỏ qua
+- `timBaiTrung(ids)` — các bài trong `ids` trùng tệp với bạn khác (hàm máy chủ tim_bai_trung) → [{ submission_id, kieu, ti_le, ten_ban, ten_bai, luc }]
+
 ### deThi.js — Tầng dữ liệu — đề thi: exams (đề), exam_bai (bài của kỳ thi nhiều bài), exam_tests (test chấm Python, học sinh KHÔNG đọc được). Lượt làm bài (exam_sessions, quiz_sessions, exam_nop_python) ở data/baiLam.js. Mỗi hàm trả { data, error } như supabase.
 
 - `layTatCaDeThi()` — mọi đề (trang Đề thi của giáo viên), mới nhất trước
@@ -491,6 +505,10 @@ Tổng: **443** hàm / hằng · thiếu mô tả: **65**
 
 - `useBaiThucHanh({ id, user, lesson, loading, upsertProgress, recordActivity, taiLai })` — @param id mã bài học @param user người đang đăng nhập @param lesson bài học (null khi chưa tải) @param loading trang còn đang tải @param upsertProgress ghi tiến độ bài (đánh dấu đã nộp đủ thực hành) @param recordActivity ghi ngày học (chuỗi ngày) @param taiLai tải lại cả trang (khi phát hiện đã nộp ở tab khác)
 
+### useBaiTrung.js — Trang Chấm bài: bài nào trùng tệp với bạn khác. Tính dấu cho tệp mới (tải tệp về máy giáo viên, chạy nền), lưu lại để lần sau khỏi tải, mỗi lần mở bù thêm một ít bài cũ cùng khoá. Chưa có bảng / lỗi mạng → không báo gì, trang vẫn chấm bình thường.
+
+- `useBaiTrung(subs, grade)` — bài nào trong `subs` trùng tệp với bạn khác → { trung: { submission_id: {...} }, dangSo }
+
 ### useChamBaiThucHanh.js — Thao tác chấm bài thực hành của giáo viên: chốt mức + nhận xét, cho nộp lại, AI chấm nháp, duyệt mức AI. Quy tắc (cột ghi, ai cần chấm) ở domain/chamBai.js; sticker ở utils/stickerAward.js; ghi qua data/baiNop.js.
 
 - `useChamBaiThucHanh({ lesson, submissionMap, suaBaiTaiCho })` — ⚠ chưa có mô tả
@@ -557,6 +575,10 @@ Tổng: **443** hàm / hằng · thiếu mô tả: **65**
 
 - `aiChamNhap(sub, taskDef)` — AI chấm nháp 1 bài (chạy trên máy giáo viên) → cập nhật DB, trả về bản ghi mới. Học sinh chưa thấy gì.
 - `luuDanhGia(sub, { muc, comment, choNopLai = false, breakdown = null })` — Giáo viên chốt đánh giá: mức T/H/C + nhận xét → học sinh thấy. Cộng sticker theo mức (T 3 · H 1 · C 0); nộp lại mà mức tăng thì cộng phần chênh. Trả về bản ghi mới (null nếu lỗi).
+
+### dauTep.js — Đọc tệp bài nộp trên Cloudinary để lấy "dấu tệp" (quy tắc ở domain/dauTep.js).
+
+- `tinhDauTep(sub)` — 1 bài nộp → dòng ghi vào bai_nop_dau_tep. Lỗi mạng → ném lỗi (lần sau tính lại); tệp hỏng / đã xoá → dấu trống.
 
 ### gradePrep.js — Chuẩn bị bài nộp để gửi AI chấm: đọc file (Scratch/Word/PowerPoint/Python), chạy thử Python. Không phụ thuộc trình duyệt → dùng chung cho trang web (aiGrader.js) và máy chủ (api/grade-pending.js). Import ghi rõ đuôi .js để Node (Vercel) chạy được.
 

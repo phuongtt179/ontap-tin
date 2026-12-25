@@ -33,6 +33,7 @@ Nghiệp vụ   src/domain/    — hàm thuần (không mạng, không giao di�
 | `baiHoc.js` | lessons, lesson_visibility, lesson_slides |
 | `baiLam.js` | exam_sessions, quiz_sessions, exam_nop_python, exam_bai_diem (lượt thi / luyện tập) |
 | `baiNop.js` | lesson_submissions (+ hàm ra_soat_dem) |
+| `dauTep.js` | bai_nop_dau_tep (+ hàm bai_thieu_dau_tep, tim_bai_trung) — báo nộp trùng tệp ở trang Chấm bài |
 | `cauHoi.js` | questions |
 | `chuDe.js` | topics, units, lesson_titles (+ sửa chủ đề kéo theo bài học / câu hỏi / đơn vị) |
 | `deThi.js` | exams, exam_bai, exam_tests |
