@@ -8,9 +8,10 @@ import { phanCua, nhapCu, goiYCua, coNhapCua, mucBanDau } from '../../../domain/
 import { tenTep } from '../../../domain/tepNop'
 import { ChonMuc } from './ChonMuc'
 import TepBaiNop from './TepBaiNop'
+import CanhBaoTrung from './CanhBaoTrung'
 
 /** 1 dòng bài nộp: thông tin bài · gợi ý AI theo tiêu chí · chọn mức + nhận xét · Duyệt */
-export default function DongBaiCham({ sub, tieuDe, taskDef, onDoi, dangBan }) {
+export default function DongBaiCham({ sub, tieuDe, taskDef, onDoi, dangBan, trung }) {
   const goiY = goiYCua(sub)
   const [muc, setMuc] = useState(mucBanDau(sub))
   const [nx, setNx] = useState(sub.teacher_comment || '')
@@ -71,6 +72,7 @@ export default function DongBaiCham({ sub, tieuDe, taskDef, onDoi, dangBan }) {
 
       {xem && sub.file_url && <TepBaiNop sub={sub} chiTep cao={520} />}
 
+      <CanhBaoTrung trung={trung} />
       {sub.ai_suspect && !nhapCu(sub) && <p className="text-xs text-rose-700 bg-rose-50 rounded px-2 py-1">🚩 AI nghi dùng AI viết hộ: {sub.ai_suspect_reason}</p>}
       {!nhapCu(sub) && bd.length > 0 && (
         <div className="bg-gray-50 rounded-lg p-2 space-y-1">
