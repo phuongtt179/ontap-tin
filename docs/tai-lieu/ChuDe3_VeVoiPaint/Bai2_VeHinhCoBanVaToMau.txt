@@ -1,0 +1,143 @@
+================================================================
+PHẦN 1 — THÔNG TIN BÀI HỌC (điền vào form tạo bài học)
+================================================================
+
+Tên bài:   Bài 2: Vẽ hình cơ bản và tô màu
+Khoá:      KN-TIỂU HỌC
+Chủ đề:    3. Vẽ với Paint
+Mô tả:     Vẽ hình tròn, hình vuông, tam giác, ngôi sao thật đẹp và tô màu chỉ bằng một cú bấm với thùng sơn!
+
+
+================================================================
+PHẦN 2 — LÝ THUYẾT (dán vào ô "💡 Lý thuyết (markdown)")
+================================================================
+
+Vẽ một hình tròn thật tròn bằng tay rất khó, đúng không? Trong Paint có **công cụ hình** giúp em vẽ hình tròn, hình vuông, ngôi sao… thẳng tắp và đều đặn chỉ trong một lần kéo chuột! ⭐
+
+## Nhóm Shapes (Hình)
+
+Ở thanh công cụ có ô **Shapes** chứa rất nhiều hình:
+
+- ➖ **Line (Đường thẳng)** và **Curve (Đường cong)**
+- ⭕ **Oval (Hình bầu dục / hình tròn)**
+- ⬜ **Rectangle (Hình chữ nhật / hình vuông)**
+- 🔺 **Triangle (Tam giác)**, ⭐ **Star (Ngôi sao)**, ❤️ **Heart (Trái tim)**, ➡️ **Arrow (Mũi tên)**…
+
+## Cách vẽ một hình
+
+1. Bấm chọn hình trong ô **Shapes**.
+2. Đưa chuột vào vùng vẽ, **giữ chuột trái và kéo** chéo xuống.
+3. Thả chuột là hình hiện ra.
+
+✨ Mẹo: **giữ phím Shift** trong khi kéo → được **hình tròn thật tròn**, **hình vuông thật vuông**, đường thẳng thật thẳng.
+
+## Viền và ruột của hình
+
+Khi vừa vẽ xong hình (hình còn khung chấm chấm bao quanh), em chỉnh được:
+
+- **Outline (Viền)**: kiểu nét viền — liền, bút sáp, không viền (No outline)…
+- **Fill (Ruột)**: tô kín bên trong hình — **Solid color** là tô một màu đặc.
+- Màu **viền** là **Color 1**, màu **ruột** là **Color 2**.
+
+## Thùng sơn — Fill with color
+
+🪣 **Fill with color** (biểu tượng thùng sơn) đổ màu kín cả vùng được bao quanh bởi nét vẽ.
+
+1. Chọn màu ở **Color 1**.
+2. Bấm thùng sơn, bấm vào **bên trong** hình.
+
+⚠️ Chú ý: nếu đường viền **bị hở**, màu sẽ **tràn ra ngoài** cả tờ giấy! Khi đó bấm **Ctrl + Z**, nối kín chỗ hở rồi đổ màu lại.
+
+## Lấy màu — Color picker
+
+💧 **Color picker** (ống hút màu): bấm vào một chỗ trên tranh để lấy đúng màu đó, rồi dùng để vẽ hay tô tiếp. Bấm **Edit colors** nếu muốn tự pha màu mới.
+
+## Nhớ nhé!
+
+Chọn hình → kéo chuột (giữ **Shift** cho đều) → tô bằng **thùng sơn**. Viền phải **kín** thì màu mới không tràn. 🎨
+
+
+================================================================
+PHẦN 3 — BÀI THỰC HÀNH (dán toàn bộ khối dưới đây vào ô nhập
+bài thực hành; app tự tách thành 5 bài, phần "Tiêu chí chấm"
+ở cuối mỗi bài chỉ AI và thầy cô thấy)
+================================================================
+
+BÀI 1 – Bộ sưu tập hình
+
+Yêu cầu:
+1. Vẽ 4 hình: 1 hình tròn, 1 hình vuông, 1 tam giác, 1 ngôi sao.
+2. Hình tròn phải thật tròn, hình vuông phải thật vuông (giữ phím Shift khi kéo).
+3. Lưu ảnh với tên HoTen_Hinh1.png và nộp lên hệ thống.
+
+Gợi ý: Chọn hình trong ô Shapes, giữ Shift rồi mới kéo chuột.
+
+Tiêu chí chấm
+Có đủ 4 hình: tròn, vuông, tam giác, ngôi sao: 4đ
+Hình tròn tròn đều, hình vuông vuông đều (không méo): 3đ
+Các hình rõ ràng, không chồng lên nhau: 1đ
+Đặt đúng tên file dạng HoTen_Hinh1.png (không dấu, có họ tên của em): 2đ
+
+BÀI 2 – Tô màu bằng thùng sơn
+
+Yêu cầu:
+1. Vẽ lại 4 hình như bài 1 (hoặc mở bài 1 ra làm tiếp).
+2. Dùng Fill with color (thùng sơn) tô mỗi hình một màu khác nhau.
+3. Tô nền tờ giấy (phần trắng bên ngoài) bằng một màu nhạt.
+4. Lưu ảnh với tên HoTen_Hinh2.png và nộp lên hệ thống.
+
+Gợi ý: Nếu màu tràn ra ngoài, bấm Ctrl + Z rồi kiểm tra xem viền hình có bị hở không.
+
+Tiêu chí chấm
+Có ít nhất 4 hình được tô kín màu bên trong: 4đ
+Mỗi hình một màu khác nhau: 2đ
+Nền tranh được tô màu (không còn trắng): 2đ
+Đặt đúng tên file dạng HoTen_Hinh2.png (không dấu, có họ tên của em): 2đ
+
+BÀI 3 – Ngôi nhà từ các hình
+
+Yêu cầu:
+1. Ghép các hình để vẽ 1 ngôi nhà: thân nhà là hình chữ nhật, mái là tam giác, cửa ra vào là hình chữ nhật nhỏ, cửa sổ là hình vuông.
+2. Tô màu mái, thân nhà, cửa khác nhau.
+3. Lưu ảnh với tên HoTen_Hinh3.png và nộp lên hệ thống.
+
+Gợi ý: Vẽ thân nhà trước, sau đó vẽ mái tam giác đặt khít lên trên.
+
+Tiêu chí chấm
+Có thân nhà (hình chữ nhật) và mái (tam giác) đặt đúng vị trí: 3đ
+Có cửa ra vào và cửa sổ: 2đ
+Mái, thân nhà, cửa được tô màu khác nhau: 3đ
+Đặt đúng tên file dạng HoTen_Hinh3.png (không dấu, có họ tên của em): 2đ
+
+BÀI 4 – Hình có viền và ruột
+
+Yêu cầu:
+1. Vẽ 3 trái tim bằng hình Heart.
+2. Trái tim 1: viền đỏ, không tô ruột.
+3. Trái tim 2: viền đen, ruột hồng (dùng Fill → Solid color).
+4. Trái tim 3: không viền (Outline → No outline), ruột tím.
+5. Lưu ảnh với tên HoTen_Hinh4.png và nộp lên hệ thống.
+
+Gợi ý: Màu viền là Color 1, màu ruột là Color 2. Chỉnh Outline và Fill ngay khi hình vừa vẽ xong, còn khung chấm chấm.
+
+Tiêu chí chấm
+Có 3 hình trái tim: 2đ
+Có 1 trái tim chỉ có viền, ruột trắng: 2đ
+Có 1 trái tim vừa có viền vừa có ruột màu khác viền: 2đ
+Có 1 trái tim tô ruột, không có viền: 2đ
+Đặt đúng tên file dạng HoTen_Hinh4.png (không dấu, có họ tên của em): 2đ
+
+BÀI 5 – Robot vui nhộn
+
+Yêu cầu:
+1. Chỉ dùng các hình trong Shapes (tròn, vuông, chữ nhật, tam giác, đường thẳng…) để vẽ 1 chú robot: có đầu, mắt, thân, 2 tay, 2 chân.
+2. Tô màu robot thật đẹp, ít nhất 4 màu.
+3. Lưu ảnh với tên HoTen_Hinh5.png và nộp lên hệ thống.
+
+Gợi ý: Ăng-ten trên đầu robot có thể là một đường thẳng và một hình tròn nhỏ.
+
+Tiêu chí chấm
+Robot có đủ đầu, mắt, thân, 2 tay, 2 chân: 4đ
+Robot được vẽ bằng các hình có sẵn (nét thẳng, tròn đều): 1đ
+Tô ít nhất 4 màu, tô kín, không lem: 3đ
+Đặt đúng tên file dạng HoTen_Hinh5.png (không dấu, có họ tên của em): 2đ

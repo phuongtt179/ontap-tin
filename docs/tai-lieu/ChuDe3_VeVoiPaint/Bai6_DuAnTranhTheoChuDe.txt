@@ -1,0 +1,99 @@
+================================================================
+PHẦN 1 — THÔNG TIN BÀI HỌC (điền vào form tạo bài học)
+================================================================
+
+Tên bài:   Bài 6: Dự án tranh theo chủ đề
+Khoá:      KN-TIỂU HỌC
+Chủ đề:    3. Vẽ với Paint
+Mô tả:     Dùng tất cả những gì đã học — hình, màu, chữ, sao chép, chèn ảnh — để vẽ một bức tranh hoàn chỉnh và giới thiệu với cả lớp!
+
+
+================================================================
+PHẦN 2 — LÝ THUYẾT (dán vào ô "💡 Lý thuyết (markdown)")
+================================================================
+
+Em đã là một **hoạ sĩ máy tính** rồi đấy! Hôm nay là buổi **dự án**: em tự chọn một chủ đề, lên kế hoạch và vẽ một bức tranh **hoàn chỉnh** để trưng bày cùng cả lớp. 🖼️
+
+## Ôn lại "hộp đồ nghề" của em
+
+| Việc cần làm | Công cụ |
+|---|---|
+| Vẽ nét tự do | ✏️ Pencil, 🖌️ Brushes |
+| Vẽ hình đều đẹp | ⭐ Shapes (giữ **Shift**) |
+| Tô màu kín | 🪣 Fill with color |
+| Lấy màu có sẵn | 💧 Color picker |
+| Viết chữ | 🔤 Text (bật **Transparent**) |
+| Chép, di chuyển, xoay, lật, phóng to | ✂️ Select, Rotate, Resize |
+| Chèn ảnh có sẵn | 📋 Paste → Paste from |
+| Quay lại bước trước | ⌨️ Ctrl + Z |
+
+## 4 bước làm dự án
+
+1. 💭 **Chọn chủ đề** và **đặt tên** cho bức tranh.
+2. 📝 **Phác ý tưởng**: tranh có những gì? Cái gì ở **xa**, cái gì ở **gần**? Cái gì **nổi bật nhất**?
+3. 🎨 **Vẽ**: nền trước → cảnh xa → cảnh gần → chi tiết nhỏ → chữ. **Lưu thường xuyên** (Ctrl + S) để không mất bài.
+4. 🎤 **Giới thiệu**: nói 3 câu về tranh — Tranh tên là gì? Tranh vẽ gì? Em thích nhất chỗ nào?
+
+## Gợi ý chủ đề
+
+- 🏫 Ngôi trường của em
+- 🌳 Bảo vệ môi trường — trồng cây xanh
+- 🚀 Thành phố tương lai
+- 🎑 Đêm Trung thu
+- 🏖️ Kì nghỉ hè đáng nhớ
+- 🐾 Thế giới động vật
+
+## Một bức tranh đẹp cần có
+
+- ✅ **Đúng chủ đề** — nhìn vào là hiểu tranh nói về gì.
+- ✅ **Đầy đủ**: có nền, có cảnh, có nhân vật hoặc đồ vật chính.
+- ✅ **Gọn gàng**: tô kín, không lem, không để sót vết trắng.
+- ✅ **Có tên tranh** viết bằng công cụ Text.
+- ✅ **Sáng tạo**: có ý tưởng riêng của em! 💡
+
+## Nhớ nhé!
+
+Lên **kế hoạch** trước khi vẽ, **lưu thường xuyên**, và tự tin **giới thiệu** tác phẩm của mình. Mỗi bức tranh đều là duy nhất — vì đó là tranh của **em**! 🌟
+
+
+================================================================
+PHẦN 3 — BÀI THỰC HÀNH (dán toàn bộ khối dưới đây vào ô nhập
+bài thực hành; app tự tách thành 2 bài, phần "Tiêu chí chấm"
+ở cuối mỗi bài chỉ AI và thầy cô thấy)
+================================================================
+
+BÀI 1 – Kế hoạch bức tranh
+
+Yêu cầu: Trước khi vẽ, em mở Notepad và gõ câu trả lời cho 4 câu hỏi sau (có dấu tiếng Việt):
+1. Chủ đề em chọn là gì? Tên bức tranh là gì?
+2. Tranh có những gì? (kể ít nhất 4 thứ)
+3. Cái gì sẽ nổi bật nhất trong tranh?
+4. Em sẽ dùng những công cụ nào của Paint? (kể ít nhất 3 công cụ)
+5. Lưu tệp với tên HoTen_KeHoach.txt và nộp lên hệ thống.
+
+Gợi ý: Có thể chọn một chủ đề gợi ý: Ngôi trường của em, Bảo vệ môi trường, Thành phố tương lai, Đêm Trung thu, Kì nghỉ hè, Thế giới động vật.
+
+Tiêu chí chấm
+Nêu rõ chủ đề và tên bức tranh: 2đ
+Kể được ít nhất 4 thứ sẽ có trong tranh, hợp với chủ đề: 3đ
+Nêu được điểm nổi bật của tranh: 2đ
+Kể được ít nhất 3 công cụ Paint phù hợp: 2đ
+Đặt đúng tên file dạng HoTen_KeHoach.txt (không dấu, có họ tên của em): 1đ
+
+BÀI 2 – Bức tranh dự án
+
+Yêu cầu:
+1. Vẽ bức tranh theo kế hoạch ở Bài 1, kích thước tờ giấy khoảng 1000 × 700 pixel.
+2. Tranh phải dùng ít nhất 4 trong các kĩ năng: vẽ hình bằng Shapes, tô màu bằng thùng sơn, viết chữ bằng Text, sao chép hình, xoay / lật / đổi kích thước, chèn ảnh bằng Paste from.
+3. Gõ tên bức tranh và tên của em lên tranh.
+4. Lưu ảnh với tên HoTen_DuAnPaint.png và nộp lên hệ thống.
+
+Gợi ý: Lưu thường xuyên bằng Ctrl + S trong lúc vẽ để không bị mất bài. Cuối buổi, em chuẩn bị 3 câu để giới thiệu tranh với cả lớp: Tranh tên là gì? Tranh vẽ gì? Em thích nhất chỗ nào?
+
+Tiêu chí chấm
+Tranh đúng chủ đề, nhìn vào hiểu được tranh nói về gì: 2đ
+Tranh đầy đủ: có nền, cảnh và nhân vật / đồ vật chính: 2đ
+Thể hiện ít nhất 4 kĩ năng Paint đã học (hình, tô màu, chữ, sao chép, xoay/lật/đổi cỡ, chèn ảnh): 2đ
+Tô màu kín, gọn gàng, bố cục hợp lí: 1đ
+Có tên bức tranh và tên của em bằng công cụ Text: 2đ
+Đặt đúng tên file dạng HoTen_DuAnPaint.png (không dấu, có họ tên của em): 1đ

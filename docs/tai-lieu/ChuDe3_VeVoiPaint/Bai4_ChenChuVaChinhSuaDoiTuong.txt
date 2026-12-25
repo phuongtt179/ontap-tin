@@ -1,0 +1,148 @@
+================================================================
+PHẦN 1 — THÔNG TIN BÀI HỌC (điền vào form tạo bài học)
+================================================================
+
+Tên bài:   Bài 4: Chèn chữ và chỉnh sửa đối tượng
+Khoá:      KN-TIỂU HỌC
+Chủ đề:    3. Vẽ với Paint
+Mô tả:     Viết chữ lên tranh, chọn — sao chép — di chuyển — xoay — phóng to hình đã vẽ. Vẽ một lần, dùng nhiều lần!
+
+
+================================================================
+PHẦN 2 — LÝ THUYẾT (dán vào ô "💡 Lý thuyết (markdown)")
+================================================================
+
+Em vẽ được một bông hoa thật đẹp, giờ muốn có **cả một vườn hoa**? Không cần vẽ lại từng bông đâu! Hôm nay em học cách **chép, di chuyển, xoay, phóng to** hình đã vẽ và **viết chữ** lên tranh. ✂️🔤
+
+## Viết chữ — công cụ Text
+
+1. Bấm công cụ **A (Text)**.
+2. Kéo chuột trên tranh để tạo một **khung chữ**.
+3. Gõ chữ vào khung. Có thể gõ **tiếng Việt có dấu** như khi gõ văn bản.
+4. Bôi đen chữ rồi chọn **phông chữ (Font)**, **cỡ chữ (Size)**, **in đậm (B)**, **in nghiêng (I)** và **màu chữ (Color 1)**.
+5. Chọn **Transparent (Nền trong suốt)** để chữ không có nền trắng che mất tranh.
+6. Bấm ra ngoài khung là xong.
+
+⚠️ Chú ý: bấm ra ngoài rồi thì chữ **dính vào tranh**, không sửa được nữa — chỉ có thể **Ctrl + Z** rồi gõ lại. Vì vậy hãy chỉnh xong rồi mới bấm ra ngoài!
+
+## Chọn một phần tranh — Select
+
+- **Select → Rectangular selection**: kéo một khung chữ nhật bao quanh phần cần chọn.
+- **Select → Free-form selection**: vẽ vòng quanh hình theo ý em.
+- **Transparent selection**: khi di chuyển, phần nền trắng quanh hình sẽ **trong suốt**, không che mất tranh phía sau. Nên bật!
+
+## Làm gì với phần đã chọn?
+
+- 🖐️ **Di chuyển**: đưa chuột vào trong khung rồi kéo đi chỗ khác.
+- 📋 **Sao chép**: **Ctrl + C** rồi **Ctrl + V** → hình mới hiện ở góc trên bên trái, kéo nó tới chỗ em muốn.
+- 💡 Mẹo nhanh: giữ phím **Ctrl** rồi kéo phần đã chọn → kéo ra **một bản sao**.
+- 🔄 **Rotate (Xoay)**: xoay 90°, 180° hoặc **Flip (Lật)** ngang / dọc như soi gương.
+- ↔️ **Resize (Đổi kích thước)**: kéo các ô vuông nhỏ ở góc khung để phóng to, thu nhỏ; hoặc bấm **Resize** để nhập phần trăm.
+- 🗑️ **Xoá**: bấm phím **Delete**.
+
+## Cắt gọn tranh — Crop
+
+Chọn phần tranh muốn giữ lại → bấm **Crop** → phần bên ngoài bị cắt bỏ.
+
+## Nhớ nhé!
+
+**Text** để viết chữ (nhớ bật **Transparent**). **Select** để chọn — rồi **chép, kéo, xoay, lật, phóng to**. Vẽ một lần, dùng được nhiều lần! 🌟
+
+
+================================================================
+PHẦN 3 — BÀI THỰC HÀNH (dán toàn bộ khối dưới đây vào ô nhập
+bài thực hành; app tự tách thành 5 bài, phần "Tiêu chí chấm"
+ở cuối mỗi bài chỉ AI và thầy cô thấy)
+================================================================
+
+BÀI 1 – Bảng tên của em
+
+Nội dung cần gõ:
+Dòng 1: Xin chào! Mình là … (gõ họ tên của em)
+Dòng 2: Lớp … (gõ tên lớp của em)
+
+Yêu cầu:
+1. Vẽ một khung hình chữ nhật to, tô ruột màu nhạt.
+2. Dùng công cụ Text gõ 2 dòng như trên vào trong khung, có dấu tiếng Việt.
+3. Dòng 1 cỡ chữ to hơn và in đậm. Dòng 2 một màu khác.
+4. Trang trí thêm vài ngôi sao hoặc trái tim quanh khung.
+5. Lưu ảnh với tên HoTen_Chu1.png và nộp lên hệ thống.
+
+Gợi ý: Bật Transparent để chữ không có nền trắng.
+
+Tiêu chí chấm
+Có khung hình chữ nhật được tô màu: 1đ
+Gõ đúng 2 dòng chữ, có dấu tiếng Việt, có tên và lớp của em: 3đ
+Dòng 1 to hơn và in đậm; dòng 2 khác màu dòng 1: 2đ
+Có trang trí thêm hình quanh khung: 2đ
+Đặt đúng tên file dạng HoTen_Chu1.png (không dấu, có họ tên của em): 2đ
+
+BÀI 2 – Vườn hoa
+
+Yêu cầu:
+1. Vẽ 1 bông hoa thật đẹp (có cánh, nhụy, cuống, lá).
+2. Dùng Select để chọn bông hoa, rồi sao chép thành ít nhất 5 bông hoa xếp thành hàng.
+3. Dùng Fill with color đổi màu cánh của mỗi bông cho khác nhau.
+4. Gõ chữ "Vườn hoa của em" ở phía trên.
+5. Lưu ảnh với tên HoTen_Chu2.png và nộp lên hệ thống.
+
+Gợi ý: Chọn hoa → Ctrl + C → Ctrl + V → kéo bông mới ra chỗ khác. Nhớ bật Transparent selection.
+
+Tiêu chí chấm
+Có ít nhất 5 bông hoa giống hình dạng nhau (được sao chép): 4đ
+Các bông hoa có màu cánh khác nhau: 2đ
+Có dòng chữ "Vườn hoa của em": 2đ
+Đặt đúng tên file dạng HoTen_Chu2.png (không dấu, có họ tên của em): 2đ
+
+BÀI 3 – Đàn cá to nhỏ
+
+Yêu cầu:
+1. Vẽ 1 con cá (thân hình bầu dục, đuôi tam giác, có mắt) và tô màu.
+2. Sao chép thành ít nhất 4 con cá.
+3. Dùng Resize: có ít nhất 1 con cá to và 1 con cá nhỏ hơn hẳn.
+4. Dùng Flip (Lật ngang) để có ít nhất 1 con cá bơi ngược chiều.
+5. Tô nền xanh nước biển.
+6. Lưu ảnh với tên HoTen_Chu3.png và nộp lên hệ thống.
+
+Gợi ý: Chọn con cá → Rotate → Flip horizontal để lật ngang. Kéo ô vuông ở góc khung chọn để phóng to, thu nhỏ.
+
+Tiêu chí chấm
+Có ít nhất 4 con cá cùng hình dạng: 2đ
+Có con cá to và con cá nhỏ (đã đổi kích thước): 2đ
+Có ít nhất 1 con cá quay đầu ngược chiều (đã lật): 2đ
+Nền được tô màu nước biển: 2đ
+Đặt đúng tên file dạng HoTen_Chu3.png (không dấu, có họ tên của em): 2đ
+
+BÀI 4 – Chong chóng xoay
+
+Yêu cầu:
+1. Vẽ 1 cánh chong chóng (một hình tam giác có tô màu).
+2. Sao chép rồi xoay (Rotate 90°) để có 4 cánh xếp quanh 1 tâm, mỗi cánh một màu.
+3. Vẽ thêm cán cầm bên dưới và gõ chữ "Chong chóng của em".
+4. Lưu ảnh với tên HoTen_Chu4.png và nộp lên hệ thống.
+
+Gợi ý: Mỗi lần xoay 90°, cánh chong chóng quay sang một hướng mới: trên → phải → dưới → trái.
+
+Tiêu chí chấm
+Có 4 cánh xếp quanh một tâm, hướng về 4 phía: 4đ
+Mỗi cánh một màu khác nhau: 1đ
+Có cán cầm: 1đ
+Có dòng chữ "Chong chóng của em": 2đ
+Đặt đúng tên file dạng HoTen_Chu4.png (không dấu, có họ tên của em): 2đ
+
+BÀI 5 – Sửa tranh phong cảnh
+
+Yêu cầu:
+1. Mở lại một bức tranh phong cảnh em đã vẽ ở Bài 3 (File → Open).
+2. Sao chép cái cây hoặc đám mây để có thêm ít nhất 2 bản sao.
+3. Di chuyển mặt trời sang vị trí khác.
+4. Gõ tên bức tranh ở góc trên, ví dụ "Quê hương em".
+5. Lưu thành tệp mới (File → Save as) với tên HoTen_Chu5.png và nộp lên hệ thống.
+
+Gợi ý: Lưu bằng Save as với tên mới để không mất bức tranh cũ.
+
+Tiêu chí chấm
+Tranh phong cảnh có cây hoặc mây xuất hiện nhiều lần giống nhau (được sao chép): 3đ
+Mặt trời nằm ở vị trí hợp lí, không để lại vết trắng chỗ cũ: 2đ
+Có tên bức tranh gõ bằng công cụ Text: 3đ
+Đặt đúng tên file dạng HoTen_Chu5.png (không dấu, có họ tên của em): 2đ
