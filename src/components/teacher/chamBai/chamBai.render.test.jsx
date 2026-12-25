@@ -136,3 +136,13 @@ describe('trang Chấm bài (/teacher/grading)', () => {
     expect(html).not.toContain('em gõ')
   })
 })
+
+describe('cảnh báo trùng tệp', () => {
+  const dung = trung => renderToString(<DongBaiCham sub={BAI_NOP.a[1]} tieuDe="An" taskDef={{}} onDoi={khong} trung={trung} />)
+  it('trùng → nêu tên bạn + bài', () => {
+    const html = dung({ kieu: 'khoi', ti_le: 100, ten_ban: 'Bình', ten_bai: 'Bài mèo', luc: LUC })
+    expect(html).toContain('Mọi khối lệnh trùng với bài của Bình')
+    expect(html).toContain('Bài mèo')
+  })
+  it('không trùng → không hiện', () => expect(dung(undefined)).not.toContain('trùng'))
+})

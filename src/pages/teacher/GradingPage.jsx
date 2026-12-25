@@ -5,10 +5,11 @@
 // AI chấm nháp chỉ khi giáo viên bấm (chạy trên máy giáo viên). Học sinh chỉ thấy mức + nhận xét sau khi duyệt.
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
-import { Loader2, Bot, Check, ClipboardCheck, User, BookOpen } from 'lucide-react'
+import { Loader2, Bot, Check, ClipboardCheck, User, BookOpen, Copy } from 'lucide-react'
 import { layTenLopCuaKhoa } from '../../data/khoaHoc'
 import { layHocSinhKemHoSo } from '../../data/ghiDanh'
 import { useGrades } from '../../hooks/useGrades'
+import { useBaiTrung } from '../../hooks/useBaiTrung'
 import { MUC, CAC_MUC, mucTuDiem } from '../../utils/muc'
 import { aiChamNhap, luuDanhGia } from '../../utils/danhGia'
 import { parseTasks } from '../../domain/baiThucHanh'
@@ -37,7 +38,11 @@ export default function GradingPage() {
   const [timTen, setTimTen] = useState('')   // Theo bài: tìm học sinh theo tên
   const [locBai, setLocBai] = useState('')   // Theo học sinh: chỉ xem 1 bài của em đó
 
+  const [chiTrung, setChiTrung] = useState(false)   // chỉ hiện bài trùng tệp với bạn khác
+  const { trung, dangSo } = useBaiTrung(subs, grade)
+
   useEffect(() => { setTimTen('') }, [cach, baiId])
+  useEffect(() => { setChiTrung(false) }, [cach, baiId, hsId, grade])
   useEffect(() => { setLocBai('') }, [cach, hsId])
   useEffect(() => { if (!grade && grades.length) setGrade(grades[0]) }, [grades, grade])
   useEffect(() => { lsSet('chamCach', cach) }, [cach])
@@ -84,7 +89,7 @@ export default function GradingPage() {
   // Theo học sinh: các bài em đã nộp, nhóm theo Chủ đề → bài (thứ tự chương trình) cho ô chọn bài
   const mucCuaHs = useMemo(() => (cach === 'hs' && subs ? nhomBaiNopTheoMuc(subs, baiHocs, lessonMap) : []), [cach, subs, baiHocs, lessonMap])
   const soBaiCuaHs = mucCuaHs.reduce((n, g) => n + g.bai.length, 0)
-  const hien = useMemo(() => {
+  const locRoi = useMemo(() => {
     let ds = (subs || []).filter(s => !chuaDuyet || !s.reviewed_at)
     if (locMuc) ds = ds.filter(s => { const g = goiYCua(s); return locMuc === 'none' ? !g : g === locMuc })
     if (cach === 'bai' && timTen.trim()) ds = ds.filter(s => coChua(tenHs[s.user_id], timTen))
@@ -92,6 +97,8 @@ export default function GradingPage() {
     if (cach === 'bai') ds = ds.sort((a, b) => xepTheoTenGoi(tenHs[a.user_id], tenHs[b.user_id]) || phanCua(a) - phanCua(b))
     return ds
   }, [subs, chuaDuyet, cach, tenHs, locMuc, timTen, locBai])
+  const soTrung = locRoi.filter(s => trung[s.id]).length
+  const hien = chiTrung && soTrung ? locRoi.filter(s => trung[s.id]) : locRoi
   const taskDefCua = sub => parseTasks(lessonMap[sub.lesson_id]?.practice_instructions)[phanCua(sub)] || {}
   const doi = moi => setSubs(prev => prev.map(s => (s.id === moi.id ? moi : s)))
   const canGoiY = hien.filter(s => !s.reviewed_at && !coNhapCua(s))
@@ -110,7 +117,9 @@ export default function GradingPage() {
     setBan('')
   }
   async function duyetTheoGoiY() {
-    if (!confirm(`Chốt ${coGoiY.length} bài theo mức AI gợi ý (kèm nhận xét AI soạn)? Thầy cô nên lướt qua trước.`)) return
+    const soBaiTrung = coGoiY.filter(s => trung[s.id]).length
+    if (!confirm(`Chốt ${coGoiY.length} bài theo mức AI gợi ý (kèm nhận xét AI soạn)? Thầy cô nên lướt qua trước.`
+      + (soBaiTrung ? `\nTrong đó có ${soBaiTrung} bài trùng tệp với bạn khác.` : ''))) return
     let ok = 0
     for (let i = 0; i < coGoiY.length; i++) {
       setBan(`Đang chốt ${i + 1}/${coGoiY.length}…`)
@@ -160,6 +169,9 @@ export default function GradingPage() {
       {subs && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-gray-600"><b>{hien.length}</b> bài{cach === 'bai' && <> · {chuaNop} em chưa nộp</>}</span>
+          {soTrung > 0 && <button onClick={() => setChiTrung(v => !v)} title="Bấm để chỉ xem các bài trùng tệp với bạn khác"
+            className={`flex items-center gap-1 font-semibold px-3 py-1.5 rounded-lg border border-orange-300 ${chiTrung ? 'bg-orange-500 text-white' : 'text-orange-800 bg-orange-50 hover:bg-orange-100'}`}><Copy size={14} />{soTrung} bài trùng tệp{chiTrung ? ' · xem tất cả' : ''}</button>}
+          {dangSo && <span className="flex items-center gap-1 text-xs text-gray-400"><Loader2 size={12} className="animate-spin" />Đang so tệp trùng…</span>}
           {canGoiY.length > 0 && <button onClick={goiYTatCa} disabled={!!ban}
             className="flex items-center gap-1 font-semibold px-3 py-1.5 rounded-lg border border-violet-300 text-violet-700 bg-white hover:bg-violet-50 disabled:opacity-50"><Bot size={14} />AI gợi ý {canGoiY.length} bài chưa có</button>}
           {coGoiY.length > 0 && <button onClick={duyetTheoGoiY} disabled={!!ban}
@@ -173,12 +185,12 @@ export default function GradingPage() {
         : hien.length === 0 ? <p className="text-center text-gray-400 py-12">{timTen.trim() || locBai || locMuc ? 'Không có bài nào khớp bộ lọc.' : chuaDuyet ? 'Không còn bài nào chờ duyệt 🎉' : 'Chưa có bài nộp.'}</p>
           : cach === 'bai'
             ? <div className="space-y-2">{hien.map(s => (
-              <DongBaiCham key={s.id} sub={s} taskDef={taskDefCua(s)} onDoi={doi} dangBan={!!ban} tieuDe={tenHs[s.user_id] || 'Học sinh'} />))}</div>
+              <DongBaiCham key={s.id} sub={s} taskDef={taskDefCua(s)} onDoi={doi} dangBan={!!ban} trung={trung[s.id]} tieuDe={tenHs[s.user_id] || 'Học sinh'} />))}</div>
             : <div className="space-y-4">{nhomBaiNopTheoMuc(hien, baiHocs, lessonMap).map(g => (
               <section key={g.topic} className="space-y-2">
                 <h2 className="text-sm font-bold text-indigo-700 border-b border-indigo-100 pb-1">{g.topic || 'Chưa có chủ đề'}</h2>
                 {g.bai.flatMap(({ lesson, subs: ds }) => ds.map(s => (
-                  <DongBaiCham key={s.id} sub={s} taskDef={taskDefCua(s)} onDoi={doi} dangBan={!!ban} tieuDe={lesson.title} />)))}
+                  <DongBaiCham key={s.id} sub={s} taskDef={taskDefCua(s)} onDoi={doi} dangBan={!!ban} trung={trung[s.id]} tieuDe={lesson.title} />)))}
               </section>))}</div>}
     </div>
   )
