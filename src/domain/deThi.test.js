@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { diemTongLuot, diemCaoNhat, testHopLe, loiDeThi, duLieuDeThi, deDanhChoLop, loaiDeThi, NHOM_DE_THI } from './deThi'
+import { diemTongLuot, diemCaoNhat, testHopLe, loiDeThi, duLieuDeThi, deDanhChoLop, loaiDeThi, NHOM_DE_THI, khoaCuaDeThi } from './deThi'
 
 const DE = { has_practical: true, theory_weight: 60, practical_weight: 40 }
 
@@ -59,4 +59,13 @@ describe('loaiDeThi — phân nhóm trang Đề thi', () => {
   it('mọi loại đều có nhãn', () => {
     for (const l of ['python', 'scratch', 'word', 'ppt', 'ly_thuyet']) expect(NHOM_DE_THI[l]).toBeTruthy()
   })
+})
+
+describe('khoaCuaDeThi — bộ lọc khoá trang Đề thi', () => {
+  it('đếm đề theo khoá, theo thứ tự khoá; khoá lạ xếp cuối, bỏ khoá chưa có đề', () => {
+    const de = ['PYTHON A', 'Khoá cũ', 'SCRATCH D1', 'PYTHON A'].map(grade => ({ grade }))
+    expect(khoaCuaDeThi(de, ['SCRATCH D1', 'PYTHON A', 'KN THCS'])).toEqual([
+      { khoa: 'SCRATCH D1', so: 1 }, { khoa: 'PYTHON A', so: 2 }, { khoa: 'Khoá cũ', so: 1 }])
+  })
+  it('chưa có đề → rỗng', () => expect(khoaCuaDeThi([], ['PYTHON A'])).toEqual([]))
 })

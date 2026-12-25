@@ -57,3 +57,13 @@ export const NHOM_DE_THI = { python: '🐍 Python', scratch: '🐱 Scratch', wor
 
 /** đề hiện cho lớp đang lọc: đề không giới hạn lớp, hoặc có lớp đó trong danh sách */
 export const deDanhChoLop = (de, lop) => !lop || !de.class_names?.length || de.class_names.includes(lop)
+
+/** các khoá đang có đề, kèm số đề → [{ khoa, so }], theo thứ tự khoá đã xếp; khoá không còn trong danh sách xếp cuối */
+export function khoaCuaDeThi(cacDe, thuTuKhoa = []) {
+  const dem = {}
+  for (const { grade } of cacDe) if (grade) dem[grade] = (dem[grade] || 0) + 1
+  const viTri = k => { const i = thuTuKhoa.indexOf(k); return i < 0 ? Infinity : i }
+  return Object.keys(dem)
+    .sort((a, b) => (viTri(a) === viTri(b) ? a.localeCompare(b, 'vi') : viTri(a) - viTri(b)))
+    .map(khoa => ({ khoa, so: dem[khoa] }))
+}
