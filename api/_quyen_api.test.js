@@ -19,6 +19,7 @@ const QUYEN = {
   'hoi-dap.js': 'dang_nhap',
   'ra-soat.js': 'dang_nhap',
   'thi-python.js': 'dang_nhap',
+  'ten-hoc-sinh.js': 'dang_nhap',   // học sinh chỉ nhận tên của chính mình (api/_tenHocSinh.test.js)
   // tắt cố định: học sinh không chat trực tiếp với AI tạo sinh
   'tutor.js': 'tat',
   // chỉ khoá bí mật của máy chủ (lịch tự chấm — hiện đã gỡ lịch)

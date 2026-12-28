@@ -30,6 +30,22 @@ export function docDanhSachNhap(text) {
     })
 }
 
+/**
+ * Đọc danh sách khi app tự cấp mã làm tên đăng nhập (đã bật bảng nối) — mỗi dòng: họ tên, mật khẩu, khoá (tuỳ chọn), ca (tuỳ chọn).
+ * `cacKhoa`: tên các khoá đang có — khoá lạ thì báo lỗi, nhờ vậy dán nhầm danh sách kiểu cũ (có cột tên đăng nhập) sẽ bị chặn.
+ */
+export function docDanhSachNhapCapMa(text, cacKhoa = []) {
+  return text.split('\n').map(l => l.trim()).filter(Boolean).map((line, index) => {
+    const [full_name, password, grade = '', class_name = ''] = line.split(/[,\t]/).map(p => p.trim())
+    const errors = []
+    if (!full_name) errors.push('Thiếu họ tên')
+    if (!password) errors.push('Thiếu mật khẩu')
+    else if (password.length < MAT_KHAU_TOI_THIEU) errors.push(`Mật khẩu ít nhất ${MAT_KHAU_TOI_THIEU} ký tự`)
+    if (grade && !cacKhoa.includes(grade)) errors.push(`Không có khoá "${grade}"`)
+    return { full_name, username: '', password, grade, class_name, _raw: line, _line: index + 1, _errors: errors }
+  })
+}
+
 /** các tên đăng nhập trong danh sách (để hỏi máy chủ tên nào đã có) */
 export const tenDangNhapCanKiemTra = dong => dong.filter(r => r.username).map(r => r.username)
 

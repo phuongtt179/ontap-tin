@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { Loader2, Search } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { apiFetch } from '../../lib/apiFetch'
+import { cheTenTep } from '../../data/tenHocSinh'
 import { demLuotRaSoat } from '../../data/baiNop'
 import { prepareTasks } from '../../utils/gradePrep.js'
 
@@ -45,7 +46,8 @@ export default function RaSoatLoi({ sub, file, note, lessonId, taskIdx, task, on
       let nguon = sub
       if (truocKhiNop) {
         blobUrl = file ? URL.createObjectURL(file) : null
-        nguon = { file_url: blobUrl, loai_tep: file?.name, file_name: file?.name, text_content: (note || '').trim() || null, content_json: { task_index: taskIdx } }
+        const tenTep = cheTenTep(file)?.name
+        nguon = { file_url: blobUrl, loai_tep: tenTep, file_name: tenTep, text_content: (note || '').trim() || null, content_json: { task_index: taskIdx } }
       }
       const [prepared] = await prepareTasks([nguon], [task])
       if (!prepared) { toast.error('Bài này chưa rà soát được'); return }

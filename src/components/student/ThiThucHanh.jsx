@@ -8,6 +8,7 @@ import { layLanNopPython, layTepThucHanh, nopTepThucHanh } from '../../data/baiL
 import { apiFetch } from '../../lib/apiFetch'
 import { docNhap } from '../../lib/banNhap'
 import { uploadFile } from '../../lib/cloudinary'
+import { cheTenTep } from '../../data/tenHocSinh'
 
 // ô soạn code (CodeMirror ~160 KB) chỉ tải khi cần, không làm nặng các trang khác
 const KhungCodePython = lazy(() => import('./KhungCodePython'))
@@ -104,7 +105,7 @@ export function ThiScratch({ sessionId, onCoFile }) {
   }, [sessionId])   // eslint-disable-line react-hooks/exhaustive-deps
 
   async function chonFile(e) {
-    const f = e.target.files?.[0]
+    const f = cheTenTep(e.target.files?.[0])
     if (!f) return
     if (!/\.sb3$/i.test(f.name)) { toast.error('Em chọn file Scratch (.sb3) nhé'); return }
     setDang(true)

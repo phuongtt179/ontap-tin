@@ -3,6 +3,7 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { Paperclip } from 'lucide-react'
 import { uploadImage, uploadFile } from '../../../lib/cloudinary'
+import { cheTenTep } from '../../../data/tenHocSinh'
 
 export default function EssayQuestion({ q, value, onChange, disabled }) {
   const allowFile = q.options?.[0]?.allow_file
@@ -12,7 +13,7 @@ export default function EssayQuestion({ q, value, onChange, disabled }) {
   const fileName = value?.file_name || ''
 
   async function handleFileUpload(e) {
-    const file = e.target.files[0]
+    const file = cheTenTep(e.target.files[0])
     if (!file) return
     if (file.size > 20 * 1024 * 1024) { toast.error('File tối đa 20MB'); return }
     setUploading(true)

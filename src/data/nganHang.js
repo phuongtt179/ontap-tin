@@ -1,6 +1,7 @@
 // Tầng dữ liệu — ngân hàng bài (phòng thi): bai_luyen (đề, học sinh đọc bài được mở), bai_luyen_bi_mat + bai_luyen_test
 // (chỉ giáo viên), bai_luyen_mo (mở cho khoá), bai_luyen_ket_qua / bai_luyen_nop (máy chấm ghi). Mỗi hàm trả { data, error } như supabase.
 import { supabase } from '../lib/supabase'
+import { kemHoTen } from './tenHocSinh'
 
 const GIOI_HAN = 2000
 const COT_BAI = 'id, ung_dung, cach_cham, ten, dang, do_kho, nguon, tu_khoa_hoc, created_at'
@@ -84,8 +85,8 @@ export function layLuyenBaiChoBaoCao(userId) {
 
 /** giáo viên: kết quả luyện của mọi học sinh ở 1 bài */
 export function layKetQuaTheoBai(baiId) {
-  return supabase.from('bai_luyen_ket_qua').select('user_id, diem, so_lan, cap_nhat, profiles(full_name, username)').eq('bai_id', baiId)
-    .order('diem', { ascending: false }).limit(GIOI_HAN)
+  return kemHoTen(supabase.from('bai_luyen_ket_qua').select('user_id, diem, so_lan, cap_nhat, profiles(full_name, username)').eq('bai_id', baiId)
+    .order('diem', { ascending: false }).limit(GIOI_HAN), (k, tenCua) => ({ ...k, profiles: { ...k.profiles, full_name: tenCua(k.user_id, k.profiles?.full_name) } }))
 }
 
 /** mở nhiều bài cùng lúc cho 1 khoá (bài đã mở thì giữ nguyên) */

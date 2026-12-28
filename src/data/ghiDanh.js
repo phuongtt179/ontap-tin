@@ -2,6 +2,7 @@
 // Mỗi hàm trả { data, error } như supabase. Học sinh chỉ đọc được ghi danh của mình: RLS trên Neon quyết định.
 // Khoá ngoại user_id → profiles ON DELETE CASCADE nên mọi ghi danh đều có hồ sơ (nối profiles!inner không mất dòng).
 import { supabase } from '../lib/supabase'
+import { kemHoTen } from './tenHocSinh'
 
 const BANG = 'student_enrollments'
 const GIOI_HAN = 5000   // hiện ~230 dòng
@@ -31,7 +32,7 @@ export function layHocSinhKemHoSo({ grade, lop } = {}) {
     .eq('is_approved', true)
   if (grade) q = q.eq('grade', grade)
   if (lop) q = q.eq('class_name', lop)
-  return q.limit(GIOI_HAN)
+  return kemHoTen(q.limit(GIOI_HAN), (e, tenCua) => ({ ...e, profiles: { ...e.profiles, full_name: tenCua(e.user_id, e.profiles.full_name) } }))
 }
 
 /** tên học sinh đã duyệt của 1 khoá, xếp theo tên → [{ id, full_name }] (chọn người xem bài) */

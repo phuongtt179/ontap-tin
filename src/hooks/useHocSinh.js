@@ -5,7 +5,7 @@ import toast from 'react-hot-toast'
 import { capNhatHoSo, layTatCaHocSinh } from '../data/hoSo'
 import { layGhiDanhDayDuCuaCacHs, duyetGhiDanhCuaHs, tuChoiGhiDanhCuaHs } from '../data/ghiDanh'
 import { layCacLop } from '../data/khoaHoc'
-import { xoaTaiKhoan } from '../data/taiKhoan'
+import { xoaTaiKhoanHocSinh } from '../data/taiKhoan'
 import { ghepGhiDanh } from '../domain/hocSinh'
 
 /** mọi học sinh + ghi danh, đã ghép */
@@ -58,7 +58,7 @@ export function useHocSinh() {
   async function xoa(hs) {
     if (!confirm(`Xóa tài khoản học sinh "${hs.full_name}"? Hành động này không thể hoàn tác.`)) return
     try {
-      await xoaTaiKhoan(hs.id)
+      await xoaTaiKhoanHocSinh(hs.id)
       toast.success('Đã xóa học sinh')
       taiLai()
     } catch (err) { toast.error('Xóa thất bại: ' + err.message) }
@@ -70,7 +70,7 @@ export function useHocSinh() {
     if (!confirm(khoa ? `Xóa ${ds.length} học sinh đã chọn trong khoá "${khoa}"?` : `Xóa ${ds.length} học sinh đã chọn?`)) return false
     let ok = 0, hong = 0
     for (const hs of ds) {
-      try { await xoaTaiKhoan(hs.id); ok++ } catch { hong++ }
+      try { await xoaTaiKhoanHocSinh(hs.id); ok++ } catch { hong++ }
     }
     if (ok) toast.success(`Đã xóa ${ok} học sinh`)
     if (hong) toast.error(`${hong} tài khoản xóa thất bại`)

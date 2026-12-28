@@ -3,6 +3,7 @@
 // Mỗi hàm NÉM lỗi (Error có câu dễ hiểu) khi máy chủ từ chối.
 import { NOI_DU_LIEU } from '../lib/supabase'
 import { maDangNhap } from '../lib/maDangNhap'
+import { BAT_BANG_NOI, xoaHoTen } from './tenHocSinh'
 
 async function goi(ten, body, loiMacDinh) {
   const url = import.meta.env.VITE_SUPABASE_URL
@@ -31,4 +32,11 @@ export async function suaTaiKhoan(userId, thayDoi) {
 /** xoá hẳn tài khoản */
 export async function xoaTaiKhoan(userId) {
   await goi('delete-user', { userId }, 'Lỗi xóa tài khoản')
+}
+
+/** xoá tài khoản học sinh và cả họ tên của em trong bảng nối (nếu đã bật) */
+export async function xoaTaiKhoanHocSinh(userId) {
+  await xoaTaiKhoan(userId)
+  if (!BAT_BANG_NOI) return
+  try { await xoaHoTen(userId) } catch (e) { throw new Error('đã xoá tài khoản nhưng họ tên còn trong bảng nối — ' + e.message) }
 }

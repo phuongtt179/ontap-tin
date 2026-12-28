@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **452** hàm / hằng · thiếu mô tả: **65**
+Tổng: **468** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -97,6 +97,7 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `TEN_DANG_NHAP_HOP_LE` *(hằng)* — tên đăng nhập hợp lệ: chữ không dấu, số, _ và .
 - `MAT_KHAU_TOI_THIEU` *(hằng)* — ⚠ chưa có mô tả
 - `docDanhSachNhap(text)` — Đọc danh sách học sinh dán vào (mỗi dòng: họ tên, tên đăng nhập, mật khẩu, khoá (tuỳ chọn), ca (tuỳ chọn) — cách nhau bằng dấu phẩy hoặc tab). Mỗi dòng trả kèm _line (số dòng) và _errors (rỗng = hợp lệ).
+- `docDanhSachNhapCapMa(text, cacKhoa = [])` — Đọc danh sách khi app tự cấp mã làm tên đăng nhập (đã bật bảng nối) — mỗi dòng: họ tên, mật khẩu, khoá (tuỳ chọn), ca (tuỳ chọn). `cacKhoa`: tên các khoá đang có — khoá lạ thì báo lỗi, nhờ vậy dán nhầm danh sách kiểu cũ (có cột tên đăng nhập) sẽ bị chặn.
 - `tenDangNhapCanKiemTra(dong)` — các tên đăng nhập trong danh sách (để hỏi máy chủ tên nào đã có)
 - `danhDauTrung(dong, daCo)` — đánh dấu dòng hợp lệ mà tên đăng nhập đã có tài khoản
 - `loiTaoTaiKhoan(msg)` — lỗi tạo tài khoản → câu dễ hiểu
@@ -113,6 +114,11 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `themTinMoi(hoiThoai, tinMoi)` — thêm tin mới vào cuộc trò chuyện (bỏ tin đã có) → cuộc trò chuyện mới, hoặc chính nó nếu không có gì mới
 - `boTin(hoiThoai, tinId)` — bỏ 1 tin khỏi cuộc trò chuyện
 - `locHoiThoai(ds, { tim = '', lop = '', chuaDoc = false } = {})` — lọc theo tên / lớp (ô tìm), lớp, chỉ chưa đọc
+
+### maHocSinh.js — Quy tắc mã học sinh (hs + 4 số) thay cho họ tên trong cơ sở dữ liệu. Hàm thuần.
+
+- `sinhMa(so, daCo = new Set()` — sinh `so` mã mới dạng hs1234, không trùng nhau và không trùng `daCo`; ngẫu nhiên nên không suy ra được tên, lớp
+- `cheTenTrongTenTep(tenTep, hoTen, ma)` — Thay họ tên của em trong tên tệp bằng mã: "NguyenVanAn_Bai1.pptx" → "hs1234_Bai1.pptx". Nhận cả họ tên, hai chữ cuối ("VanAn"), và tên gọi đứng riêng ("an - bai 1"); có dấu hay không dấu đều được. Tên gọi có dấu khác hẳn ("đồ án" với em An) thì giữ nguyên. Không đụng phần còn lại (đuôi tệp, mã 20 kí tự của kho tệp).
 
 ### moKhoaBai.js — Khoá bài theo lớp (2 tầng): giáo viên mở CHỦ ĐỀ cho lớp (class_topic_unlock) rồi tick từng BÀI trong chủ đề (class_lesson_unlock). Học sinh không thuộc lớp nào → moKhoa = null → coi như mở hết bài đã xuất bản. Hàm thuần: không gọi mạng, không giao diện. Dùng ở trang Học bài (chặn vào thẳng URL) và trang Con đường bài học.
 
@@ -381,6 +387,7 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `layTroGiang()` — ⚠ chưa có mô tả
 - `timTenDangNhapDaCo(usernames)` — tên đăng nhập nào trong danh sách đã có người dùng (nhập học sinh hàng loạt)
 - `capNhatHoSo(id, thayDoi)` — sửa tên, duyệt tài khoản, cảnh báo ghi chép… (RLS + trigger chặn cột không được phép)
+- `doiHoTenHocSinh(id, ten)` — đổi họ tên 1 học sinh → { error }: vào bảng nối nếu đã bật, không thì vào hồ sơ ở Neon như cũ
 - `docSoSticker(userId)` — ───────── sticker: đọc rồi ghi có khoá (giáo viên cộng / trừ khi duyệt, hoàn quà) ─────────
 - `ghiStickerNeuChuaDoi(userId, cu, soMoi, tongMoi)` — ghi số sticker mới CHỈ KHI sticker_count vẫn = `cu` (có người ghi xen giữa thì 0 dòng → gọi lại)
 - `thuongStickerMotLan(kind, lessonId, taskIdx = 0)` — thưởng sticker "nộp bài" / "đạt quiz" 1 lần mỗi bài — máy chủ tự kiểm tra đã nộp / đạt thật chưa (sql/2026-10-13_sticker_once.sql)
@@ -470,6 +477,17 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `taoTaiKhoan(email, password, metadata)` — tạo tài khoản (metadata: full_name, role, …) → user vừa tạo
 - `suaTaiKhoan(userId, thayDoi)` — đổi thông tin đăng nhập (vd { password })
 - `xoaTaiKhoan(userId)` — xoá hẳn tài khoản
+- `xoaTaiKhoanHocSinh(userId)` — xoá tài khoản học sinh và cả họ tên của em trong bảng nối (nếu đã bật)
+
+### tenHocSinh.js — Tầng dữ liệu — họ tên học sinh từ bảng nối (Google Sheet riêng của giáo viên, qua /api/ten-hoc-sinh). Công tắc VITE_BANG_NOI=1. Không bật → mọi hàm giữ nguyên kết quả của Neon, app chạy y như trước. Bảng nối lỗi / chậm → vẫn hiện những gì Neon có (họ tên cũ, hoặc mã sau khi đã xoá tên), không chặn trang.
+
+- `BAT_BANG_NOI` *(hằng)* — đã bật bảng nối họ tên chưa (VITE_BANG_NOI=1)
+- `docBangTen()` — bảng nối đầy đủ → Map id → { ma, ten }; NÉM lỗi khi không đọc được (nhớ 5 phút)
+- `kemHoTen(truyVan, gan, xep)` — Chạy truy vấn Neon và điền họ tên từ bảng nối. `gan(dong, tenCua)` trả dòng đã điền; tenCua(id, tenCu) → họ tên. `xep`: hàm so sánh để xếp lại theo họ tên (Neon chỉ xếp được theo thứ nó có).
+- `kemTenCuaToi(userId, truyVan)` — hồ sơ của người vừa đăng nhập, học sinh thì điền họ tên của em (kết quả { data, error } của Neon)
+- `cheTenTep(tep)` — tệp em sắp nộp: họ tên của em trong tên tệp được thay bằng mã (nội dung tệp giữ nguyên)
+- `ghiHoTen(id, ten, ma)` — thêm / sửa họ tên 1 học sinh trong bảng nối (em mới thì kèm mã). NÉM lỗi khi không ghi được
+- `xoaHoTen(id)` — xoá họ tên khỏi bảng nối khi xoá tài khoản. NÉM lỗi khi không xoá được
 
 ### tienDo.js — Tầng dữ liệu — bảng lesson_progress (tiến độ học từng bài của học sinh). Mỗi hàm trả { data, error } (hoặc { count }). Học sinh chỉ đọc / ghi tiến độ của mình: RLS trên Neon quyết định. Quy tắc hoàn thành bài: domain/tienDoBaiHoc.js.
 
@@ -720,6 +738,13 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `studentAiDirect()` — Chế độ học sinh tương tác TRỰC TIẾP với AI (gia sư trả lời ngay, AI chấm ngay khi nộp). TẮT CỐ ĐỊNH từ 27/10/2026 — điều khoản Gemini API không cho dùng trong ứng dụng hướng tới người dưới 18 tuổi, nên học sinh chỉ nhận nội dung AI sau khi giáo viên duyệt. Biến môi trường VITE_STUDENT_AI_DIRECT không còn tác dụng (đồng bộ với src/lib/aiMode.js).
 - `STAFF` *(hằng)* — ⚠ chưa có mô tả
 - `requireUser(req, res, roles = null)` — Trả về { id, role } nếu hợp lệ; nếu không thì tự trả lỗi 401/403 và trả về null. roles: danh sách vai trò được phép (bỏ trống = mọi tài khoản đã đăng nhập, đang hoạt động).
+
+### _bangNoi.js — Bảng nối mã ↔ họ tên học sinh, nằm trong Google Sheet riêng của giáo viên (không ở Neon / Supabase). Máy chủ đọc ghi bằng tài khoản máy (service account) được chia sẻ quyền sửa đúng 1 tệp này. Cột: A mã tài khoản trong app · B mã học sinh · C họ tên · D tên đăng nhập cũ. Dòng 1 là tiêu đề. Biến môi trường (Vercel, KHÔNG có tiền tố VITE_): BANG_NOI_SHEET_ID, GOOGLE_SA_EMAIL, GOOGLE_SA_KEY. ⚠ Không ghi họ tên ra nhật ký máy chủ.
+
+- `coBangNoi()` — đã khai báo đủ biến môi trường của bảng nối chưa
+- `docBangNoi()` — mọi dòng của bảng nối → [{ dong (số dòng trong Sheet), id, ma, ten }] (bỏ dòng trống)
+- `ghiBangNoi({ id, ma, ten })` — ghi 1 học sinh: đã có thì sửa họ tên (giữ mã cũ), chưa có thì thêm dòng mới → { ma }
+- `xoaKhoiBangNoi(id)` — xoá họ tên của 1 học sinh khỏi bảng nối (khi xoá tài khoản): để trống dòng đó
 
 ### _gemini.js — Tiện ích dùng chung: xoay vòng nhiều API key Gemini để né giới hạn ngày (RPD). File bắt đầu bằng "_" nên Vercel KHÔNG tạo route cho nó.
 

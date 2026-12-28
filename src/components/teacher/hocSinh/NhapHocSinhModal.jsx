@@ -5,7 +5,9 @@ import { X, AlertCircle, CheckCircle2, Loader2, UserPlus } from 'lucide-react'
 import { timTenDangNhapDaCo, capNhatHoSo } from '../../../data/hoSo'
 import { ghiDanhHocSinh } from '../../../data/ghiDanh'
 import { taoTaiKhoan } from '../../../data/taiKhoan'
-import { docDanhSachNhap, tenDangNhapCanKiemTra, danhDauTrung, loiTaoTaiKhoan } from '../../../domain/hocSinh'
+import { BAT_BANG_NOI, docBangTen, ghiHoTen } from '../../../data/tenHocSinh'
+import { sinhMa } from '../../../domain/maHocSinh'
+import { docDanhSachNhap, docDanhSachNhapCapMa, tenDangNhapCanKiemTra, danhDauTrung, loiTaoTaiKhoan } from '../../../domain/hocSinh'
 
 const TH = 'px-3 py-2 text-left text-xs font-semibold text-gray-500'
 
@@ -28,12 +30,18 @@ function TheDem({ tot, so, children }) {
 async function taoMotEm(row) {
   const email = `${row.username}@school.local`
   try {
-    const user = await taoTaiKhoan(email, row.password, {
-      full_name: row.full_name, role: 'student', grade: row.grade, class_name: row.class_name, username: row.username,
-    })
+    // đã bật bảng nối: Supabase + Neon chỉ nhận mã; họ tên ghi vào bảng nối
+    const user = await taoTaiKhoan(email, row.password, BAT_BANG_NOI
+      ? { full_name: row.username, role: 'student', username: row.username }
+      : { full_name: row.full_name, role: 'student', grade: row.grade, class_name: row.class_name, username: row.username })
     if (user?.id) {
       await capNhatHoSo(user.id, { username: row.username, is_approved: true })
       if (row.grade) await ghiDanhHocSinh({ user_id: user.id, grade: row.grade, class_name: row.class_name || null, is_approved: true })
+      if (BAT_BANG_NOI) {
+        try { await ghiHoTen(user.id, row.full_name, row.username) } catch (e) {
+          throw new Error(`Đã tạo tài khoản ${row.username} nhưng CHƯA ghi được họ tên (${e.message}) — vào Sửa để ghi lại`)
+        }
+      }
     }
     return { ...row, _ok: true, email }
   } catch (err) {
@@ -41,7 +49,7 @@ async function taoMotEm(row) {
   }
 }
 
-export default function NhapHocSinhModal({ onClose, onDone }) {
+export default function NhapHocSinhModal({ onClose, onDone, cacKhoa = [] }) {
   const [text, setText] = useState('')
   const [parsed, setParsed] = useState([])
   const [step, setStep] = useState('input') // input | preview | importing | done
@@ -54,6 +62,7 @@ export default function NhapHocSinhModal({ onClose, onDone }) {
 
   async function handleParse() {
     if (!text.trim()) return
+    if (BAT_BANG_NOI) return capMa()
     const rows = docDanhSachNhap(text)
     setChecking(true)
     const ten = tenDangNhapCanKiemTra(rows)
@@ -61,6 +70,23 @@ export default function NhapHocSinhModal({ onClose, onDone }) {
     setParsed(danhDauTrung(rows, new Set((data || []).map(p => p.username))))
     setChecking(false)
     setStep('preview')
+  }
+
+  /** app tự cấp mã làm tên đăng nhập: tránh mã đã dành trong bảng nối và mã đã có tài khoản */
+  async function capMa() {
+    const rows = docDanhSachNhapCapMa(text, cacKhoa)
+    setChecking(true)
+    try {
+      const daCo = new Set([...(await docBangTen()).values()].map(d => d.ma))
+      const cho = sinhMa(rows.length + 20, daCo)
+      const { data, error } = await timTenDangNhapDaCo(cho)
+      if (error) throw error
+      const trung = new Set((data || []).map(p => p.username))
+      const dung = cho.filter(m => !trung.has(m))
+      setParsed(rows.map((r, i) => ({ ...r, username: dung[i] })))
+      setStep('preview')
+    } catch (e) { toast.error('Chưa cấp được mã: ' + e.message) }
+    setChecking(false)
   }
 
   async function handleImport() {
@@ -86,7 +112,7 @@ export default function NhapHocSinhModal({ onClose, onDone }) {
         <div className="flex items-center justify-between px-6 py-4 border-b">
           <div>
             <h2 className="text-lg font-bold text-gray-800">Nhập học sinh hàng loạt</h2>
-            <p className="text-xs text-gray-400 mt-0.5">Mỗi dòng: <span className="font-mono bg-gray-100 px-1 rounded">họ tên, tên đăng nhập, mật khẩu, khoá học (tuỳ chọn), ca học (tuỳ chọn)</span></p>
+            <p className="text-xs text-gray-400 mt-0.5">Mỗi dòng: <span className="font-mono bg-gray-100 px-1 rounded">{BAT_BANG_NOI ? 'họ tên, mật khẩu, khoá học (tuỳ chọn), ca học (tuỳ chọn)' : 'họ tên, tên đăng nhập, mật khẩu, khoá học (tuỳ chọn), ca học (tuỳ chọn)'}</span></p>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 p-1"><X size={20} /></button>
         </div>
@@ -96,10 +122,11 @@ export default function NhapHocSinhModal({ onClose, onDone }) {
             <div className="space-y-4">
               <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-700">
                 <p className="font-semibold mb-1">Định dạng nhập liệu:</p>
-                <p className="font-mono text-xs">Nguyễn Văn An, nguyenvanan, matkhau123, Kĩ Năng 1, Ca 1</p>
-                <p className="font-mono text-xs">Trần Thị Bình, tranthib, matkhau456, Lập Trình D1</p>
-                <p className="font-mono text-xs">Lê Văn Cường, levancuong, matkhau789</p>
-                <p className="mt-2 text-xs text-blue-600">Tên đăng nhập: chỉ dùng a-z, 0-9, dấu _ và . · Khoá học và ca học có thể bỏ trống — học sinh tự chọn sau khi đăng nhập</p>
+                {(BAT_BANG_NOI
+                  ? ['Nguyễn Văn An, matkhau123, Kĩ Năng 1, Ca 1', 'Trần Thị Bình, matkhau456, Lập Trình D1', 'Lê Văn Cường, matkhau789']
+                  : ['Nguyễn Văn An, nguyenvanan, matkhau123, Kĩ Năng 1, Ca 1', 'Trần Thị Bình, tranthib, matkhau456, Lập Trình D1', 'Lê Văn Cường, levancuong, matkhau789']
+                ).map(d => <p key={d} className="font-mono text-xs">{d}</p>)}
+                <p className="mt-2 text-xs text-blue-600">{BAT_BANG_NOI ? 'Tên đăng nhập: app tự cấp mã (vd hs4271)' : 'Tên đăng nhập: chỉ dùng a-z, 0-9, dấu _ và .'} · Khoá học và ca học có thể bỏ trống — học sinh tự chọn sau khi đăng nhập</p>
               </div>
               <textarea autoFocus value={text} onChange={e => setText(e.target.value)} placeholder="Dán danh sách học sinh vào đây..." rows={12}
                 className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" />

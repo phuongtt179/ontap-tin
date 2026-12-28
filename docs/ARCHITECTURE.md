@@ -45,6 +45,7 @@ Nghiệp vụ   src/domain/    — hàm thuần (không mạng, không giao di�
 | `hoiThayCo.js` | student_questions, student_question_drafts (+ ai_tools_summary, ai_review_queue, dem_bai_tong_quan, impact_stats) |
 | `khoaHoc.js` | grades, classes, class_topic_unlock, class_lesson_unlock, reward_configs (đọc) — đổi tên khoá kéo theo 13 bảng có cột grade |
 | `phanThuong.js` | reward_items, reward_requests, reward_configs (+ redeem_reward) |
+| `tenHocSinh.js` | không phải bảng DB: họ tên học sinh từ bảng nối Google Sheet qua `/api/ten-hoc-sinh` (công tắc `VITE_BANG_NOI=1`), xem `docs/MA_HOC_SINH.md` |
 | `taiKhoan.js` | Edge Function create-user / update-user / delete-user |
 | `tienDo.js` | lesson_progress |
 | `tinNhan.js` | messages (chat thầy–trò + nhật ký hỏi AI) |
@@ -66,6 +67,8 @@ Thử thật từng nhóm trên Neon (đăng nhập giáo viên + học sinh dem
 | `_auth.js` | — | xác minh người gọi (requireUser), danh sách vai trò STAFF |
 | `_gemini.js` | — | gọi Gemini, xoay vòng nhiều khoá |
 | `_gradeCore.js` | — | lõi AI chấm bài thực hành |
+| `_bangNoi.js` | — | đọc ghi bảng nối mã ↔ họ tên (Google Sheet của giáo viên) |
+| `ten-hoc-sinh.js` | mọi tài khoản | họ tên học sinh: giáo viên thấy mọi em, học sinh chỉ thấy mình |
 | `grade.js` | giáo viên | AI chấm bài thực hành |
 | `grade-pending.js` | pg_cron | máy chủ tự chấm bài sót |
 | `ra-soat.js` | học sinh | AI phân loại ĐẠT/CHƯA ĐẠT theo tiêu chí (tối đa 7 lần/ngày, đếm ở máy chủ) |

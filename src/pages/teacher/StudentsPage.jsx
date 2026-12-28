@@ -111,7 +111,7 @@ export default function StudentsPage() {
       )}
 
       {/* nhập xong vẫn để cửa sổ mở cho giáo viên xem em nào lỗi; danh sách phía sau tải lại ngay */}
-      {moNhap && <NhapHocSinhModal onClose={() => setMoNhap(false)} onDone={taiLai} />}
+      {moNhap && <NhapHocSinhModal cacKhoa={cacKhoa} onClose={() => setMoNhap(false)} onDone={taiLai} />}
       {hsSua && (
         <SuaHocSinhModal student={hsSua} classes={cacLop} gradeValues={cacKhoa}
           onClose={() => setHsSua(null)} onDone={() => { setHsSua(null); taiLai() }} />

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { docDanhSachNhap, tenDangNhapCanKiemTra, danhDauTrung, loiTaoTaiKhoan, ghepGhiDanh, locTheoKhoaLop, chiaTheoDuyet, timTheoTen, mauTheoKhoa, htmlDanhSachIn } from './hocSinh'
+import { docDanhSachNhap, docDanhSachNhapCapMa, tenDangNhapCanKiemTra, danhDauTrung, loiTaoTaiKhoan, ghepGhiDanh, locTheoKhoaLop, chiaTheoDuyet, timTheoTen, mauTheoKhoa, htmlDanhSachIn } from './hocSinh'
 
 describe('đọc danh sách nhập', () => {
   const ds = docDanhSachNhap('Nguyễn Văn An, nguyenvanan, matkhau123, Kĩ Năng 1, Ca 1\n\n  Bình\tbinh\tabc  \nCường, cuong\nDung, dung có dấu, 123456\n, x, 123456')
@@ -84,5 +84,20 @@ describe('htmlDanhSachIn — in danh sách lớp', () => {
     expect(h).not.toContain('Scratch D1 · B')
     expect(h).toContain('Nguyễn &lt;An&gt;')
     expect(htmlDanhSachIn(ds)).toContain('Python · A, Scratch D1 · B')
+  })
+})
+
+describe('docDanhSachNhapCapMa — app tự cấp mã (đã bật bảng nối)', () => {
+  it('họ tên, mật khẩu, khoá, ca; không cần tên đăng nhập', () => {
+    const [d] = docDanhSachNhapCapMa('\n Nguyễn Văn An, matkhau1, KN 1, Ca 1 \n', ['KN 1'])
+    expect(d).toMatchObject({ full_name: 'Nguyễn Văn An', password: 'matkhau1', grade: 'KN 1', class_name: 'Ca 1', username: '', _errors: [] })
+  })
+  it('dán nhầm danh sách kiểu cũ → báo lỗi vì cột 3 là mật khẩu, không phải khoá', () => {
+    const [d] = docDanhSachNhapCapMa('Nguyễn Văn An, nguyenvanan, matkhau1, KN 1', ['KN 1'])
+    expect(d._errors).toEqual(['Không có khoá "matkhau1"'])
+  })
+  it('thiếu họ tên, thiếu mật khẩu → báo lỗi', () => {
+    expect(docDanhSachNhapCapMa(', matkhau1')[0]._errors).toEqual(['Thiếu họ tên'])
+    expect(docDanhSachNhapCapMa('An')[0]._errors).toEqual(['Thiếu mật khẩu'])
   })
 })

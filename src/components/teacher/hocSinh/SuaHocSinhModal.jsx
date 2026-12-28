@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { X, Loader2 } from 'lucide-react'
-import { capNhatHoSo } from '../../../data/hoSo'
+import { doiHoTenHocSinh } from '../../../data/hoSo'
 import { ghiDanhHocSinh } from '../../../data/ghiDanh'
 import { suaTaiKhoan } from '../../../data/taiKhoan'
 import { MAT_KHAU_TOI_THIEU } from '../../../domain/hocSinh'
@@ -26,7 +26,7 @@ export default function SuaHocSinhModal({ student, classes, gradeValues, onClose
       return
     }
     setSaving(true)
-    const ops = [capNhatHoSo(student.id, { full_name: form.full_name })]
+    const ops = [doiHoTenHocSinh(student.id, form.full_name)]
     if (form.grade) ops.push(ghiDanhHocSinh({ user_id: student.id, grade: form.grade, class_name: form.class_name || null, is_approved: true }))
     const err = (await Promise.all(ops)).find(r => r.error)?.error
     if (err) { setSaving(false); toast.error('Lưu thất bại: ' + err.message); return }

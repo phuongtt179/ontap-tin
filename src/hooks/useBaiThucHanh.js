@@ -7,6 +7,7 @@ import { STUDENT_AI_DIRECT, feedbackVisible } from '../lib/aiMode'
 import { uploadFile, deleteFile } from '../lib/cloudinary'
 import { gradeStudent } from '../utils/aiGrader'
 import { parseTasks } from '../domain/baiThucHanh'
+import { cheTenTep } from '../data/tenHocSinh'
 import { capNhatTuKetQuaAi } from '../domain/chamBai'
 import { layBaiNopCuaEm, layTrangThaiCham, layBaiNopTheoIds, nopBaiMoi, nopLaiBai, capNhatBaiNop } from '../data/baiNop'
 
@@ -113,7 +114,7 @@ export function useBaiThucHanh({ id, user, lesson, loading, upsertProgress, reco
   }, [loading, lesson, taskSubmissions]) // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handleTaskResubmit(taskIdx) {
-    const file = taskFiles[taskIdx]
+    const file = cheTenTep(taskFiles[taskIdx])
     const note = taskNotes[taskIdx] || ''
     const existingSub = taskSubmissions[taskIdx]
     // Bắt buộc phải có file (mới chọn hoặc file cũ đã nộp) — ghi chú không thay thế được
@@ -164,7 +165,7 @@ export function useBaiThucHanh({ id, user, lesson, loading, upsertProgress, reco
   }
 
   async function handleTaskSubmit(taskIdx) {
-    const file = taskFiles[taskIdx]
+    const file = cheTenTep(taskFiles[taskIdx])
     const note = taskNotes[taskIdx] || ''
     // Bắt buộc phải có file — ghi chú chỉ là phần thêm, không thay thế được file, tránh
     // nộp bài trống/không liên quan tới đề mà vẫn được AI chấm điểm.

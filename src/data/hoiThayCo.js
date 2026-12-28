@@ -1,6 +1,7 @@
 // Tầng dữ liệu — bảng student_questions (học sinh hỏi thầy cô trong bài, chế độ giáo viên trung gian)
 // + student_question_drafts (nháp AI soạn cho giáo viên — học sinh KHÔNG đọc được). Mỗi hàm trả { data, error } như supabase.
 import { supabase } from '../lib/supabase'
+import { kemHoTen } from './tenHocSinh'
 
 const COT_CAU_HOI_EM = 'id, question, answer, status, created_at, answered_at, seen_at, context'
 const KHONG_AI = '00000000-0000-0000-0000-000000000000'   // lọc "lớp không có em nào" → không ra dòng nào
@@ -40,7 +41,7 @@ export function layCauHoiChoTraLoi({ grade, hocSinh } = {}) {
     .eq('status', 'pending')
   if (grade) q = q.eq('lessons.grade', grade)
   if (hocSinh) q = q.in('student_id', hocSinh.length ? hocSinh : [KHONG_AI])
-  return q.order('created_at', { ascending: true }).limit(100)
+  return kemHoTen(q.order('created_at', { ascending: true }).limit(100), (c, tenCua) => ({ ...c, profiles: { ...c.profiles, full_name: tenCua(c.student_id, c.profiles?.full_name) } }))
 }
 
 /** nháp AI của các câu → { questionId: { text, skip } } */
@@ -71,7 +72,8 @@ export function layTongQuanCongCuAi(grade, lop) {
 
 /** hàng đợi bài AI chấm cần giáo viên duyệt */
 export function layHangDoiDuyet({ lyDo, soDong, grade, lop, muc }) {
-  return supabase.rpc('ai_review_queue', { p_reason: lyDo, p_limit: soDong, p_grade: grade, p_class: lop, p_muc: muc })
+  return kemHoTen(supabase.rpc('ai_review_queue', { p_reason: lyDo, p_limit: soDong, p_grade: grade, p_class: lop, p_muc: muc }),
+    (b, tenCua) => ({ ...b, student_name: tenCua(b.user_id, b.student_name) }))
 }
 
 /** số câu học sinh hỏi đang chờ thầy cô (chỉ đếm) */
