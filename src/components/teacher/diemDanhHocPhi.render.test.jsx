@@ -8,6 +8,8 @@ import HocBuModal from './diemDanh/HocBuModal'
 import { BangThang } from './diemDanh/ThongKeThang'
 import TabThuTheoLop, { BangThuPhi } from './hocPhi/TabThuTheoLop'
 import TabHocPhiCuaEm from './hocPhi/TabHocPhiCuaEm'
+import { MemoryRouter } from 'react-router-dom'
+import TabTongQuan from './hocPhi/TabTongQuan'
 import TabConNo from './hocPhi/TabConNo'
 import TabDoanhThu, { BangDoanhThu } from './hocPhi/TabDoanhThu'
 import DongTienModal from './hocPhi/DongTienModal'
@@ -65,6 +67,10 @@ describe('học phí', () => {
     expect(dung(<TabConNo no={[khoan, { ...khoan, thang: '2026-11' }]} cacLop={[lop]} onGhi={khong} />)).toContain('900.000 đ')
     expect(dung(<TabDoanhThu hocPhi={[]} tenLop={[lop]} />)).toContain('Tiền đã nhận theo ngày đóng')
     expect(dung(<BangDoanhThu nam={2026} tenLop={[lop]} hocPhi={[{ lop_id: 'a', thang: '2026-12', trang_thai: 'paid', so_tien: '450000' }]} />)).toContain('Quý 4')
+  })
+  it('tổng quan: số tháng này, nợ, doanh thu năm', () => {
+    const html = dung(<MemoryRouter><TabTongQuan tong={{ dsEmLop: [], hocPhi: [{ lop_id: 'a', hoc_sinh_id: '1', thang: '2026-03', trang_thai: 'paid', so_tien: '1500000' }] }} no={[khoan]} onGhi={khong} onTab={khong} /></MemoryRouter>)
+    for (const chu of ['Lớp đang thu phí', 'Trần An', '450.000 đ', 'Năm 2026', '1,5tr']) expect(html).toContain(chu)
   })
   it('cửa sổ thu tiền: chưa đóng / đã đóng', () => {
     expect(dung(<DongTienModal khoan={khoan} />)).toContain('Chỉ lưu số tiền, chưa đóng')

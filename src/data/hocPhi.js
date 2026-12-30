@@ -45,7 +45,7 @@ export function layHocPhiCuaEm(emId) {
 /** đủ dữ liệu cho domain/hocPhi.khoanNo và doanhThuTheoLop: mọi dòng học phí từ THANG_BAT_DAU + các em đang có thu phí */
 export async function layTongHopHocPhi() {
   const kq = await Promise.all([
-    layHet(() => supabase.from('dd_hs_lop').select('id, hoc_sinh_id, lop_id, thu_phi, vao_lop, em:dd_hoc_sinh(ten, ghi_chu), lop:dd_lop(ten, hoc_phi, trang_thai)').eq('thu_phi', true)),
+    layHet(() => supabase.from('dd_hs_lop').select('id, hoc_sinh_id, lop_id, thu_phi, vao_lop, em:dd_hoc_sinh(ten, trang_thai, ghi_chu), lop:dd_lop(ten, hoc_phi, trang_thai)').eq('thu_phi', true)),
     layHet(() => supabase.from('dd_hoc_phi').select('id, hoc_sinh_id, lop_id, thang, trang_thai, so_tien').gte('thang', THANG_BAT_DAU)),
   ])
   return { data: { dsEmLop: kq[0].data, hocPhi: kq[1].data }, error: loiDau(kq) }

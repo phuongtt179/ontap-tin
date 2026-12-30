@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **533** hàm / hằng · thiếu mô tả: **65**
+Tổng: **536** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -258,6 +258,11 @@ Tổng: **533** hàm / hằng · thiếu mô tả: **65**
 - `datQuiz(soDung, tongSo)` — ⚠ chưa có mô tả
 - `trangThaiBuoc(lesson, progress, soCauQuiz)` — Các bước của bài và bước nào đã xong. @param lesson { ai_context, video_url, pptx_url, has_slides, has_practice, question_ids } @param progress dòng lesson_progress (có thể null) @param soCauQuiz số câu quiz của bài. Không truyền → đếm theo lesson.question_ids. (Trang Học bài truyền số câu THỰC TẾ tải được — có thể ít hơn nếu câu hỏi đã bị xoá khỏi ngân hàng.) @returns { co: {theory, video, pptx, quiz, practice}, xong: {...}, tongBuoc, soBuocXong, hoanThanh }
 
+### tongQuanHocPhi.js — Số liệu tab Tổng quan của trang Học phí. Đếm theo KHOẢN (1 em học 2 lớp thu phí = 2 khoản) để khớp với tab Theo lớp. Hàm thuần: không gọi mạng, không giao diện.
+
+- `tinhHinhThu(dsEmLop, hocPhi, thang)` — Tình hình thu của 1 tháng. Đã thu = mọi khoản đã đóng của tháng (kể cả em đã nghỉ sau khi đóng); chưa thu = các em đang học còn thiếu. @param dsEmLop, hocPhi như data/hocPhi.layTongHopHocPhi @returns { soLop, soEm, daDong, chuaDong, tienDaDong, tienChuaDong, phanTram }
+- `doanhThuTheoNam(hocPhi, thangNay)` — doanh thu từng năm (theo tháng học phí, chỉ khoản đã đóng), năm mới nhất trước: [{ nam, tong, quy: [4 số], thang: [{ thang, tien }] }]
+
 ### xepHang.js — Xếp hạng điểm của học sinh (trang tổng quan giáo viên). Hàm thuần.
 
 - `gomDiemTheoEm(cacLuot, ten = {}, lop = {})` — Gom lượt làm bài theo em → { full_name, class_name, scores, count, avg (1 chữ số), best }. Chỉ tính lượt CÓ ĐIỂM — lượt bỏ dở (chưa nộp, score null) không kéo điểm trung bình xuống. ten: { id: full_name }, lop: { id: tên lớp (hoặc khoá) }
@@ -413,6 +418,7 @@ Tổng: **533** hàm / hằng · thiếu mô tả: **65**
 
 ### diemDanhLop.js — Tầng dữ liệu — điểm danh theo lớp + học bù, qua các hàm máy chủ dd_* (sql/2026-12-30_neon_diem_danh_hoc_phi.sql). Máy chủ tự kiểm tra: giáo viên mọi lớp, trợ giảng chỉ lớp được giao. Trợ giảng KHÔNG đọc thẳng được bảng dd_*.
 
+- `layDiemDanhNgay(ngay)` — mọi lượt điểm danh của 1 ngày ở tất cả các lớp (chỉ giáo viên đọc được)
 - `layLopDiemDanh(ngay)` — các lớp người đang đăng nhập điểm danh được: { id, ten, mon, lich, lich_thu, da_diem_danh, co_mat } (2 cột cuối của ngày đó)
 - `layBangDiemDanh(lopId, ngay)` — danh sách em của lớp trong 1 ngày: { hoc_sinh_id, ten, hoc_hom_nay, trang_thai, ghi_chu, da_bu_ngay }
 - `luuDiemDanh(lopId, ngay, dong)` — lưu cả buổi; dong = [{ id, tt: 'present' | 'absent' | null, ghi_chu }]

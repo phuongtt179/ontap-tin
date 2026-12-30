@@ -1,6 +1,12 @@
 // Tầng dữ liệu — điểm danh theo lớp + học bù, qua các hàm máy chủ dd_* (sql/2026-12-30_neon_diem_danh_hoc_phi.sql).
 // Máy chủ tự kiểm tra: giáo viên mọi lớp, trợ giảng chỉ lớp được giao. Trợ giảng KHÔNG đọc thẳng được bảng dd_*.
 import { supabase } from '../lib/supabase'
+import { layHet } from './layHet'
+
+/** mọi lượt điểm danh của 1 ngày ở tất cả các lớp (chỉ giáo viên đọc được) */
+export function layDiemDanhNgay(ngay) {
+  return layHet(() => supabase.from('dd_diem_danh').select('id, trang_thai').eq('ngay', ngay))
+}
 
 /** các lớp người đang đăng nhập điểm danh được: { id, ten, mon, lich, lich_thu, da_diem_danh, co_mat } (2 cột cuối của ngày đó) */
 export function layLopDiemDanh(ngay) {
