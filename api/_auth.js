@@ -1,11 +1,14 @@
 // Xác minh người gọi API AI (file bắt đầu bằng "_" nên Vercel KHÔNG tạo route cho nó).
 // Client gửi kèm access token của phiên Supabase ở header Authorization: Bearer <token>.
 
+import { diaChiNeon } from '../src/domain/khoDuLieu.js'
+
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
 const ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY
+const NEON_URL = diaChiNeon(process.env)
 // Nơi đọc ghi dữ liệu: Neon nếu có VITE_NEON_DATA_URL (công tắc, xem src/lib/supabase.js), không thì Supabase.
 // Đăng nhập luôn ở Supabase; Neon nhận thẻ đăng nhập của Supabase.
-export const DATA_REST = process.env.VITE_NEON_DATA_URL ? `${process.env.VITE_NEON_DATA_URL}/rest/v1` : `${SUPABASE_URL}/rest/v1`
+export const DATA_REST = NEON_URL ? `${NEON_URL}/rest/v1` : `${SUPABASE_URL}/rest/v1`
 
 // Chế độ học sinh tương tác TRỰC TIẾP với AI (gia sư trả lời ngay, AI chấm ngay khi nộp).
 // TẮT CỐ ĐỊNH từ 27/10/2026 — điều khoản Gemini API không cho dùng trong ứng dụng hướng tới người dưới

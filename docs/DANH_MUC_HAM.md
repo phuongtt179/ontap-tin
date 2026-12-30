@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **532** hàm / hằng · thiếu mô tả: **65**
+Tổng: **533** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -165,6 +165,10 @@ Tổng: **532** hàm / hằng · thiếu mô tả: **65**
 ### inDanhSachLop.js — Trang in danh sách lớp (mẫu của app điểm danh cũ). Hàm thuần.
 
 - `trangInDanhSachLop({ ten: lop, mon, lich }, hoTen)` — trang HTML A4 danh sách lớp — in ở lib/taiVe.moTrangIn. Cột Học lớp, Trường, Ngày vào học để trống cho thầy điền tay
+
+### khoDuLieu.js — Bản thử (Vercel Preview) luôn đọc ghi cùng kho Neon với app chính, không phụ thuộc biến nào được tích cho Preview. Thiếu biến thì bản thử lặng lẽ chạy với kho Supabase cũ, không có bảng mới. Địa chỉ này công khai (có sẵn trong mã app), quyền do RLS giữ.
+
+- `diaChiNeon(env)` — địa chỉ kho Neon theo môi trường: bản thử dùng kho của app chính, bản chính và máy riêng theo VITE_NEON_DATA_URL (không có → Supabase)
 
 ### lopThuPhi.js — Quy tắc danh sách lớp để điểm danh, thu phí (dd_lop, dd_hs_lop): form thêm / sửa em, xếp danh sách. Hàm thuần.
 
