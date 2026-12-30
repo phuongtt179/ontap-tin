@@ -1,26 +1,26 @@
 // Bảng điểm danh cả tháng của 1 lớp: mỗi em 1 dòng, mỗi buổi 1 cột; học bù ghi riêng.
 import { useState, useEffect } from 'react'
 import toast from 'react-hot-toast'
-import { O, O_NHAP, DangTaiKhung, KhungTrong } from '../../ui/KhungModal'
+import { O, O_NHAP, KHUNG_BANG, DAU_BANG, HANG_BANG, DangTaiKhung, KhungTrong } from '../../ui/KhungModal'
 import { layDiemDanhThang } from '../../../data/diemDanhLop'
 import { bangThang, ngayGon, ngayKemThu, ngayVN, loiDeHieu } from '../../../domain/diemDanhLop'
 
 export function BangThang({ bang }) {
   if (!bang.em.length) return <KhungTrong>Lớp này chưa có học sinh</KhungTrong>
   return (
-    <div className="bg-white border border-gray-200 rounded-xl overflow-x-auto">
+    <div className={KHUNG_BANG}>
       <table className="text-sm w-full">
-        <thead className="bg-gray-50 text-xs text-gray-500">
+        <thead className={DAU_BANG}>
           <tr>
-            <th className="sticky left-0 bg-gray-50 px-3 py-2 text-left min-w-[150px]">Họ tên</th>
+            <th className="sticky left-0 bg-indigo-600 px-3 py-2 text-left min-w-[150px]">Họ tên</th>
             {bang.ngay.map(n => <th key={n} className="px-2 py-2 text-center whitespace-nowrap">{ngayGon(n)}</th>)}
             <th className="px-2 py-2">Có mặt</th><th className="px-2 py-2">Vắng</th><th className="px-2 py-2">Học bù</th>
           </tr>
         </thead>
         <tbody>
           {bang.em.map(e => (
-            <tr key={e.id} className="border-t border-gray-100">
-              <td className="sticky left-0 bg-white px-3 py-2 font-medium text-gray-800">{e.ten}</td>
+            <tr key={e.id} className={HANG_BANG}>
+              <td className="sticky left-0 bg-inherit px-3 py-2 font-medium text-gray-800">{e.ten}</td>
               {bang.ngay.map(n => (
                 <td key={n} className="text-center px-2">
                   {e.o[n] === 'present' ? <span className="text-green-600">✓</span>

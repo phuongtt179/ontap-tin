@@ -53,13 +53,20 @@ export const DangTaiKhung = () => <div className="flex justify-center py-16"><Lo
 /** hộp trống có chữ */
 export const KhungTrong = ({ children }) => <div className="text-center py-12 text-gray-400 text-sm bg-white border border-gray-200 rounded-xl">{children}</div>
 
+/** khung bao bảng số liệu (cuộn ngang khi hẹp) */
+export const KHUNG_BANG = 'bg-white border border-indigo-200 rounded-xl shadow-sm overflow-x-auto'
+/** hàng tiêu đề bảng: nền đậm, chữ trắng */
+export const DAU_BANG = 'bg-indigo-600 text-white font-semibold'
+/** hàng của bảng: xen màu, rê chuột nổi lên */
+export const HANG_BANG = 'border-t border-gray-200 bg-white even:bg-indigo-50 hover:bg-indigo-100'
+
 /** dãy tab: ds = [[khoá, tên]] */
 export function DayTab({ ds, chon, onChon }) {
   return (
-    <div role="tablist" className="flex gap-1 mb-5 border-b border-gray-200 overflow-x-auto">
+    <div role="tablist" className="flex gap-1 mb-5 border-b border-gray-200 overflow-x-auto overflow-y-hidden">
       {ds.map(([k, ten]) => (
         <button key={k} type="button" role="tab" aria-selected={chon === k} onClick={() => onChon(k)}
-          className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px whitespace-nowrap transition
+          className={`px-4 py-2 text-sm font-medium border-b-2 whitespace-nowrap transition
             ${chon === k ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>{ten}</button>
       ))}
     </div>

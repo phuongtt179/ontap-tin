@@ -1,7 +1,7 @@
 // Lưới buổi dạy 1 trợ giảng trong tháng: bấm ô để đổi trống → ✓ đi dạy → ✗ vắng → trống, rồi Lưu.
 import { useState } from 'react'
 import toast from 'react-hot-toast'
-import { Nut, KhungTrong } from '../../ui/KhungModal'
+import { KHUNG_BANG, DAU_BANG, Nut, KhungTrong } from '../../ui/KhungModal'
 import { luuBuoiDay } from '../../../data/luongTroGiang'
 import { doiOBuoiDay, khoangThang, thayDoiBuoiDay } from '../../../domain/hocPhi'
 import { TEN_THU, thuCuaNgay, loiDeHieu } from '../../../domain/diemDanhLop'
@@ -29,9 +29,9 @@ export default function LuoiBuoiDay({ nguoi, cacLop, buoi, thang, onXong }) {
   if (!lop.length) return <KhungTrong>{nguoi.ten} chưa được giao lớp nào</KhungTrong>
   return (
     <div className="space-y-3">
-      <div className="bg-white border border-gray-200 rounded-xl overflow-x-auto">
+      <div className={KHUNG_BANG}>
         <table className="text-xs">
-          <thead className="bg-gray-50 text-gray-500"><tr><th className="sticky left-0 bg-gray-50 px-3 py-2 text-left min-w-[110px]">Lớp</th>
+          <thead className={DAU_BANG}><tr><th className="sticky left-0 bg-indigo-600 px-3 py-2 text-left min-w-[110px]">Lớp</th>
             {cacNgay.map(n => <th key={n} className="px-1 py-1 font-medium text-center">{TEN_THU[thuCuaNgay(n)]}<br />{Number(n.slice(8))}</th>)}<th className="px-3">Buổi</th></tr></thead>
           <tbody>
             {lop.map(l => (

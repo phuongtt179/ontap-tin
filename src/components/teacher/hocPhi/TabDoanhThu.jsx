@@ -1,10 +1,14 @@
 // Doanh thu: bảng lớp × tháng học phí của 1 năm, tổng theo quý; và danh sách tiền đã nhận theo NGÀY đóng.
 import { useState, useEffect } from 'react'
 import toast from 'react-hot-toast'
-import { O, DangTaiKhung, KhungTrong } from '../../ui/KhungModal'
+import { O, KHUNG_BANG, DAU_BANG, HANG_BANG, DangTaiKhung, KhungTrong } from '../../ui/KhungModal'
 import { layKhoanDaThu } from '../../../data/hocPhi'
 import { doanhThuTheoLop, tongTheoQuy, thangGon, tienVN } from '../../../domain/hocPhi'
 import { ngayGon, ngayVN, loiDeHieu } from '../../../domain/diemDanhLop'
+
+// hai cột luôn nhìn thấy khi bảng phải cuộn ngang
+const COT_LOP = 'sticky left-0 px-3 py-2.5 text-left whitespace-nowrap'
+const COT_TONG = 'sticky right-0 px-3 py-2.5 text-right whitespace-nowrap'
 
 export function BangDoanhThu({ hocPhi, tenLop, nam }) {
   const dt = doanhThuTheoLop(hocPhi, tenLop, `${nam}-01`, `${nam}-12`)
@@ -16,12 +20,18 @@ export function BangDoanhThu({ hocPhi, tenLop, nam }) {
           <div key={ten} className="bg-white border border-gray-200 rounded-xl px-4 py-3"><p className="text-xs text-gray-400">{ten}</p><p className="font-bold text-gray-800">{tienVN(v)}</p></div>
         ))}
       </div>
-      <div className="bg-white border border-gray-200 rounded-xl overflow-x-auto">
-        <table className="text-xs w-full">
-          <thead className="bg-gray-50 text-gray-500"><tr><th className="sticky left-0 bg-gray-50 px-3 py-2 text-left">Lớp</th>{dt.thang.map(t => <th key={t} className="px-2 py-2 text-right">T{Number(t.slice(5))}</th>)}<th className="px-3 py-2 text-right">Tổng</th></tr></thead>
+      <div className={KHUNG_BANG}>
+        <table className="text-[13px] w-full tabular-nums">
+          <thead className={DAU_BANG}><tr><th className={`${COT_LOP} bg-indigo-600`}>Lớp</th>{dt.thang.map(t => <th key={t} className="px-2 py-2.5 text-right">T{Number(t.slice(5))}</th>)}<th className={`${COT_TONG} bg-indigo-700`}>Tổng</th></tr></thead>
           <tbody>
-            {dt.lop.map(l => <tr key={l.id} className="border-t border-gray-100"><td className="sticky left-0 bg-white px-3 py-2 font-medium">{l.ten}</td>{dt.thang.map(t => <td key={t} className="px-2 py-2 text-right whitespace-nowrap">{so(l.theoThang[t])}</td>)}<td className="px-3 py-2 text-right font-semibold whitespace-nowrap">{so(l.tong)}</td></tr>)}
-            <tr className="border-t border-gray-300 font-bold"><td className="sticky left-0 bg-white px-3 py-2">Tổng</td>{dt.thang.map(t => <td key={t} className="px-2 py-2 text-right whitespace-nowrap">{so(dt.tongThang[t])}</td>)}<td className="px-3 py-2 text-right whitespace-nowrap">{so(dt.tong)}</td></tr>
+            {dt.lop.map(l => (
+              <tr key={l.id} className={HANG_BANG}>
+                <td className={`${COT_LOP} bg-inherit font-semibold text-gray-800`}>{l.ten}</td>
+                {dt.thang.map(t => <td key={t} className="px-2 py-2.5 text-right whitespace-nowrap text-gray-700">{so(l.theoThang[t]) || <span className="text-gray-300">–</span>}</td>)}
+                <td className={`${COT_TONG} bg-indigo-100 font-bold text-indigo-900`}>{so(l.tong)}</td>
+              </tr>
+            ))}
+            <tr className="border-t-2 border-indigo-600 bg-indigo-100 font-bold text-indigo-900"><td className={`${COT_LOP} bg-inherit`}>Tổng</td>{dt.thang.map(t => <td key={t} className="px-2 py-2.5 text-right whitespace-nowrap">{so(dt.tongThang[t])}</td>)}<td className={`${COT_TONG} bg-indigo-700 text-white`}>{so(dt.tong)}</td></tr>
           </tbody>
         </table>
       </div>

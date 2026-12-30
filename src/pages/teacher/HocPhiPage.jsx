@@ -43,7 +43,7 @@ export default function HocPhiPage() {
   if (!nen) return <DangTaiKhung />
   const dangMo = nen.lop.filter(l => l.trang_thai === 'active')
   return (
-    <div className="p-4 md:p-8 max-w-6xl">
+    <div className={`p-4 md:p-8 ${tab === 'doanhthu' ? 'max-w-[1500px]' : 'max-w-6xl'}`}>
       <h1 className="text-2xl font-bold text-gray-800 mb-4">Học phí</h1>
       <DayTab ds={[['lop', 'Theo lớp'], ['em', 'Theo học sinh'], ['no', 'Còn nợ'], ['doanhthu', 'Doanh thu']]} chon={tab} onChon={doiTab} />
       {tab === 'lop' && <TabThuTheoLop cacLop={dangMo} onGhi={ghi} onBienLai={setBienLai} />}
