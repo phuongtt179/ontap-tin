@@ -26,7 +26,6 @@ import AiAssistantPage from './pages/teacher/AiAssistantPage'
 import ImpactReportPage from './pages/teacher/ImpactReportPage'
 import AiToolsPage from './pages/teacher/AiToolsPage'
 import StudentNotesPage from './pages/teacher/StudentNotesPage'
-import AttendancePage from './pages/teacher/AttendancePage'
 import RewardsPage from './pages/teacher/RewardsPage'
 import Sb3PreviewPage from './pages/teacher/Sb3PreviewPage'
 import MessagesInboxPage from './pages/teacher/MessagesInboxPage'
@@ -45,6 +44,10 @@ const SlideEditorPage = lazy(() => import('./pages/teacher/SlideEditorPage'))
 const TeachPage = lazy(() => import('./pages/teacher/TeachPage'))
 const GradingPage = lazy(() => import('./pages/teacher/GradingPage'))
 const NganHangPage = lazy(() => import('./pages/teacher/NganHangPage'))
+const AttendancePage = lazy(() => import('./pages/teacher/AttendancePage'))
+const HocPhiPage = lazy(() => import('./pages/teacher/HocPhiPage'))
+const LopThuPhiPage = lazy(() => import('./pages/teacher/LopThuPhiPage'))
+const LuongPage = lazy(() => import('./pages/teacher/LuongPage'))
 const LuyenBaiPage = lazy(() => import('./pages/student/LuyenBaiPage'))
 const DangTai = <div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" /></div>
 
@@ -173,9 +176,17 @@ export default function App() {
           } />
           <Route path="/teacher/attendance" element={
             <ProtectedRoute role="teacher">
-              <Layout><AttendancePage /></Layout>
+              <Layout><Suspense fallback={DangTai}><AttendancePage /></Suspense></Layout>
             </ProtectedRoute>
           } />
+          {/* Tiền: chỉ giáo viên, trợ giảng không vào được (máy chủ cũng chặn) */}
+          {[['hoc-phi', <HocPhiPage />], ['lop-thu-phi', <LopThuPhiPage />], ['luong', <LuongPage />]].map(([duong, trang]) => (
+            <Route key={duong} path={`/teacher/${duong}`} element={
+              <ProtectedRoute role="chi-giao-vien">
+                <Layout><Suspense fallback={DangTai}>{trang}</Suspense></Layout>
+              </ProtectedRoute>
+            } />
+          ))}
           <Route path="/teacher/rewards" element={
             <ProtectedRoute role="teacher">
               <Layout><RewardsPage /></Layout>

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { demDeThi } from '../../data/deThi'
 import { demBaiTongQuan, demCauHoiDangCho } from '../../data/hoiThayCo'
-import { layBuoiDangMo, layIdBuoiTrongNgay, demLuotDiemDanh } from '../../data/diemDanh'
+import { layLopDiemDanh } from '../../data/diemDanhLop'
+import { ngayVN, lopTrongNgay } from '../../domain/diemDanhLop'
 import { layDiemThiDeXepHang, layDiemLuyenTapDeXepHang, demLuotLamBaiTuLuc } from '../../data/baiLam'
 import { gomDiemTheoEm } from '../../domain/xepHang'
 import { demHocSinh, layHocSinhChoDuyet, layTenCacHs } from '../../data/hoSo'
@@ -14,7 +15,7 @@ import { Trophy, BookOpen, Users, ClipboardCheck, CheckSquare, Activity, Sparkle
 // Trang này chạy hơn 15 truy vấn, có lệnh đếm trên >10.000 bài (máy chủ nano dễ quá 8 giây khi thiếu RAM).
 // Giữ kết quả 5 phút trong tab để quay lại trang / F5 không đếm lại; muốn số mới thì bấm Làm mới.
 const GIU_MS = 5 * 60000
-const khoaNho = id => `tongQuanGV:${id}`
+const khoaNho = id => `tongQuanGV2:${id}`
 function docNho(id) {
   try {
     const o = JSON.parse(sessionStorage.getItem(khoaNho(id)))
@@ -26,8 +27,8 @@ export default function TeacherDashboard() {
   const { profile } = useAuth()
   const [nho] = useState(() => docNho(profile?.id))
   const [stats, setStats] = useState(nho?.stats ?? { questions: null, exams: null, students: null })
-  const [actions, setActions] = useState(nho?.actions ?? null)   // { pendingStudents, pendingSubmissions, openSessions, openAttendees }
-  const [todayData, setTodayData] = useState(nho?.todayData ?? null) // { attended, active }
+  const [actions, setActions] = useState(nho?.actions ?? null)   // { pendingStudents, pendingSubmissions }
+  const [todayData, setTodayData] = useState(nho?.todayData ?? null) // { attended, chuaDiemDanh: [tên lớp], soLop, active }
   const [examRanking, setExamRanking] = useState(nho?.examRanking ?? null)
   const [practiceRanking, setPracticeRanking] = useState(nho?.practiceRanking ?? null)
   const [aiAlert, setAiAlert] = useState(nho?.aiAlert ?? null) // { ungraded, unreviewed, questions }
@@ -83,12 +84,10 @@ export default function TeacherDashboard() {
       { data: pendingProfileUsers },
       { data: pendingEnrollUsers },
       dem,
-      { data: openSessions, error: sessErr },
     ] = await Promise.all([
       layHocSinhChoDuyet(),
       layGhiDanh({ daDuyet: false }),
       demBai,
-      layBuoiDangMo(),
     ])
     const pendingUserIds = new Set([
       ...(pendingProfileUsers || []).map(p => p.id),
@@ -96,23 +95,19 @@ export default function TeacherDashboard() {
     ])
     const pendingStudents = pendingUserIds.size
 
-    const openAttendees = sessErr ? 0 : await demLuotDiemDanh((openSessions || []).map(s => s.id))
-
     setActions({
       pendingStudents: pendingStudents ?? 0,
       pendingSubmissions: dem.cho_duyet ?? 0,
-      openSessions: sessErr ? [] : (openSessions || []),
-      openAttendees,
     })
   }
 
   async function fetchToday() {
-    const todayStr = new Date().toISOString().split('T')[0]
     const startOfDay = new Date(); startOfDay.setHours(0, 0, 0, 0)
     const since = startOfDay.toISOString()
 
-    const [idBuoi, active] = await Promise.all([layIdBuoiTrongNgay(todayStr), demLuotLamBaiTuLuc(since)])
-    setTodayData({ attended: await demLuotDiemDanh(idBuoi), active })
+    const [{ data: lop, error }, active] = await Promise.all([layLopDiemDanh(ngayVN()), demLuotLamBaiTuLuc(since)])
+    if (error) coLoi.current = true
+    setTodayData({ ...lopTrongNgay(lop || [], ngayVN()), active })
   }
 
   /** tên + lớp của các em có lượt làm bài → xếp hạng (domain/xepHang: chỉ tính lượt có điểm) */
@@ -138,7 +133,7 @@ export default function TeacherDashboard() {
     setPracticeRanking(ranked.sort((a, b) => b.count - a.count))
   }
 
-  const openSession = actions?.openSessions?.[0]
+  const chuaDiemDanh = todayData?.chuaDiemDanh || []
 
   return (
     <div className="p-4 md:p-8 space-y-6">
@@ -194,32 +189,21 @@ export default function TeacherDashboard() {
 
         {/* Điểm danh */}
         <Link to="/teacher/attendance" className={`group relative bg-white border-2 rounded-xl p-4 flex items-center gap-4 hover:shadow-md transition
-          ${openSession ? 'border-green-300 hover:border-green-500' : 'border-gray-200 hover:border-gray-300'}`}>
+          ${chuaDiemDanh.length ? 'border-green-300 hover:border-green-500' : 'border-gray-200 hover:border-gray-300'}`}>
           <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition
-            ${openSession ? 'bg-green-100 group-hover:bg-green-200' : 'bg-gray-100 group-hover:bg-gray-200'}`}>
-            <CheckSquare size={18} className={openSession ? 'text-green-600' : 'text-gray-400'} />
+            ${chuaDiemDanh.length ? 'bg-green-100 group-hover:bg-green-200' : 'bg-gray-100 group-hover:bg-gray-200'}`}>
+            <CheckSquare size={18} className={chuaDiemDanh.length ? 'text-green-600' : 'text-gray-400'} />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-gray-400">Điểm danh hôm nay</p>
-            {actions === null ? (
+            {todayData === null ? (
               <span className="inline-block w-12 h-5 bg-gray-100 rounded animate-pulse mt-1" />
-            ) : openSession ? (
-              <>
-                <p className="text-sm font-semibold text-green-700 leading-tight truncate">
-                  {openSession.class_name || openSession.grade} — đang mở
-                </p>
-                <p className="text-xs text-gray-400">{actions.openAttendees} học sinh đã điểm danh</p>
-              </>
+            ) : chuaDiemDanh.length ? (
+              <p className="text-sm font-semibold text-green-700 leading-tight">Chưa điểm danh: {chuaDiemDanh.join(', ')}</p>
             ) : (
-              <p className="text-sm font-medium text-gray-400">Chưa mở buổi nào</p>
+              <p className="text-sm font-medium text-gray-400">{todayData.soLop ? 'Đã điểm danh đủ các lớp' : 'Hôm nay không có lớp'}</p>
             )}
           </div>
-          {openSession && (
-            <span className="absolute top-3 right-3 flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
-            </span>
-          )}
         </Link>
       </div>
 

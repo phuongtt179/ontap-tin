@@ -4,7 +4,7 @@
 > **Trước khi viết hàm mới:** tìm ở đây (Ctrl+F theo việc cần làm) — có rồi thì dùng lại, gần giống thì mở rộng hàm cũ.
 > Mô tả lấy từ chú thích ngay trên mỗi hàm trong mã. Hàm thiếu mô tả ghi ⚠.
 
-Tổng: **452** hàm / hằng · thiếu mô tả: **65**
+Tổng: **532** hàm / hằng · thiếu mô tả: **65**
 
 ## src/domain/ — Quy tắc nghiệp vụ (hàm thuần, có kiểm tra tự động)
 
@@ -25,6 +25,14 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `thangVN(moc)` — Tháng (YYYY-MM) của 1 mốc thời gian theo giờ Việt Nam (UTC+7). Mốc trong cơ sở dữ liệu lưu giờ UTC, nên bài nộp từ 0h đến trước 7h sáng ngày 1 (giờ VN) nếu cắt chuỗi UTC sẽ bị tính sang tháng trước. Mốc rỗng / sai → ''.
 - `tongHopLuyenBai(nops = [])` — Tổng hợp luyện bài ở ngân hàng bài (Python / Scratch — bảng bai_luyen_nop, điểm thang 10) → { soBai, soLan, soBaiDat, danhSach }. soBai: số bài khác nhau đã nộp · soLan: tổng số lần nộp · soBaiDat: số bài có lần nộp đạt điểm tối đa (10) · danhSach: từng bài [{ bai_id, ten, ung_dung, diem (cao nhất), soLan }], theo thứ tự nộp gần nhất trước (nops đã xếp mới nhất trước).
 - `NHAN_XEP_LOAI` *(hằng)* — nhãn hiển thị của xếp loại báo cáo
+
+### bienLai.js — Nội dung biên lai học phí: số tiền bằng chữ, tên tệp, các dòng in. Phần vẽ ảnh ở lib/veBienLai.js. Hàm thuần.
+
+- `DON_VI` *(hằng)* — thông tin đơn vị in trên biên lai — sửa ở đây là đổi mọi nơi
+- `tienBangChu(soTien)` — số tiền bằng chữ: 450000 → 'Bốn trăm năm mươi nghìn đồng' (dưới 1.000 tỷ)
+- `tenTepBienLai({ ten, thang })` — tên tệp ảnh biên lai, không dấu: 'Bien-lai-Nguyen-Van-An-2026-12.png'
+- `dongBienLai(b)` — các dòng thông tin trên biên lai: [[nhãn, giá trị]] — mẫu cũ luôn in "8 buổi/tháng"
+- `loiCamOn(b)` — lời cảm ơn cuối biên lai (2 câu)
 
 ### cayNoiDung.js — Quy tắc cây nội dung (chủ đề → đơn vị → tiêu đề nhỏ) của giáo viên. Hàm thuần.
 
@@ -87,10 +95,49 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `NHOM_DE_THI` *(hằng)* — nhãn các nhóm đề thi, theo thứ tự hiện trên trang Đề thi
 - `deDanhChoLop(de, lop)` — đề hiện cho lớp đang lọc: đề không giới hạn lớp, hoặc có lớp đó trong danh sách
 
+### diemDanhLop.js — Quy tắc điểm danh theo lớp (trợ giảng / giáo viên đánh dấu vắng). Hàm thuần: không gọi mạng, không giao diện. Ngày luôn là chuỗi 'YYYY-MM-DD', tháng 'YYYY-MM'; thứ: 1 = thứ Hai … 7 = Chủ nhật (như isodow của Postgres).
+
+- `TEN_THU` *(hằng)* — tên ngắn của thứ: TEN_THU[1] = 'T2' … TEN_THU[7] = 'CN'
+- `ngayVN` *(hằng)* — ngày hôm nay theo giờ Việt Nam ('YYYY-MM-DD'), không phụ thuộc múi giờ của máy
+- `thuCuaNgay(ngay)` — thứ của 1 ngày: 1 = thứ Hai … 7 = Chủ nhật
+- `ngayGon(ngay, dayDu = false)` — '2026-12-30' → '30/12' (hoặc '30/12/2026' nếu dayDu)
+- `ngayKemThu(ngay)` — ngày kèm thứ: '2026-12-30' → 'T4 30/12'
+- `lopNenChon(cacLop, ngay)` — lớp nên chọn sẵn cho 1 ngày: lớp có lịch hôm đó và chưa điểm danh → lớp có lịch hôm đó → '' (để người dạy tự chọn, tránh chọn nhầm lớp)
+- `coLichNgay(lop, ngay)` — lớp này có lịch học ngày đó không (lớp chưa khai lịch → coi như có)
+- `lopTrongNgay(cacLop, ngay)` — số liệu trang Tổng quan trong ngày: { soLop có lịch, chuaDiemDanh: [tên lớp], attended: lượt có mặt }
+- `dongDeDanhDau(dong)` — Dòng từ máy chủ → danh sách để đánh dấu, xếp theo tên gọi; em hôm nay không có lịch xuống cuối. Buổi chưa ghi: em có lịch mặc định có mặt, em không có lịch để trống. Buổi đã ghi: giữ đúng như đã ghi.
+- `doiDau(d)` — bấm vào 1 em: có mặt ↔ vắng; em không có lịch hôm đó thì trống → có mặt → trống (không tính vắng)
+- `demDau(dong)` — đếm nhanh { coMat, vang, chuaGhi } — chuaGhi chỉ tính em có lịch hôm đó
+- `bangThang(dong)` — Bảng điểm danh cả tháng của 1 lớp từ các dòng máy chủ (dd_diem_danh_thang). @returns { ngay: [ngày có học], em: [{ id, ten, o: { ngày: 'present' | 'absent' }, bu: [{ ngay, lop, choNgay }], coMat, vang, hocBu }] } Buổi vắng đã được bù có dấu trong `daBu: Set<ngày>`.
+- `loiDeHieu(error)` — lỗi máy chủ → câu dễ hiểu; lỗi trùng dòng (23505) → nói rõ đã ghi rồi
+
 ### dinhDangCauHoi.js — Đọc định dạng nội dung câu hỏi (cột questions.question / options) — dùng chung cho mọi nơi hiển thị câu hỏi. Hàm thuần: không gọi mạng, không giao diện.
 
 - `tachChoTrong(deBai = '')` — Câu điền chỗ trống / kéo thả từ: tách đề thành các mảnh để vẽ. "___" là 1 ô trống; ô trống nằm trong khối ```code``` thì giữ nguyên khối code (code-with-blanks). @returns { tokens: [{type:'text',content} | {type:'blank',index} | {type:'code',lang,content} | {type:'code-with-blanks',lang,segs,startIdx}], soCho: số ô trống }
 - `chuanHoaLuaChon(options)` — Lựa chọn trắc nghiệm lưu nhiều kiểu (chuỗi, { key, text }, { A: '...' }, { text|value|label }) → [{ key, text, image_url }]. Thiếu khoá thì đặt A, B, C… theo thứ tự.
+
+### hocPhi.js — Quy tắc học phí, còn nợ, doanh thu, lương trợ giảng — giữ ĐÚNG cách tính của app điểm danh cũ (repo DIEM_DANH) để số liệu so được với nhau. · Học phí thu trọn tháng: theo mức của lớp, hoặc số tiền sửa riêng cho em trong tháng. Số buổi chỉ để xem, không nhân ra tiền. · Lớp phụ không thu phí: buổi học cộng về lớp chính. Lớp phụ có thu phí: tính riêng. · Còn nợ không lưu ở đâu cả: em có thu phí, đã vào lớp từ tháng đó, mà chưa có dòng "đã đóng" → còn nợ. Hàm thuần: không gọi mạng, không giao diện. Tháng 'YYYY-MM', ngày 'YYYY-MM-DD'.
+
+- `THANG_BAT_DAU` *(hằng)* — app cũ bắt đầu theo dõi khoản nợ từ tháng này
+- `DON_GIA_MAC_DINH` *(hằng)* — đơn giá 1 buổi dạy khi chưa đặt riêng cho lớp
+- `tienVN(so)` — số tiền để hiện: 500000 → '500.000 đ'
+- `thangGon(thang)` — tháng để hiện: '2026-12' → '12/2026'
+- `thangCach(thang, n)` — tháng cách `thang` n tháng (n âm = lùi)
+- `khoangThang(thang)` — ngày đầu và ngày cuối của tháng
+- `cacThang(tu, den)` — các tháng từ `tu` đến `den`, tính cả 2 đầu (tu > den → rỗng)
+- `lopTinhVaoPhi(lopId, dsLop)` — Các lớp có buổi học được tính vào học phí của lớp lopId. Lớp không thu phí gộp vào MỘT lớp thu phí: lớp chính; lớp chính không thu phí thì lớp thu phí đầu tiên theo id (để không đếm 2 lần).
+- `demBuoi(emId, lopId, { lopCuaEm, coMat, hocBu = [] })` — số buổi của 1 em tính vào học phí lớp lopId: buổi có mặt + buổi học bù (học bù tính cho lớp gốc)
+- `daVaoLop(vaoLop, thang)` — em đã vào lớp trong tháng đó hoặc trước đó chưa
+- `bangThuPhi(lop, thang, dsEm, duLieu)` — Danh sách thu phí 1 lớp trong tháng. @param lop { id, hoc_phi } @param dsEm [{ hoc_sinh_id, thu_phi, vao_lop, em: { ten, trang_thai, ghi_chu } }] của lớp @param duLieu { lopCuaEm: mọi dòng dd_hs_lop của các em, coMat, hocBu: trong tháng, hocPhi: dòng đã ghi của lớp trong tháng }
+- `tongThuPhi(bang)` — tổng của danh sách thu phí: { tong, daDong, chuaDong, tienDaDong, tienChuaDong }
+- `khoanNo(dsEmLop, hocPhi, thangNay)` — Các khoản còn nợ của những tháng ĐÃ QUA (từ THANG_BAT_DAU đến tháng trước tháng hiện tại), mới nhất trước. Giống app cũ: bỏ lớp đã khoá; em tạm nghỉ vẫn hiện; tính từ tháng vào lớp; số tiền sửa riêng thay mức của lớp. @param dsEmLop [{ hoc_sinh_id, lop_id, thu_phi, vao_lop, em: { ten, ghi_chu }, lop: { ten, hoc_phi, trang_thai } }] @param hocPhi [{ hoc_sinh_id, lop_id, thang, trang_thai, so_tien }]
+- `gomNoTheoEm(no)` — gom các khoản nợ theo em: [{ id, ten, tong, khoan }], nợ nhiều tiền trước
+- `lichSuHocPhi(em, cacLop, daGhi, thangNay)` — Mọi khoản học phí của 1 em, mới nhất trước: khoản đã ghi (cả lớp cũ) + tháng chưa ghi của các lớp đang thu phí, đến hết thangNay. @param em { id, ten, ghi_chu, trang_thai, lop: [{ lop_id, thu_phi, vao_lop }] } @param daGhi dòng dd_hoc_phi của em, kèm lop.ten
+- `doanhThuTheoLop(hocPhi, cacLop, tuThang, denThang)` — doanh thu theo THÁNG HỌC PHÍ, chia theo lớp: { thang: [...], lop: [{ id, ten, theoThang, tong }], tongThang, tong } — chỉ khoản đã đóng
+- `tongTheoQuy(tongThang, nam)` — tổng theo quý của 1 năm từ tổng từng tháng: [q1, q2, q3, q4]
+- `bangLuong(troGiang, cacLop, buoi, giao, luong)` — Bảng lương 1 tháng: số buổi dạy × đơn giá từng lớp. @param buoi [{ tro_giang_id, lop_id, so_buoi }] @param giao [{ tro_giang_id, lop_id, don_gia }] @returns [{ id, ten, lop: [{ id, ten, soBuoi, donGia }], tongBuoi, thanhTien, daTra }] — em nào không có buổi thì không có dòng
+- `doiOBuoiDay(tt)` — bấm 1 ô lưới buổi dạy: trống → đi dạy → vắng → trống
+- `thayDoiBuoiDay(troGiangId, cu, sua)` — Lưới buổi dạy đã sửa → dòng cần ghi và cần xoá. @param cu dòng dd_tg_buoi đang có của người đó trong tháng @param sua { 'lopId|ngày': 'present' | 'absent' | null } chỉ các ô đã bấm
 
 ### hocSinh.js — Quy tắc trang Học sinh của giáo viên: đọc danh sách dán vào, ghép hồ sơ + ghi danh, lọc, chờ duyệt. Hàm thuần.
 
@@ -105,6 +152,7 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `chiaTheoDuyet(hocSinh)` — chờ duyệt: tài khoản chưa duyệt hoặc còn ghi danh chưa duyệt; còn lại là đã duyệt
 - `timTheoTen(hocSinh, tim)` — tìm theo tên (không phân biệt hoa thường)
 - `mauTheoKhoa(cacKhoa)` — màu nhãn cho từng khoá (theo thứ tự khoá, lặp lại sau 5 màu)
+- `thoat(s)` — chữ → an toàn để ghép vào HTML
 - `htmlDanhSachIn(ds, { khoa = '', lop = '', ngay = '' } = {})` — Trang HTML để in danh sách học sinh (đang lọc theo khoá / lớp) — STT, họ tên, tên đăng nhập, khoá · lớp, cột ghi chú trống. Lọc khoá thì chỉ ghi khoá đó ở mỗi em; ngay: chuỗi ngày in (vd '13/12/2026').
 
 ### hoiThoai.js — Quy tắc hộp thư giáo viên: gom tin thành cuộc trò chuyện theo học sinh, lọc, đếm chưa đọc. Hàm thuần.
@@ -113,6 +161,18 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `themTinMoi(hoiThoai, tinMoi)` — thêm tin mới vào cuộc trò chuyện (bỏ tin đã có) → cuộc trò chuyện mới, hoặc chính nó nếu không có gì mới
 - `boTin(hoiThoai, tinId)` — bỏ 1 tin khỏi cuộc trò chuyện
 - `locHoiThoai(ds, { tim = '', lop = '', chuaDoc = false } = {})` — lọc theo tên / lớp (ô tìm), lớp, chỉ chưa đọc
+
+### inDanhSachLop.js — Trang in danh sách lớp (mẫu của app điểm danh cũ). Hàm thuần.
+
+- `trangInDanhSachLop({ ten: lop, mon, lich }, hoTen)` — trang HTML A4 danh sách lớp — in ở lib/taiVe.moTrangIn. Cột Học lớp, Trường, Ngày vào học để trống cho thầy điền tay
+
+### lopThuPhi.js — Quy tắc danh sách lớp để điểm danh, thu phí (dd_lop, dd_hs_lop): form thêm / sửa em, xếp danh sách. Hàm thuần.
+
+- `doiLopChinh(dsLop, i)` — đặt lớp thứ i làm lớp chính (mỗi em đúng 1 lớp chính, lớp chính luôn thu phí); lớp chính cũ giữ dấu thu phí để không tự nhiên mất tiền
+- `boLop(dsLop, i)` — bỏ lớp thứ i; bỏ đúng lớp chính thì lớp đầu còn lại thành lớp chính
+- `loiEm({ ten, lop })` — lỗi của form em ('' = lưu được)
+- `emDeLuu(id, f)` — form → dữ liệu cho hàm máy chủ dd_luu_hoc_sinh
+- `emCuaLop(cacEm, lopId)` — các em của 1 lớp ('' = mọi em, 'chua' = chưa có lớp), xếp theo tên gọi; em tạm nghỉ xuống cuối
 
 ### moKhoaBai.js — Khoá bài theo lớp (2 tầng): giáo viên mở CHỦ ĐỀ cho lớp (class_topic_unlock) rồi tick từng BÀI trong chủ đề (class_lesson_unlock). Học sinh không thuộc lớp nào → moKhoa = null → coi như mở hết bài đã xuất bản. Hàm thuần: không gọi mạng, không giao diện. Dùng ở trang Học bài (chặn vào thẳng URL) và trang Con đường bài học.
 
@@ -347,6 +407,19 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `daDiemDanh(sessionId, userId)` — em đã điểm danh buổi này chưa
 - `diemDanh(sessionId, userId)` — ⚠ chưa có mô tả
 
+### diemDanhLop.js — Tầng dữ liệu — điểm danh theo lớp + học bù, qua các hàm máy chủ dd_* (sql/2026-12-30_neon_diem_danh_hoc_phi.sql). Máy chủ tự kiểm tra: giáo viên mọi lớp, trợ giảng chỉ lớp được giao. Trợ giảng KHÔNG đọc thẳng được bảng dd_*.
+
+- `layLopDiemDanh(ngay)` — các lớp người đang đăng nhập điểm danh được: { id, ten, mon, lich, lich_thu, da_diem_danh, co_mat } (2 cột cuối của ngày đó)
+- `layBangDiemDanh(lopId, ngay)` — danh sách em của lớp trong 1 ngày: { hoc_sinh_id, ten, hoc_hom_nay, trang_thai, ghi_chu, da_bu_ngay }
+- `luuDiemDanh(lopId, ngay, dong)` — lưu cả buổi; dong = [{ id, tt: 'present' | 'absent' | null, ghi_chu }]
+- `xoaBuoiDiemDanh(lopId, ngay)` — xoá điểm danh cả buổi (chọn nhầm lớp / ngày); lượt học bù giữ lại
+- `layDiemDanhThang(lopId, thang)` — các dòng điểm danh + học bù cả tháng của lớp → đưa vào domain/diemDanhLop.bangThang
+- `layHocBuCuaBuoi(lopId, ngay)` — các em đến học bù ở buổi này của lớp
+- `layEmCoTheBu(lopId)` — các em đang học lớp khác, có thể đến lớp này học bù: { hoc_sinh_id, ten, lop_goc_id, lop_goc }
+- `layBuoiVangChuaBu(lopId, emId, lopGocId)` — các buổi vắng chưa bù của em ở lớp gốc (90 ngày gần nhất)
+- `themHocBu({ lopId, ngay, emId, lopGocId, buChoNgay, ghiChu })` — ghi 1 lượt học bù; buChoNgay null = chưa rõ bù buổi nào
+- `boHocBu(id)` — bỏ 1 lượt học bù ghi nhầm
+
 ### ghiChu.js — Tầng dữ liệu — bảng student_notes (ghi chú học tập của học sinh). Em chỉ đọc / sửa ghi chú của mình; giáo viên xem / xoá được.
 
 - `layGhiChuCuaEm(userId)` — ghi chú của em: ghim trước, mới sửa trước
@@ -387,6 +460,14 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `ghiHoatDongHomNay()` — ghi nhận em vừa học hôm nay (hàm máy chủ record_activity: chuỗi ngày + sticker mốc, có khoá chống cộng trùng)
 - `layBangXepHangLop()` — bảng xếp hạng lớp của em (hàm máy chủ get_class_leaderboard)
 - `layNoiDungTroGiangSoan(bang, userId)` — nội dung 1 trợ giảng đã soạn (chủ đề / câu hỏi / bài học), mới trước — tên trả về ở cột chung `ten`
+
+### hocPhi.js — Tầng dữ liệu — học phí: dd_hoc_phi (mỗi em, mỗi lớp, mỗi tháng 1 dòng) + dữ liệu để tính số buổi, còn nợ. RLS: CHỈ giáo viên.
+
+- `layThuPhiCuaLop(lopId, thang)` — đủ dữ liệu cho domain/hocPhi.bangThuPhi của 1 lớp trong tháng → { data: { dsEm, duLieu }, error }
+- `luuHocPhi({ emId, lopId, thang, soTien, soBuoi, ngayDong, ghiChu })` — ghi học phí 1 em 1 tháng (thêm hoặc sửa). ngayDong null → giữ là CHƯA đóng, chỉ đổi số tiền
+- `layHocPhiCuaEm(emId)` — mọi khoản học phí của 1 em, kèm tên lớp (cả lớp đã xoá)
+- `layTongHopHocPhi()` — đủ dữ liệu cho domain/hocPhi.khoanNo và doanhThuTheoLop: mọi dòng học phí từ THANG_BAT_DAU + các em đang có thu phí
+- `layKhoanDaThu(thang)` — các khoản đã thu theo NGÀY ĐÓNG trong tháng (đối chiếu tiền mặt / chuyển khoản)
 
 ### hoiDapMau.js — Tầng dữ liệu — bảng lesson_faq: hỏi đáp mẫu của từng bài (giáo viên / AI soạn, giáo viên duyệt; học sinh chỉ thấy câu đã duyệt). Mỗi hàm trả { data, error } như supabase.
 
@@ -432,6 +513,33 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 - `xoaLop(id)` — ⚠ chưa có mô tả
 - `datMoChuDe(grade, className, topic, moKhoa)` — mở (moKhoa=true) hoặc khoá 1 chủ đề cho lớp; mở trùng không tính là lỗi
 - `datMoBai(grade, className, lessonId, moKhoa)` — mở hoặc khoá 1 bài cho lớp; mở trùng không tính là lỗi
+
+### layHet.js — Tầng dữ liệu — lấy HẾT dòng của 1 truy vấn dài (máy chủ có thể cắt bớt ở 1000 dòng mà không báo lỗi → tiền cộng thiếu).
+
+- `layHet(taoTruyVan)` — chạy `taoTruyVan()` theo từng trang tới khi hết → { data, error }. taoTruyVan phải tạo truy vấn MỚI mỗi lần gọi; bảng phải có cột id
+
+### lopThuPhi.js — Tầng dữ liệu — danh sách lớp để điểm danh, thu phí: dd_lop, dd_hoc_sinh, dd_hs_lop. RLS: CHỈ giáo viên. Khác bảng classes / student_enrollments (khoá học, nộp bài): một em ngồi lớp A vẫn có thể học chương trình khác.
+
+- `layLopThuPhi()` — mọi lớp chưa xoá (đang mở và đã khoá), xếp theo tên
+- `layTenMoiLop()` — tên mọi lớp, kể cả lớp đã xoá — cho báo cáo doanh thu cũ
+- `luuLopThuPhi({ id, ...dong })` — thêm lớp (id rỗng) hoặc sửa lớp
+- `datKhoaLop(id, khoa)` — khoá lớp (ẩn khỏi điểm danh, thu phí) hoặc mở lại
+- `anLopThuPhi(id)` — xoá lớp: ẩn lớp và gỡ các em khỏi lớp, giữ lịch sử điểm danh + học phí
+- `layEmThuPhi()` — mọi em chưa nghỉ hẳn, kèm các lớp: { …, lop: [{ lop_id, la_chinh, thu_phi, vao_lop, ngay_hoc }] }
+- `luuEmThuPhi(em, chuyenLichSu)` — thêm / sửa em cùng các lớp; chuyenLichSu: đổi lớp chính thì chuyển cả điểm danh, học phí cũ sang lớp mới
+- `datTamNghi(id, nghi)` — cho em tạm nghỉ (không điểm danh, không thu phí) hoặc đi học lại
+- `anEmThuPhi(id)` — em nghỉ hẳn: ẩn khỏi mọi danh sách, giữ lịch sử học phí
+- `chuyenLopThuPhi(tuLop, denLop, ids)` — chuyển nhiều em sang lớp khác, giữ dấu thu phí và lịch sử ở lớp cũ
+
+### luongTroGiang.js — Tầng dữ liệu — trợ giảng đi dạy và lương: dd_tro_giang, dd_tg_lop (lớp được giao + đơn giá), dd_tg_buoi, dd_tg_luong. RLS: CHỈ giáo viên. Lớp được giao ở đây cũng là lớp trợ giảng điểm danh được (hàm máy chủ dd_duoc_day), nếu đã nối với tài khoản.
+
+- `layNguoiDay()` — trợ giảng kèm lớp được giao: { id, user_id, ten, dien_thoai, ghi_chu, giao: [{ lop_id, don_gia }] }
+- `luuNguoiDay(p)` — thêm / sửa trợ giảng cùng các lớp được giao và đơn giá
+- `layBuoiDay(thang)` — các buổi dạy trong tháng (mọi trợ giảng)
+- `luuBuoiDay({ ghi, xoa })` — ghi các ô đã đổi của lưới buổi dạy: ghi = dòng thêm / sửa, xoa = id các dòng bỏ. Trả { error }
+- `layLuongDaTra(thang)` — lương đã trả của tháng
+- `traLuong(troGiangId, thang, soTien)` — đánh dấu đã trả lương tháng (trả lại lần nữa → sửa số tiền)
+- `boTraLuong(id)` — bỏ dấu đã trả lương
 
 ### nganHang.js — Tầng dữ liệu — ngân hàng bài (phòng thi): bai_luyen (đề, học sinh đọc bài được mở), bai_luyen_bi_mat + bai_luyen_test (chỉ giáo viên), bai_luyen_mo (mở cho khoá), bai_luyen_ket_qua / bai_luyen_nop (máy chấm ghi). Mỗi hàm trả { data, error } như supabase.
 
@@ -507,6 +615,10 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 ### useBaiTrung.js — Trang Chấm bài: bài nào trùng tệp với bạn khác. Tính dấu cho tệp mới (tải tệp về máy giáo viên, chạy nền), lưu lại để lần sau khỏi tải, mỗi lần mở bù thêm một ít bài cũ cùng khoá. Chưa có bảng / lỗi mạng → không báo gì, trang vẫn chấm bình thường.
 
 - `useBaiTrung(subs, grade)` — bài nào trong `subs` trùng tệp với bạn khác → { trung: { submission_id: {...} }, dangSo }
+
+### useBuoiDiemDanh.js — Trang Điểm danh: chọn lớp + ngày, đánh dấu, lưu, học bù. Đọc ghi qua data/diemDanhLop.js, quy tắc ở domain/diemDanhLop.js.
+
+- `useBuoiDiemDanh()` — trạng thái + thao tác của trang Điểm danh (1 lớp, 1 ngày)
 
 ### useChamBaiThucHanh.js — Thao tác chấm bài thực hành của giáo viên: chốt mức + nhận xét, cho nộp lại, AI chấm nháp, duyệt mức AI. Quy tắc (cột ghi, ai cần chấm) ở domain/chamBai.js; sticker ở utils/stickerAward.js; ghi qua data/baiNop.js.
 
@@ -711,6 +823,10 @@ Tổng: **452** hàm / hằng · thiếu mô tả: **65**
 
 - `luuTepVeMay(url, ten)` — tải tệp ở url về máy, đặt tên `ten`; không tải được thì mở tab mới để em tự lưu
 - `moTrangIn(html)` — mở trang HTML ở cửa sổ mới rồi gọi hộp thoại in (in giấy hoặc lưu PDF); trình duyệt chặn cửa sổ bật lên → false
+
+### veBienLai.js — Vẽ biên lai học phí thành ảnh để gửi phụ huynh qua Zalo hoặc in. Nội dung chữ ở domain/bienLai.js.
+
+- `veBienLai(b)` — vẽ biên lai ra canvas (rộng 720, nét gấp đôi) — b = { ten, lop, thang, soTien, ngayDong, ghiChu }
 
 ## api/ — Máy chủ Vercel — chỉ tệp dùng chung `_*.js`
 

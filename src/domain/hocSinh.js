@@ -77,7 +77,8 @@ const BANG_MAU = ['bg-blue-100 text-blue-700', 'bg-green-100 text-green-700', 'b
 /** màu nhãn cho từng khoá (theo thứ tự khoá, lặp lại sau 5 màu) */
 export const mauTheoKhoa = cacKhoa => Object.fromEntries(cacKhoa.map((g, i) => [g, BANG_MAU[i % BANG_MAU.length]]))
 
-const thoat = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+/** chữ → an toàn để ghép vào HTML */
+export const thoat = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 /**
  * Trang HTML để in danh sách học sinh (đang lọc theo khoá / lớp) — STT, họ tên, tên đăng nhập, khoá · lớp, cột ghi chú trống.

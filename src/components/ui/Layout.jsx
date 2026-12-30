@@ -5,7 +5,7 @@ import { useEnrollments } from '../../hooks/useEnrollments'
 import { useSelectedGradeContext } from '../../context/SelectedGradeContext'
 import { useHeaderStats } from '../../context/HeaderStatsContext'
 import { useExamGuard } from '../../context/ExamGuardContext'
-import { BookOpen, LogOut, LayoutDashboard, PenSquare, ClipboardList, BarChart2, Tags, GraduationCap, School, Users, Menu, X, TableProperties, BookMarked, LibraryBig, NotebookPen, CheckSquare, Gift, MessageCircle, Sparkles, Check, ChevronDown, CheckCircle, Trophy, KeyRound, ClipboardCheck, Library, Dumbbell } from 'lucide-react'
+import { BookOpen, LogOut, LayoutDashboard, PenSquare, ClipboardList, BarChart2, Tags, GraduationCap, School, Users, Menu, X, TableProperties, BookMarked, LibraryBig, NotebookPen, CheckSquare, Gift, MessageCircle, Sparkles, Check, ChevronDown, CheckCircle, Trophy, KeyRound, ClipboardCheck, Library, Dumbbell, Wallet, ListChecks, CalendarCheck } from 'lucide-react'
 import ChangePasswordModal from './ChangePasswordModal'
 
 export default function Layout({ children }) {
@@ -50,6 +50,11 @@ export default function Layout({ children }) {
         { to: '/teacher/rewards', icon: <Gift size={18} />, label: 'Phần thưởng' },
         { to: '/teacher/messages', icon: <MessageCircle size={18} />, label: 'Tin nhắn' },
         ...(profile?.role === 'teacher' ? [
+          null,
+          { to: '/teacher/hoc-phi', icon: <Wallet size={18} />, label: 'Học phí' },
+          { to: '/teacher/lop-thu-phi', icon: <ListChecks size={18} />, label: 'Danh sách thu phí' },
+          { to: '/teacher/luong', icon: <CalendarCheck size={18} />, label: 'Buổi dạy, lương' },
+          null,
           { to: '/teacher/ai-assistant', icon: <Sparkles size={18} />, label: 'Hỏi AI' },
           { to: '/teacher/assistants', icon: <Users size={18} />, label: 'Trợ giảng' },
         ] : []),

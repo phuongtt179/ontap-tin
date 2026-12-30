@@ -35,7 +35,7 @@ Học sinh ↔ lớp qua bảng `student_enrollments` (không dùng `profiles.gr
 - **Tin nhắn**: bảng `messages` — chat HS ↔ giáo viên, có `channel` ('teacher'|'ai') + `context` jsonb + role 'ai'.
 - **AI trợ giảng**: `api/tutor.js` + `AskTutorModal`. 3 cửa vào (quiz/thực hành/lý thuyết), AI đáp trước → escalate lên thầy. Grounding lý thuyết từ `lessons.ai_context` (giáo viên dán). Không đặt ở đề thi.
 - **AI chấm bài thực hành**: `api/grade.js` (Gemini) + `src/utils/aiGrader.js`. `lesson_submissions.ai_breakdown` = bảng điểm chi tiết.
-- **Điểm danh**: `attendance_sessions` + `attendance_records`. Trang `/teacher/attendance`.
+- **Điểm danh, học phí, lương trợ giảng**: bảng `dd_*`, gộp từ app DIEM_DANH. Đọc `docs/GOP_APP_DIEM_DANH.md` trước khi sửa (quyền, học bù, các bước chuyển dữ liệu). `attendance_*` là kiểu cũ.
 
 ## 8 loại câu hỏi
 `multiple_choice` · `true_false` · `fill_blank` · `drag_word` · `ordering` · `matching` · `word_order` · `essay`

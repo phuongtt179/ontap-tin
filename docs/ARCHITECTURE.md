@@ -37,7 +37,11 @@ Nghiệp vụ   src/domain/    — hàm thuần (không mạng, không giao di�
 | `cauHoi.js` | questions |
 | `chuDe.js` | topics, units, lesson_titles (+ sửa chủ đề kéo theo bài học / câu hỏi / đơn vị) |
 | `deThi.js` | exams, exam_bai, exam_tests |
-| `diemDanh.js` | attendance_sessions, attendance_records |
+| `diemDanh.js` | attendance_sessions, attendance_records (kiểu cũ: học sinh tự bấm, chỉ còn ở StudentDashboard) |
+| `diemDanhLop.js` | các hàm dd_* điểm danh + học bù (giáo viên, trợ giảng được giao lớp) |
+| `lopThuPhi.js` | dd_lop, dd_hoc_sinh, dd_hs_lop (chỉ giáo viên) |
+| `hocPhi.js` | dd_hoc_phi; đọc dd_diem_danh, dd_hoc_bu để đếm buổi (chỉ giáo viên) |
+| `luongTroGiang.js` | dd_tro_giang, dd_tg_lop, dd_tg_buoi, dd_tg_luong (chỉ giáo viên) |
 | `ghiChu.js` | student_notes |
 | `ghiDanh.js` | student_enrollments |
 | `hoSo.js` | profiles (+ record_activity, get_class_leaderboard) |

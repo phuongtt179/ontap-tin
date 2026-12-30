@@ -1,6 +1,7 @@
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 
+/** role: 'student' · 'teacher' (cả trợ giảng) · 'chi-giao-vien' (học phí, lương: trợ giảng không vào được) */
 export function ProtectedRoute({ children, role }) {
   const { user, profile, loading } = useAuth()
 
@@ -15,7 +16,7 @@ export function ProtectedRoute({ children, role }) {
   if (!user) return <Navigate to="/login" replace />
   const allowed = role === 'teacher'
     ? ['teacher', 'assistant'].includes(profile?.role)
-    : profile?.role === role
+    : profile?.role === (role === 'chi-giao-vien' ? 'teacher' : role)
   if (role && !allowed) return <Navigate to="/" replace />
 
   return children
